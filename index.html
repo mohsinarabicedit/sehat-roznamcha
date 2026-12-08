@@ -708,7 +708,7 @@ function renderVoice(){
 }
 $("voiceOn").onclick=()=>{voiceOn=!voiceOn;S.settings.voice=voiceOn;persist();renderVoice();unlock();if(voiceOn)speak(nm()+"، السلام علیکم! اب میں آپ کو وقت پر یاد دلاتا رہوں گا۔ ان شاء اللہ۔");else stopVoice()};
 try{speechSynthesis.onvoiceschanged=renderVoice}catch(e){}
-async function notify(p){try{if(!document.hidden||!("Notification" in window)||Notification.permission!=="granted")return;const reg=await navigator.serviceWorker.ready;reg.showNotification("سنتِ ثلث",{body:p.big,tag:p.id||"sehat",icon:"icons/icon-192.png",badge:"icons/icon-192.png",vibrate:[250,120,250],renotify:true})}catch(e){}}
+async function notify(p){try{if(!document.hidden||!("Notification" in window)||Notification.permission!=="granted")return;const reg=await navigator.serviceWorker.ready;reg.showNotification("سنتِ ثلث",{body:p.big,tag:p.id||"sehat",icon:"icons/dome-192.png",badge:"icons/dome-192.png",vibrate:[250,120,250],renotify:true})}catch(e){}}
 
 /* ---------- popup ---------- */
 function openPop(p){
