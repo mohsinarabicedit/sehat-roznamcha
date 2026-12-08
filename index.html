@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>صحت کا روزنامچہ</title>
+<title>سنتِ ثلث</title>
 <meta name="theme-color" content="#0f5c4d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -19,10 +19,11 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/2 "Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;overflow-x:clip}
-.wrap{max-width:560px;margin:0 auto;padding:10px 14px 40px}
+.wrap{max-width:560px;margin:0 auto;padding:10px 14px 96px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;flex-wrap:wrap}
 .top h1{font-size:21px;margin:0;color:var(--tl);font-weight:600}
-.tabs{display:flex;gap:5px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--card);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs button{padding:0 2px!important;font-size:14px!important}
 .tabs button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer}
 .tabs button[aria-pressed=true],.btn.pri{background:var(--tl);color:var(--card);border-color:var(--tl)}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--am);outline-offset:2px}
@@ -100,6 +101,29 @@ textarea{min-height:70px;resize:vertical}
 .lk input{font-size:16px;font-family:inherit;width:100%;min-height:46px;padding:4px 12px;border:0;border-radius:12px;margin-top:8px;background:#fff;color:#1b2826;text-align:start}
 .lk button{font:inherit;font-size:17px;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;background:#f0a94b;color:#3a2405;font-weight:600;cursor:pointer}
 .lk .le{color:#ffc4b5;font-size:14px;min-height:28px}
+@font-face{font-family:"Amiri Quran";src:url(fonts/AmiriQuran.ttf) format("truetype");font-display:swap}
+.ibrow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--ln)}.ibrow:last-child{border-bottom:0}
+.ibrow>button:first-child{flex:1;border-bottom:0!important}
+.ibtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.ibtabs button{font:inherit;font-size:15px;min-height:46px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer}
+.ibtabs button[aria-pressed=true]{background:var(--am);border-color:var(--am);color:#2e1c04}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}
+.sgrid button{font:inherit;font-size:15px;min-height:46px;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer;text-align:start}
+.sgrid button i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--tlbg);color:var(--tl);display:grid;place-items:center;font-size:12px}
+.sgrid button span{font-family:"Amiri Quran",serif;font-size:19px}
+#reader{position:fixed;inset:0;z-index:15;background:var(--bg);display:flex;flex-direction:column}
+#reader[hidden]{display:none}
+.rdTop{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--card);border-bottom:1px solid var(--ln)}
+.rdTop b{flex:1;text-align:center;font-size:17px;font-weight:600;color:var(--tl)}
+.rdTop .btn{min-width:44px;padding:0 10px}
+.rdBody{flex:1;overflow:auto;padding:14px 18px 60px;-webkit-overflow-scrolling:touch}
+.rdBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.rdBar audio{flex:1;min-width:220px;height:40px}
+.qt{font-family:"Amiri Quran",serif;font-size:var(--qs,27px);line-height:2.35;text-align:justify;direction:rtl;margin:0;color:var(--ink)}
+.qt .an{color:var(--am);font-size:.85em;white-space:nowrap}
+.qb{font-family:"Amiri Quran",serif;font-size:calc(var(--qs,27px)*1.05);text-align:center;color:var(--tl);margin:4px 0 12px;line-height:2.2}
+.wtext{font-size:var(--qs,22px);line-height:2.3}
 .foot{font-size:12px;color:var(--mut);text-align:center;line-height:2}
 .sync{font-size:12px;color:var(--mut);text-align:center}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:12px}
@@ -120,23 +144,29 @@ textarea{min-height:70px;resize:vertical}
   <form class="lk" id="lkForm" autocomplete="off">
     <div class="pic" id="lkPic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
     <h1 id="lkName">السلام علیکم</h1>
+    <div style="font-size:14px;color:#f0c27a">سنتِ ثلث · صحت و عبادت کا روزنامچہ</div>
     <div class="q" id="lkQ"></div>
+    <div id="lkNew" hidden>
+      <div style="font-size:14px;line-height:2">پہلی بار: اپنا نام، یوزر نیم اور پاس ورڈ بنائیں۔ پاس ورڈ یاد رکھیں!</div>
+      <input id="lkNm" type="text" placeholder="آپ کا نام" aria-label="آپ کا نام">
+      <input id="lkW" type="number" inputmode="decimal" step="0.1" placeholder="آج کا وزن، کلو (اختیاری)" aria-label="آج کا وزن">
+    </div>
     <input id="lkU" type="text" placeholder="یوزر نیم" aria-label="یوزر نیم" autocapitalize="none" spellcheck="false">
     <input id="lkP" type="password" placeholder="پاس ورڈ" aria-label="پاس ورڈ">
     <div class="le" id="lkE"></div>
-    <button type="submit">کھولیں</button>
+    <button type="submit" id="lkGo">کھولیں</button>
   </form>
 </div>
 <div class="wrap">
 <div class="top">
-  <h1>صحت کا روزنامچہ</h1>
-  <div class="tabs"><button id="tToday" aria-pressed="true">آج</button><button id="tAvoid" aria-pressed="false">پرہیز</button><button id="tHealth" aria-pressed="false">صحت</button><button id="tHist" aria-pressed="false">ریکارڈ</button></div>
+  <h1>سنتِ ثلث <small style="font-size:13px;color:var(--mut);font-weight:400">صحت و عبادت کا روزنامچہ</small></h1>
+  <div class="tabs"><button id="tToday" aria-pressed="true">آج</button><button id="tIbadat" aria-pressed="false">عبادات</button><button id="tAvoid" aria-pressed="false">پرہیز</button><button id="tHealth" aria-pressed="false">صحت</button><button id="tHist" aria-pressed="false">ریکارڈ</button></div>
 </div>
 
 <section id="vToday">
   <div class="card" id="setup" hidden>
     <h2>خوش آمدید! پہلے یہ بتا دیں</h2>
-    <label class="f" for="su_nm">آپ کا نام (یاد دہانی میں اسی نام سے پکارا جائے گا)</label><input id="su_nm" type="text" autocomplete="given-name" value="محسن">
+    <label class="f" for="su_nm">آپ کا نام (یاد دہانی میں اسی نام سے پکارا جائے گا)</label><input id="su_nm" type="text" autocomplete="given-name">
     <label class="f" for="su_w">آج کا وزن (کلو)</label><input id="su_w" type="number" inputmode="decimal" step="0.1" placeholder="مثلاً 86">
     <div class="err" id="su_err"></div>
     <button class="btn pri" id="su_go" style="width:100%;margin-top:8px">شروع کریں</button>
@@ -184,6 +214,21 @@ textarea{min-height:70px;resize:vertical}
     <textarea id="note" placeholder="کوئی بات لکھنی ہو تو یہاں لکھیں"></textarea>
   </div>
   <div class="sync" id="sync"></div>
+</section>
+
+<section id="vIbadat" hidden>
+  <div class="card datebar"><div class="dt" style="flex:1"><b id="ibDate"></b><small>«آج» والے صفحے پر تیر سے دن بدلیں تو یہاں بھی وہی دن آئے گا۔</small></div></div>
+  <div class="card hero">
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--ln)" stroke-width="12"/><circle id="ibArc" cx="60" cy="60" r="50" fill="none" stroke="var(--am)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition:stroke-dashoffset .4s"/></svg>
+      <div class="n"><div><span id="ibPct">0</span>٪<small id="ibCnt"></small></div></div></div>
+    <div class="msg" id="ibMsg"></div>
+  </div>
+  <div class="ibtabs" id="ibTabs"><button data-g="ibN" aria-pressed="true">نماز</button><button data-g="ibT" aria-pressed="false">تلاوت</button><button data-g="ibW" aria-pressed="false">وظائف</button></div>
+  <div class="card" data-sec="ibN"><h2>نماز</h2><ul class="tasks" id="ibN"></ul></div>
+  <div class="card" data-sec="ibT" hidden><h2>تلاوت</h2><ul class="tasks" id="ibT"></ul>
+    <button class="btn pri" id="openQuran" style="width:100%;margin-top:8px">پورا قرآن پاک کھولیں (114 سورتیں)</button></div>
+  <div class="card" data-sec="ibW" hidden><h2>وظائف</h2><ul class="tasks" id="ibW"></ul></div>
+  <div class="foot">اللہ تعالیٰ قبول فرمائے اور استقامت عطا فرمائے۔</div>
 </section>
 
 <section id="vAvoid" hidden>
@@ -260,6 +305,10 @@ textarea{min-height:70px;resize:vertical}
 </section>
 </div>
 
+<div id="reader" hidden>
+  <div class="rdTop"><button class="btn" id="rdBack">واپس</button><b id="rdTitle"></b><button class="btn" id="rdMinus" aria-label="لکھائی چھوٹی کریں">−</button><button class="btn" id="rdPlus" aria-label="لکھائی بڑی کریں">+</button></div>
+  <div class="rdBody" id="rdBody"></div>
+</div>
 <div class="sheet" id="sheet" hidden>
   <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popBig">
     <div class="kind" id="popKind"></div>
@@ -293,6 +342,8 @@ const TASKS=[
  {id:"slp",t:"کل رات 7 گھنٹے نیند پوری ہوئی"}
 ];
 const REMS=[
+ {id:"i1",t:"04:30",ib:"tahajjud",m:n=>`${n}، تہجد کا وقت ہو گیا ہے۔ اٹھ کر تہجد ادا کر لیں۔`,w:"رات کے آخری حصے میں کی گئی دعا کی بڑی فضیلت ہے۔"},
+ {id:"i2",t:"06:30",ib:"yaseen",m:n=>`${n}، فجر کے بعد سورہ یاسین شریف کی تلاوت کر لیں۔`,w:"ساتھ میں حزب البحر، سیفی شریف اور درود تاج شریف بھی پڑھ لیں، پھر عبادات والے صفحے پر ٹک لگائیں۔"},
  {id:"r1",t:"07:00",task:"wam",m:n=>`${n}، صبح بخیر! اٹھتے ہی ایک سے دو گلاس پانی پی لیں۔`,w:"پانی سے یورک ایسڈ نکلتا ہے اور دن اچھا شروع ہوتا ہے۔"},
  {id:"r2",t:"08:30",task:"bf",m:n=>`${n}، ناشتے کا وقت ہو گیا ہے۔ ایک روٹی اور آج کا ناشتہ کریں۔`,w:"ناشتے کے بعد بلیک کافی اور آدھا چمچ دارچینی لیں۔ چائے میں چینی نہیں۔"},
  {id:"r3",t:"10:30",task:null,m:n=>`${n}، پانی کا ایک گلاس پی لیں۔`,w:"آج کم سے کم دس گلاس پانی پینا ہے۔"},
@@ -303,6 +354,7 @@ const REMS=[
  {id:"r7",t:"17:30",task:"cof",m:n=>`${n}، چاہیں تو آج کی آخری بلیک کافی پی لیں۔`,w:"اس کے بعد کافی نہیں، ورنہ نیند خراب ہو گی۔"},
  {id:"r8",t:"19:30",task:"din",m:n=>`${n}، رات کے کھانے کا وقت ہو گیا ہے۔ صرف ایک روٹی اور سبزی۔`,w:"سونے سے کم از کم دو تین گھنٹے پہلے کھانا ختم کریں۔"},
  {id:"r9",t:"20:30",task:"walk2",m:n=>`${n}، واک کا دوسرا حصہ کرنے کا وقت ہو گیا ہے۔`,w:"فیٹی لیور، کولیسٹرول اور گیس، سب کے لیے واک سب سے اچھی دوا ہے۔"},
+ {id:"i3",t:"21:45",ib:"mulk",m:n=>`${n}، سونے سے پہلے سورہ ملک کی تلاوت کر لیں۔`,w:"سورہ مزمل بھی پڑھ لیں۔ آج کی نمازوں اور تلاوت پر ٹک لگانا نہ بھولیں۔"},
  {id:"r10",t:"22:30",task:null,m:n=>`${n}، سونے کا وقت ہو گیا ہے۔ آج کے کاموں پر ٹک لگا کر سو جائیں۔`,w:"سات گھنٹے کی نیند وزن کم کرنے میں مدد دیتی ہے۔"}
 ];
 const FOODS=[
@@ -351,6 +403,12 @@ const CONDS=[
  ["یورک ایسڈ","جوڑوں کا درد، گاؤٹ",["روزانہ 10 سے 12 گلاس پانی۔","بڑا گوشت، کلیجی، گردے، مغز، پائے اور گوشت کی یخنی نہیں۔","کولڈ ڈرنک اور میٹھے جوس سب سے زیادہ یورک ایسڈ بڑھاتے ہیں۔","وزن آہستہ کم کریں۔ فاقہ یا بہت تیز ڈائٹ سے یورک ایسڈ اچانک بڑھ جاتا ہے۔","بلیک کافی، لیموں اور کم چکنائی والا دہی مدد دیتے ہیں۔"]],
  ["پیٹ میں گیس","پیٹ پھولنا، گڑگڑاہٹ",["چنے، لوبیا اور ماش ہفتے میں ایک بار، آدھی کٹوری، رات بھر بھگو کر۔","مونگ اور مسور کی دال ہلکی ہیں، انہیں ترجیح دیں۔","بند گوبھی، گوبھی اور مولی گیس بنائیں تو کچھ دن چھوڑ دیں۔","آہستہ اور چبا کر کھائیں، کھانے کے فوراً بعد نہ لیٹیں۔","کھانے کے بعد 10 منٹ ٹہلیں۔ سونف یا اجوائن کا قہوہ پئیں۔","زیتون کا تیل اور کافی خالی پیٹ نہ لیں۔"]]
 ];
+const IB={ibN:[["fajr","فجر کی نماز"],["zuhr","ظہر کی نماز"],["asr","عصر کی نماز"],["maghrib","مغرب کی نماز"],["isha","عشاء کی نماز"],["tahajjud","تہجد کی نماز"]],
+ ibT:[["quran","قرآن پاک کی تلاوت","q"],["yaseen","سورہ یاسین شریف کی تلاوت","s:36"],["yaseen_s","سورہ یاسین شریف سنی","l:36"],["kahf","سورہ کہف کی تلاوت (جمعہ)","s:18"],["mulk","سورہ ملک کی تلاوت","s:67"],["muzzammil","سورہ مزمل کی تلاوت","s:73"]],
+ ibW:[["hizb","حزب البحر","w:hizb"],["saifi","سیفی شریف","w:saifi"],["chahal","چہل کاف","w:chahal"],["taj","درود تاج شریف","w:taj"]]};
+const WZ={hizb:"حزب البحر",saifi:"سیفی شریف",chahal:"چہل کاف",taj:"درود تاج شریف"};
+const WZT={};
+const IB_ALL=[].concat(IB.ibN,IB.ibT,IB.ibW);
 const TOTAL=TASKS.length+1, KEY="sehat-v1", SKEY="sehat-shown";
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,"0");
@@ -414,7 +472,7 @@ function renderVoice(){
 }
 $("voiceOn").onclick=()=>{voiceOn=!voiceOn;S.settings.voice=voiceOn;persist();renderVoice();unlock();if(voiceOn)speak(nm()+"، السلام علیکم! اب میں آپ کو وقت پر یاد دلاتا رہوں گا۔ ان شاء اللہ۔");else stopVoice()};
 try{speechSynthesis.onvoiceschanged=renderVoice}catch(e){}
-async function notify(p){try{if(!document.hidden||!("Notification" in window)||Notification.permission!=="granted")return;const reg=await navigator.serviceWorker.ready;reg.showNotification("صحت کا روزنامچہ",{body:p.big,tag:p.id||"sehat",icon:"icons/icon-192.png",badge:"icons/icon-192.png",vibrate:[250,120,250],renotify:true})}catch(e){}}
+async function notify(p){try{if(!document.hidden||!("Notification" in window)||Notification.permission!=="granted")return;const reg=await navigator.serviceWorker.ready;reg.showNotification("سنتِ ثلث",{body:p.big,tag:p.id||"sehat",icon:"icons/icon-192.png",badge:"icons/icon-192.png",vibrate:[250,120,250],renotify:true})}catch(e){}}
 
 /* ---------- popup ---------- */
 function openPop(p){
@@ -434,10 +492,10 @@ $("sheet").onclick=e=>{if(e.target===$("sheet"))closePop()};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&showing)closePop()});
 
 function remPop(r){
-  const k=todayKey(), task=r.task?TASKS.find(t=>t.id===r.task):null;
-  const done=task&&day(k).tasks&&day(k).tasks[r.task];
+  const k=todayKey(), task=r.task?TASKS.find(t=>t.id===r.task):(r.ib?{id:r.ib}:null);
+  const done=task&&(r.ib?(day(k).ib||{})[r.ib]:(day(k).tasks||{})[r.task]);
   openPop({id:r.id,clip:r.id,kind:"یاد دہانی · "+timeTxt(remTime(r)),big:r.m(nm()),why:r.w,acts:[
-    task&&!done?["ہاں، کر لیا",()=>{editDay(k,d=>{d.tasks[r.task]=true});renderAll()}]:["ٹھیک ہے",null],
+    task&&!done?["ہاں، کر لیا",()=>{editDay(k,d=>{if(r.ib){d.ib=d.ib||{};d.ib[r.ib]=true}else d.tasks[r.task]=true});renderAll()}]:["ٹھیک ہے",null],
     ["10 منٹ بعد",()=>{(shown[k]=shown[k]||{})[r.id]=Date.now()+600000;try{localStorage.setItem(SKEY,JSON.stringify(shown))}catch(e){}}]
   ]});
 }
@@ -485,6 +543,56 @@ function renderToday(){
    :d.stomach==="loose"?`<div class="advice r">آج زیتون کا تیل، کافی اور دارچینی بند کریں۔ او آر ایس یا نمک چینی کا پانی بار بار پئیں۔ کھچڑی، دہی چاول، ابلے آلو اور کیلا کھائیں۔<br><b>فوراً ڈاکٹر کے پاس جائیں اگر:</b> پاخانے میں خون آئے، بخار ہو، دست 2 دن سے زیادہ رہیں، کمزوری یا چکر آئیں، یا پیشاب بہت کم ہو جائے۔</div>`:"";
   $("jadvice").innerHTML=d.joint==="yes"?`<div class="advice r">پانی زیادہ پئیں (12 گلاس)، گوشت، یخنی اور میٹھا بالکل نہ لیں، جوڑ کو آرام دیں۔ اگر جوڑ سوج جائے، لال ہو جائے یا بخار ہو تو ڈاکٹر کو دکھائیں۔ درد کی گولی اپنی مرضی سے نہ لیں، خاص طور پر لیور کی وجہ سے۔</div>`:"";
   $("next").disabled=cur>=T;$("next").style.opacity=cur>=T?.35:1;
+}
+
+/* ---------- ibadat ---------- */
+function renderIbadat(){
+  const d=day(cur), ib=d.ib||{};
+  $("ibDate").textContent=(cur===todayKey()?"آج، ":"")+dateOf(cur).toLocaleDateString("ur-PK",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  for(const g in IB)$(g).innerHTML=IB[g].map(t=>`<li class="ibrow"><button data-ib="${t[0]}" aria-pressed="${!!ib[t[0]]}"><span class="box">${tick}</span><span class="tx">${t[1]}</span></button>${t[2]?`<button class="mini" data-read="${t[2]}">${t[2][0]==="l"?"سنیں":"پڑھیں"}</button>`:""}</li>`).join("");
+  const n=IB_ALL.filter(t=>ib[t[0]]).length, pc=Math.round(n/IB_ALL.length*100);
+  $("ibPct").textContent=num(pc);$("ibCnt").textContent=num(n)+" از "+num(IB_ALL.length);
+  $("ibArc").setAttribute("stroke-dashoffset",(314.16*(1-pc/100)).toFixed(1));
+  const nm5=["fajr","zuhr","asr","maghrib","isha"].filter(x=>ib[x]).length;
+  $("ibMsg").textContent=pc===100?"ماشاء اللہ "+nm()+"! آج کی ساری عبادات پوری۔ اللہ قبول فرمائے۔":nm5===5?"الحمد للہ، پانچوں نمازیں ادا ہو گئیں۔":nm()+"، "+num(5-nm5)+" نمازیں ابھی باقی ہیں۔";
+}
+document.querySelectorAll("#ibN,#ibT,#ibW").forEach(u=>u.onclick=e=>{const rd=e.target.closest("button[data-read]");if(rd){openRead(rd.dataset.read);return}const b=e.target.closest("button[data-ib]");if(!b)return;const id=b.dataset.ib;editDay(cur,d=>{d.ib=d.ib||{};d.ib[id]=!d.ib[id]});renderIbadat()});
+
+$("ibTabs").onclick=e=>{const b=e.target.closest("button[data-g]");if(!b)return;for(const x of $("ibTabs").children)x.setAttribute("aria-pressed",String(x===b));document.querySelectorAll("[data-sec]").forEach(c=>c.hidden=c.dataset.sec!==b.dataset.g)};
+$("openQuran").onclick=()=>openRead("q");
+let QD=null, rdStack=[];
+const arNum=n=>Number(n).toLocaleString("ar-EG");
+async function quran(){if(QD)return QD;const r=await fetch("quran.json");QD=await r.json();return QD}
+function setQs(){document.documentElement.style.setProperty("--qs",(S.settings.qs||27)+"px")}
+$("rdPlus").onclick=()=>{S.settings.qs=Math.min(44,(S.settings.qs||27)+2);persist();setQs()};
+$("rdMinus").onclick=()=>{S.settings.qs=Math.max(18,(S.settings.qs||27)-2);persist();setQs()};
+$("rdBack").onclick=()=>{const a=$("rdBody").querySelector("audio");if(a)a.pause();rdStack.pop();if(rdStack.length)openRead(rdStack.pop());else $("reader").hidden=true};
+async function openRead(key){
+  setQs();rdStack.push(key);$("reader").hidden=false;$("rdBody").scrollTop=0;
+  const body=$("rdBody");
+  if(key==="q"){
+    $("rdTitle").textContent="قرآن پاک";body.innerHTML='<div class="foot">لوڈ ہو رہا ہے…</div>';
+    const q=await quran();
+    const quick=[[36,"یاسین"],[18,"کہف"],[67,"ملک"],[73,"مزمل"],[55,"رحمن"],[56,"واقعہ"]];
+    body.innerHTML=`<div class="quick">${quick.map(x=>`<button class="mini" data-s="${x[0]}">سورہ ${x[1]}</button>`).join("")}</div><input type="search" id="sq" placeholder="سورت کا نام یا نمبر" style="margin:4px 0"><div class="sgrid" id="sg">${q.n.map((n,i)=>`<button data-s="${i+1}"><i>${i+1}</i><span>${esc(n)}</span></button>`).join("")}</div><div class="foot" style="margin-top:10px">متن: Tanzil Quran Text (رسم عثمانی)</div>`;
+    body.onclick=e=>{const b=e.target.closest("button[data-s]");if(b)openRead("s:"+b.dataset.s)};
+    $("sq").oninput=e=>{const v=e.target.value.trim();for(const b of $("sg").children){const i=b.dataset.s;b.hidden=!!v&&!(i===v||b.textContent.includes(v))}};
+    return;
+  }
+  if(key[0]==="s"||key[0]==="l"){
+    const n=Number(key.slice(2));$("rdTitle").textContent="سورہ "+(n===36?"یاسین شریف":n===18?"کہف":n===67?"ملک":n===73?"مزمل":"");body.innerHTML='<div class="foot">لوڈ ہو رہا ہے…</div>';
+    const q=await quran();if(!$("rdTitle").textContent.trim().split(" ")[1])$("rdTitle").textContent="سورہ "+q.n[n-1];
+    const au=`https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${n}.mp3`;
+    body.innerHTML=`<div class="rdBar"><audio controls preload="none" src="${au}"></audio></div><div class="foot" style="text-align:start;margin-bottom:6px">تلاوت سننے کے لیے انٹرنیٹ چاہیے (قاری مشاری راشد العفاسی)۔ پڑھنا بغیر انٹرنیٹ بھی ہو جاتا ہے۔</div>${n!==1&&n!==9?`<div class="qb">${esc(q.bis)}</div>`:""}<p class="qt">${q.a[n-1].map((a,i)=>esc(a)+` <span class="an">﴿${arNum(i+1)}﴾</span> `).join("")}</p>`;
+    body.onclick=null;
+    if(key[0]==="l"){const a=body.querySelector("audio");a.play().catch(()=>{})}
+    return;
+  }
+  if(key[0]==="w"){
+    const id=key.slice(2);$("rdTitle").textContent=WZ[id];body.onclick=null;
+    const t=WZT[id];
+    body.innerHTML=t?`<div class="qt wtext">${t}</div>`:`<div class="card"><h2>${WZ[id]}</h2><p class="msg">اس وظیفے کا متن ابھی ایپ میں شامل نہیں کیا گیا۔ متن آپ کی کتاب والے نسخے سے لفظ بہ لفظ شامل کیا جائے گا، تاکہ کوئی غلطی نہ ہو۔</p></div>`;
+  }
 }
 
 /* ---------- health ---------- */
@@ -592,19 +700,20 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe(chart);
 
-function renderAll(){if(!$("vToday").hidden)renderToday();if(!$("vAvoid").hidden)renderAvoid();if(!$("vHealth").hidden)renderHealth();if(!$("vHist").hidden)renderHist()}
+function renderAll(){if(!$("vToday").hidden)renderToday();if(!$("vIbadat").hidden)renderIbadat();if(!$("vAvoid").hidden)renderAvoid();if(!$("vHealth").hidden)renderHealth();if(!$("vHist").hidden)renderHist()}
 function show(v){
-  v=["avoid","health","record"].includes(v)?v:"today";
-  $("vToday").hidden=v!=="today";$("vAvoid").hidden=v!=="avoid";$("tAvoid").setAttribute("aria-pressed",String(v==="avoid"));$("vHealth").hidden=v!=="health";$("vHist").hidden=v!=="record";
+  v=["ibadat","avoid","health","record"].includes(v)?v:"today";
+  $("vToday").hidden=v!=="today";$("vIbadat").hidden=v!=="ibadat";$("tIbadat").setAttribute("aria-pressed",String(v==="ibadat"));$("vAvoid").hidden=v!=="avoid";$("tAvoid").setAttribute("aria-pressed",String(v==="avoid"));$("vHealth").hidden=v!=="health";$("vHist").hidden=v!=="record";
   $("tToday").setAttribute("aria-pressed",String(v==="today"));$("tHealth").setAttribute("aria-pressed",String(v==="health"));$("tHist").setAttribute("aria-pressed",String(v==="record"));
   renderAll();
 }
 $("tToday").onclick=()=>{location.hash="today";show("today")};
+$("tIbadat").onclick=()=>{location.hash="ibadat";show("ibadat")};
 $("tAvoid").onclick=()=>{location.hash="avoid";show("avoid")};
 $("tHealth").onclick=()=>{location.hash="health";show("health")};
 $("tHist").onclick=()=>{location.hash="record";show("record")};
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
-$("prev").onclick=()=>{cur=addDays(cur,-1);renderToday()};
+$("prev").onclick=()=>{cur=addDays(cur,-1);renderAll()};
 $("next").onclick=()=>{if(cur<todayKey()){cur=addDays(cur,1);renderToday()}};
 $("tasks").onclick=e=>{const b=e.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;edit(d=>{d.tasks[id]=!d.tasks[id]})};
 $("wPlus").onclick=()=>edit(d=>{d.water=Math.min(12,(d.water||0)+1)});
@@ -626,7 +735,7 @@ $("sync").textContent="آپ کا ریکارڈ اسی موبائل میں محف�
 let lastDay=todayKey();
 setInterval(()=>{const k=todayKey();if(k!==lastDay){if(cur===lastDay)cur=k;lastDay=k;renderAll()}checkRems()},30000);
 /* ---------- lock screen ---------- */
-const DEF_USER="mohsin", DEF_HASH="8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918";
+const URL_NAME=(new URLSearchParams(location.search).get("name")||"").trim().slice(0,40);
 const QUOTES=[["دو نعمتیں ایسی ہیں جن کے بارے میں بہت سے لوگ دھوکے میں ہیں: صحت اور فراغت۔","صحیح بخاری"],["صحت اللہ کی بڑی نعمت ہے، اس کی حفاظت شکر ادا کرنے کا ایک طریقہ ہے۔",""],["آج کا ہر اچھا قدم کل کی صحت ہے۔",""],["کم کھانا، زیادہ چلنا اور پانی پینا، یہی سب سے سستی دوا ہے۔",""],["بیماری آنے سے پہلے صحت کی قدر کر لیں۔",""]];
 let locked=true, hiddenAt=0;
 function checkRems(){if(locked)return;_baseCheckRems()}
@@ -636,21 +745,34 @@ async function renderPic(){
   const b=await clipGet("__photo");if(picUrl){URL.revokeObjectURL(picUrl);picUrl=null}
   const ph='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
   if(b){picUrl=URL.createObjectURL(b);$("lkPic").innerHTML=$("setPic").innerHTML='<img alt="تصویر">';$("lkPic").firstChild.src=picUrl;$("setPic").firstChild.src=picUrl}
-  else{$("lkPic").innerHTML=$("setPic").innerHTML='<img alt="تصویر" src="icons/photo.jpg">'}
+  else{$("lkPic").innerHTML=ph;$("setPic").innerHTML=ph}
 }
 function showLock(){
   locked=true;const q=QUOTES[new Date().getDate()%QUOTES.length];
   $("lkName").textContent="السلام علیکم"+(S.settings.name?"، "+S.settings.name:"");
   $("lkQ").innerHTML="";$("lkQ").append(q[0]);if(q[1]){const sm=document.createElement("small");sm.textContent=q[1];$("lkQ").append(sm)}
+  const fresh=!S.settings.passHash;
+  $("lkNew").hidden=!fresh;$("lkGo").textContent=fresh?"بنائیں اور کھولیں":"کھولیں";
+  if(fresh){$("lkName").textContent="خوش آمدید"+(URL_NAME?"، "+URL_NAME:"");$("lkNm").value=URL_NAME||S.settings.name||"";$("lkP").autocomplete="new-password"}
   $("lkU").value="";$("lkP").value="";$("lkE").textContent="";$("lock").hidden=false;
   if(showing){$("sheet").hidden=true;queue.unshift(showing);showing=null}
 }
 $("lkForm").onsubmit=async e=>{
   e.preventDefault();
-  const u=$("lkU").value.trim().toLowerCase(), want=(S.settings.user||DEF_USER).toLowerCase();
-  const okU=u===want||(!S.settings.user&&u==="محسن");
-  const okP=(await sha($("lkP").value))===(S.settings.passHash||DEF_HASH);
-  if(!okU||!okP){$("lkE").textContent="یوزر نیم یا پاس ورڈ غلط ہے۔";$("lkP").value="";return}
+  const u=$("lkU").value.trim().toLowerCase();
+  if(!S.settings.passHash){
+    const n=$("lkNm").value.trim(), pw=$("lkP").value, w=Number($("lkW").value);
+    if(!n){$("lkE").textContent="اپنا نام لکھیں۔";return}
+    if(!u){$("lkE").textContent="یوزر نیم بنائیں۔";return}
+    if(pw.length<4){$("lkE").textContent="پاس ورڈ کم از کم 4 حروف کا رکھیں۔";return}
+    S.settings.name=n;S.settings.user=u;S.settings.passHash=await sha(pw);S.settings.setup=true;S.settings.start=todayKey();
+    if(w>30){S.settings.startW=w;editDay(todayKey(),d=>{d.weight=String(w)})}
+    persist();renderSetup();
+  } else {
+    const okU=u===(S.settings.user||"").toLowerCase();
+    const okP=(await sha($("lkP").value))===S.settings.passHash;
+    if(!okU||!okP){$("lkE").textContent="یوزر نیم یا پاس ورڈ غلط ہے۔";$("lkP").value="";return}
+  }
   locked=false;$("lock").hidden=true;unlock();renderAll();
   if(queue.length)openPop(queue.shift());
   setTimeout(checkRems,600);
