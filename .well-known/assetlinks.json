@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.mohsinarabicedit.sunnatesuls",
+        "sha256_cert_fingerprints": ["6F:D1:2E:3D:6E:A1:27:81:3B:B6:1F:88:0C:DD:ED:78:E6:1E:7A:87:E6:3B:46:94:79:C9:5F:4E:A7:3E:9C:6D"]
+      }
+    }]
