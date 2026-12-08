@@ -1,4 +1,4 @@
-const CACHE="sehat-v18";
+const CACHE="sehat-v19";
 const FILES=["./","index.html","quran.json","fonts/AmiriQuran.ttf","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","fonts/NotoNastaliqUrdu-Variable.ttf","reminders.ics","img/hero.jpg","img/ex/walk.jpg","img/ex/wind.jpg","img/ex/squat.jpg","img/ex/wallpush.jpg","img/ex/bridge.jpg","img/ex/plank.jpg","img/ex/deadbug.jpg","img/ex/birddog.jpg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=="sehat-audio").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
