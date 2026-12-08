@@ -2,7 +2,7 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//sehat-roznamcha//UR
 CALSCALE:GREGORIAN
-X-WR-CALNAME:سنتِ ثلث
+X-WR-CALNAME:سنتِ ثلث (Sunnat-e-Suls)
 X-WR-TIMEZONE:Asia/Karachi
 BEGIN:VTIMEZONE
 TZID:Asia/Karachi

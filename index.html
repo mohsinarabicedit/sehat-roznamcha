@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سنتِ ثلث</title>
+<title>سنتِ ثلث · Sunnat-e-Suls</title>
 <meta name="theme-color" content="#0f5c4d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -22,7 +22,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/2 "Noto Nastaliq U
 .wrap{max-width:560px;margin:0 auto;padding:10px 14px 96px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;flex-wrap:wrap}
 .top h1{font-size:21px;margin:0;color:var(--tl);font-weight:600}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--card);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;background:var(--card);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 .tabs button{padding:0 2px!important;font-size:14px!important}
 .tabs button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer}
 .tabs button[aria-pressed=true],.btn.pri{background:var(--tl);color:var(--card);border-color:var(--tl)}
@@ -124,6 +124,15 @@ textarea{min-height:70px;resize:vertical}
 .qt .an{color:var(--am);font-size:.85em;white-space:nowrap}
 .qb{font-family:"Amiri Quran",serif;font-size:calc(var(--qs,27px)*1.05);text-align:center;color:var(--tl);margin:4px 0 12px;line-height:2.2}
 .wtext{font-size:var(--qs,22px);line-height:2.3}
+.exc{padding:12px}
+.exc .fig{background:var(--tlbg);border-radius:12px;display:block;width:100%;height:auto;max-height:170px}
+.exc h3{margin:8px 0 2px;font-size:18px;font-weight:600;color:var(--tl)}
+.exc .rx{display:inline-block;background:var(--am);color:#2e1c04;border-radius:8px;padding:0 8px;font-size:13px;margin:2px 0}
+.exc ol{margin:4px 0;padding-inline-start:20px;line-height:2.1;font-size:15px}
+.exc .ben{font-size:14px;line-height:2;color:var(--mut)}
+.exc .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.exc .acts a{text-decoration:none;display:inline-flex;align-items:center}
+.warnc{border-inline-start:4px solid var(--am)}
 .foot{font-size:12px;color:var(--mut);text-align:center;line-height:2}
 .sync{font-size:12px;color:var(--mut);text-align:center}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:12px}
@@ -145,6 +154,7 @@ textarea{min-height:70px;resize:vertical}
     <div class="pic" id="lkPic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
     <h1 id="lkName">السلام علیکم</h1>
     <div style="font-size:14px;color:#f0c27a">سنتِ ثلث · صحت و عبادت کا روزنامچہ</div>
+    <div dir="ltr" style="font-size:13px;color:#f0c27a;letter-spacing:.5px;font-family:system-ui,sans-serif">Sunnat-e-Suls · Health &amp; Worship Diary</div>
     <div class="q" id="lkQ"></div>
     <div id="lkNew" hidden>
       <div style="font-size:14px;line-height:2">پہلی بار: اپنا نام، یوزر نیم اور پاس ورڈ بنائیں۔ پاس ورڈ یاد رکھیں!</div>
@@ -159,8 +169,8 @@ textarea{min-height:70px;resize:vertical}
 </div>
 <div class="wrap">
 <div class="top">
-  <h1>سنتِ ثلث <small style="font-size:13px;color:var(--mut);font-weight:400">صحت و عبادت کا روزنامچہ</small></h1>
-  <div class="tabs"><button id="tToday" aria-pressed="true">آج</button><button id="tIbadat" aria-pressed="false">عبادات</button><button id="tAvoid" aria-pressed="false">پرہیز</button><button id="tHealth" aria-pressed="false">صحت</button><button id="tHist" aria-pressed="false">ریکارڈ</button></div>
+  <h1>سنتِ ثلث <small dir="ltr" style="font-size:12px;color:var(--mut);font-weight:400;font-family:system-ui,sans-serif">Sunnat-e-Suls</small> <small style="font-size:13px;color:var(--mut);font-weight:400">صحت و عبادت کا روزنامچہ</small></h1>
+  <div class="tabs"><button id="tToday" aria-pressed="true">آج</button><button id="tIbadat" aria-pressed="false">عبادات</button><button id="tEx" aria-pressed="false">ورزش</button><button id="tAvoid" aria-pressed="false">پرہیز</button><button id="tHealth" aria-pressed="false">صحت</button><button id="tHist" aria-pressed="false">ریکارڈ</button></div>
 </div>
 
 <section id="vToday">
@@ -229,6 +239,34 @@ textarea{min-height:70px;resize:vertical}
     <button class="btn pri" id="openQuran" style="width:100%;margin-top:8px">پورا قرآن پاک کھولیں (114 سورتیں)</button></div>
   <div class="card" data-sec="ibW" hidden><h2>وظائف</h2><ul class="tasks" id="ibW"></ul></div>
   <div class="foot">اللہ تعالیٰ قبول فرمائے اور استقامت عطا فرمائے۔</div>
+</section>
+
+<section id="vEx" hidden>
+  <div class="card hero" style="display:block">
+    <h2 style="margin-top:0">پیٹ کم کرنے کے لیے ورزش</h2>
+    <p class="msg" style="text-align:start">صرف پیٹ کی چربی کسی ایک ورزش سے کم نہیں ہوتی۔ پیٹ تب کم ہوتا ہے جب پورے جسم کی چربی کم ہو: <b>روز کی تیز واک + ہفتے میں 3 دن طاقت والی ورزش + کم کھانا</b>۔ یہی فیٹی لیور، کولیسٹرول اور یورک ایسڈ کے لیے بھی سب سے مفید ہے۔</p>
+    <div class="msg" style="text-align:start" id="exMsg"></div>
+  </div>
+  <div class="card warnc">
+    <h2>ہفتے کا پلان</h2>
+    <ol style="line-height:2.1;padding-inline-start:20px;margin:0">
+      <li><b>روزانہ:</b> تیز واک، دو حصوں میں («آج» والے صفحے پر وقت لکھا ہے)۔</li>
+      <li><b>پیر، بدھ، جمعہ:</b> نیچے والی ورزشیں 1 سے 7، کل 15 سے 20 منٹ۔</li>
+      <li><b>روز رات:</b> «گیس نکالنے والی» ورزش (نمبر 8)، سونے سے پہلے۔</li>
+      <li>پہلے 2 ہفتے کم گنتی سے شروع کریں، پھر آہستہ آہستہ بڑھائیں۔</li>
+    </ol>
+  </div>
+  <div id="exList"></div>
+  <div class="card warnc">
+    <h2>احتیاط</h2>
+    <ul style="line-height:2.1;padding-inline-start:20px;margin:0">
+      <li>کھانے کے فوراً بعد ورزش نہ کریں، کم از کم 1.5 گھنٹہ بعد۔ (واک کھانے کے بعد ٹھیک ہے۔)</li>
+      <li>یورک ایسڈ کی وجہ سے: اچھل کود اور دوڑ والی ورزش ابھی نہ کریں، ورزش کے ساتھ پانی زیادہ پئیں۔ اگر جوڑ سوجا ہوا یا گرم ہو تو اس دن آرام کریں۔</li>
+      <li>سینے میں درد، چکر یا سانس بہت پھولے تو فوراً رک جائیں اور ڈاکٹر سے ملیں۔</li>
+      <li>کمر یا گھٹنے میں درد ہو تو وہ ورزش چھوڑ دیں اور ڈاکٹر یا فزیو تھراپسٹ سے پوچھیں۔</li>
+    </ul>
+  </div>
+  <div class="foot">تصویریں ورزش کا طریقہ سمجھانے کے لیے سادہ اشکال ہیں۔ ویڈیو کے بٹن یوٹیوب پر اس ورزش کی تلاش کھولتے ہیں؛ NHS یا فزیو تھراپسٹ کے چینل والی ویڈیو دیکھیں۔ مستند حوالہ: <a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" target="_blank" rel="noopener">NHS: Strength exercises</a></div>
 </section>
 
 <section id="vAvoid" hidden>
@@ -595,6 +633,82 @@ async function openRead(key){
   }
 }
 
+/* ---------- exercise ---------- */
+// poses: h head, n neck/shoulder, p hip, k/f knee/foot (leg 1, leg 2), e/w elbow/hand (arm 1, arm 2)
+const ST={h:[80,17],n:[80,28],p:[80,52],k:[80,72],f:[80,92],k2:[80,72],f2:[80,92],e:[80,41],w:[80,54],e2:[80,41],w2:[80,54]};
+const P=(o)=>Object.assign({},ST,o);
+const EX=[
+ {id:"walk",t:"تیز واک",rx:"روزانہ، دو حصوں میں",
+  a:P({k:[88,72],f:[95,92],k2:[73,72],f2:[66,90],e:[73,40],w:[69,52],e2:[87,40],w2:[93,50]}),
+  b:P({k:[73,72],f:[66,90],k2:[88,72],f2:[95,92],e:[87,40],w:[93,50],e2:[73,40],w2:[69,52]}),
+  s:["سیدھے کھڑے ہو کر چلیں، نظر سامنے۔","قدم تیز رکھیں کہ بات کر سکیں مگر گانا نہ گا سکیں۔","بازو ساتھ ساتھ ہلائیں۔"],
+  ben:"چربی جلانے کی سب سے محفوظ اور مفید ورزش۔ فیٹی لیور اور کولیسٹرول دونوں میں فائدہ۔ کھانے کے بعد 10 منٹ واک سے گیس بھی کم ہوتی ہے۔",q:"brisk walking correct technique"},
+ {id:"squat",t:"کرسی والی اسکواٹ",rx:"10 بار × 2 سیٹ",chair:1,
+  a:ST,
+  b:P({h:[75,34],n:[72,44],p:[62,66],k:[82,70],f:[80,92],k2:[82,70],f2:[80,92],e:[84,46],w:[98,46],e2:[84,46],w2:[98,46]}),
+  s:["کرسی کے آگے کھڑے ہوں، پاؤں کندھوں جتنے کھلے۔","کولہے پیچھے کر کے آہستہ بیٹھیں جیسے کرسی پر بیٹھ رہے ہوں، بازو آگے۔","کرسی کو چھوتے ہی ایڑیوں کے زور سے واپس کھڑے ہوں۔"],
+  ben:"ٹانگوں اور کولہوں کے سب سے بڑے پٹھے کام کرتے ہیں، اس لیے زیادہ کیلوری جلتی ہے اور شوگر بہتر رہتی ہے۔",q:"chair squat sit to stand exercise NHS"},
+ {id:"wallpush",t:"دیوار والے پش اپ",rx:"10 بار × 2 سیٹ",wall:1,
+  a:P({h:[106,24],n:[100,34],p:[86,61],k:[78,77],f:[70,92],k2:[78,77],f2:[70,92],e:[114,37],w:[128,40],e2:[114,37],w2:[128,40]}),
+  b:P({h:[116,32],n:[110,41],p:[92,64],k:[81,78],f:[70,92],k2:[81,78],f2:[70,92],e:[117,54],w:[128,42],e2:[117,54],w2:[128,42]}),
+  s:["دیوار سے ایک بازو کے فاصلے پر کھڑے ہوں، ہاتھ کندھوں کی اونچائی پر دیوار پر۔","جسم سیدھا رکھ کر کہنیاں موڑیں اور سینہ دیوار کے قریب لائیں۔","ہاتھوں سے دھکیل کر واپس آئیں۔"],
+  ben:"سینے، کندھوں اور بازوؤں کی طاقت۔ گھٹنوں اور کمر پر بوجھ نہیں۔ آسان لگے تو بعد میں میز یا زمین پر کریں۔",q:"wall push up exercise NHS"},
+ {id:"bridge",t:"گلوٹ برج (کمر اٹھانا)",rx:"12 بار × 2 سیٹ",
+  a:P({h:[30,84],n:[42,88],p:[70,89],k:[88,74],f:[100,91],k2:[88,74],f2:[100,91],e:[56,90],w:[68,91],e2:[56,90],w2:[68,91]}),
+  b:P({h:[30,84],n:[42,88],p:[70,73],k:[90,67],f:[100,91],k2:[90,67],f2:[100,91],e:[56,90],w:[68,91],e2:[56,90],w2:[68,91]}),
+  s:["کمر کے بل لیٹیں، گھٹنے موڑ کر پاؤں زمین پر۔","پیٹ ہلکا سا اندر کھینچیں اور کولہے اوپر اٹھائیں، کندھوں سے گھٹنوں تک سیدھی لائن۔","2 سیکنڈ رکیں، آہستہ نیچے آئیں۔"],
+  ben:"کمر کے نچلے حصے اور کولہوں کو مضبوط کرتی ہے، پیٹ کے پٹھے بھی کام کرتے ہیں۔ کمر درد سے بچاتی ہے۔",q:"glute bridge exercise physiotherapist"},
+ {id:"plank",t:"پلانک",rx:"15 سے 30 سیکنڈ × 3",
+  a:P({h:[121,62],n:[110,68],p:[76,79],k:[60,90],f:[44,82],k2:[60,90],f2:[44,82],e:[110,90],w:[127,91],e2:[110,90],w2:[127,91]}),
+  b:P({h:[121,63],n:[110,68],p:[74,78],k:[52,84],f:[30,90],k2:[52,84],f2:[30,90],e:[110,90],w:[127,91],e2:[110,90],w2:[127,91]}),
+  s:["پہلے گھٹنوں کے بل (پہلی تصویر)، کہنیاں کندھوں کے نیچے۔","آسان لگے تو پاؤں کی انگلیوں پر (دوسری تصویر)، سر سے ایڑی تک سیدھی لائن۔","پیٹ اندر کھینچ کر رکھیں، سانس نہ روکیں، کمر نیچے نہ لٹکے۔"],
+  ben:"پیٹ کے اندرونی پٹھے مضبوط ہوتے ہیں، پیٹ اندر رہتا ہے اور کمر کو سہارا ملتا ہے۔",q:"how to do a plank for beginners knee plank"},
+ {id:"deadbug",t:"ڈیڈ بگ",rx:"ہر طرف 8 بار",
+  a:P({h:[40,84],n:[52,87],p:[80,88],k:[92,68],f:[108,71],k2:[92,68],f2:[108,71],e:[55,72],w:[57,56],e2:[55,72],w2:[57,56]}),
+  b:P({h:[40,84],n:[52,87],p:[80,88],k:[92,68],f:[108,71],k2:[101,84],f2:[121,86],e:[42,78],w:[27,80],e2:[55,72],w2:[57,56]}),
+  s:["کمر کے بل لیٹیں، بازو چھت کی طرف، گھٹنے 90 درجے پر اوپر۔","کمر زمین سے لگی رکھیں؛ ایک بازو سر کے پیچھے اور الٹی ٹانگ آگے سیدھی کریں۔","واپس آئیں اور دوسری طرف کریں۔ آہستہ، سانس کے ساتھ۔"],
+  ben:"پیٹ کی بہترین اور محفوظ ورزش، کمر پر زور نہیں پڑتا۔ کرنچ (اٹھک بیٹھک) سے بہتر۔",q:"dead bug exercise physiotherapist"},
+ {id:"birddog",t:"برڈ ڈاگ",rx:"ہر طرف 8 بار",
+  a:P({h:[120,58],n:[110,64],p:[70,64],k:[70,91],f:[50,91],k2:[70,91],f2:[50,91],e:[110,78],w:[110,91],e2:[110,78],w2:[110,91]}),
+  b:P({h:[120,58],n:[110,64],p:[70,64],k:[70,91],f:[50,91],k2:[50,65],f2:[30,64],e:[124,61],w:[140,59],e2:[110,78],w2:[110,91]}),
+  s:["ہاتھوں اور گھٹنوں کے بل آئیں، ہاتھ کندھوں کے نیچے، گھٹنے کولہوں کے نیچے۔","ایک بازو آگے اور الٹی ٹانگ پیچھے سیدھی کریں، کمر سیدھی رہے۔","2 سیکنڈ رکیں، واپس آئیں، دوسری طرف۔"],
+  ben:"پیٹ، کمر اور توازن تینوں کے لیے۔ کمر درد والوں کے لیے بھی محفوظ۔",q:"bird dog exercise physiotherapist"},
+ {id:"wind",t:"گیس نکالنے والی ورزش (پون مکت آسن)",rx:"20 سے 30 سیکنڈ × 3، رات کو",
+  a:P({h:[30,84],n:[42,87],p:[72,88],k:[94,89],f:[116,90],k2:[94,89],f2:[116,90],e:[56,90],w:[68,91],e2:[56,90],w2:[68,91]}),
+  b:P({h:[34,81],n:[45,85],p:[72,88],k:[63,66],f:[84,70],k2:[63,66],f2:[84,70],e:[54,73],w:[67,69],e2:[54,73],w2:[67,69]}),
+  s:["کمر کے بل لیٹیں۔","دونوں گھٹنے سینے کی طرف لائیں اور بازوؤں سے پکڑ لیں۔","آرام سے سانس لیں، 20 سے 30 سیکنڈ رکیں، پھر ٹانگیں سیدھی کریں۔"],
+  ben:"پیٹ پر ہلکا دباؤ پڑتا ہے جس سے پھنسی ہوئی گیس نکلتی ہے اور پیٹ ہلکا ہوتا ہے۔ قبض میں بھی مفید۔",q:"knees to chest stretch for gas relief"}
+];
+const LIMBS=[["n","p"],["p","k"],["k","f"],["p","k2"],["k2","f2"],["n","e"],["e","w"],["n","e2"],["e2","w2"]];
+function figSvg(x){
+  const props=x.chair?'<rect x="50" y="62" width="16" height="4" fill="var(--mut)"/><rect x="50" y="62" width="3" height="30" fill="var(--mut)"/><rect x="63" y="66" width="3" height="26" fill="var(--mut)"/><rect x="48" y="36" width="3" height="30" fill="var(--mut)"/>':x.wall?'<rect x="129" y="8" width="6" height="84" fill="var(--mut)" opacity=".5"/>':"";
+  return `<svg class="fig" viewBox="0 0 160 100" data-ex="${x.id}" role="img" aria-label="${x.t} کا طریقہ"><line x1="6" y1="93" x2="154" y2="93" stroke="var(--ln)" stroke-width="2"/>${props}<g stroke="var(--tl)" stroke-width="4.5" stroke-linecap="round" fill="none">${LIMBS.map(()=>'<line/>').join("")}</g><circle r="7" fill="var(--tl)"/></svg>`;
+}
+function drawFig(svg,po){
+  const ls=svg.querySelectorAll("g line");LIMBS.forEach((l,i)=>{const a=po[l[0]],b=po[l[1]];ls[i].setAttribute("x1",a[0]);ls[i].setAttribute("y1",a[1]);ls[i].setAttribute("x2",b[0]);ls[i].setAttribute("y2",b[1])});
+  const c=svg.querySelector("circle");c.setAttribute("cx",po.h[0]);c.setAttribute("cy",po.h[1]);
+}
+let exRaf=0;
+const exReduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function exAnim(on){
+  cancelAnimationFrame(exRaf);if(!on)return;
+  const svgs=[...document.querySelectorAll("#exList svg[data-ex]")];
+  const step=t=>{
+    const c=(t/3200)%1, e=c<.15?0:c<.5?(c-.15)/.35:c<.65?1:1-(c-.65)/.35, k=exReduce?1:e*e*(3-2*e);
+    for(const sv of svgs){const x=EX.find(z=>z.id===sv.dataset.ex),po={};for(const j in x.a)po[j]=[x.a[j][0]+(x.b[j][0]-x.a[j][0])*k,x.a[j][1]+(x.b[j][1]-x.a[j][1])*k];drawFig(sv,po)}
+    if(!exReduce)exRaf=requestAnimationFrame(step);
+  };
+  exRaf=requestAnimationFrame(step);
+}
+function renderEx(){
+  const d=day(cur), ex=d.ex||{};
+  const n=EX.filter(x=>ex[x.id]).length;
+  $("exMsg").textContent=(cur===todayKey()?"آج ":"اس دن ")+num(n)+" از "+num(EX.length)+" ورزشیں ہو گئیں۔"+(n?" شاباش "+nm()+"!":"");
+  $("exList").innerHTML=EX.map((x,i)=>`<div class="card exc">${figSvg(x)}<h3>${num(i+1)}۔ ${x.t}</h3><span class="rx">${x.rx}</span><ol>${x.s.map(t=>`<li>${t}</li>`).join("")}</ol><div class="ben"><b>فائدہ:</b> ${x.ben}</div><div class="acts"><button class="btn ${ex[x.id]?"pri":""}" data-exd="${x.id}" aria-pressed="${!!ex[x.id]}">${ex[x.id]?"✓ آج کر لی":"آج کر لی؟ ٹک لگائیں"}</button><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.q)}">ویڈیو دیکھیں</a></div></div>`).join("");
+  exAnim(!$("vEx").hidden);
+}
+$("exList").onclick=e=>{const b=e.target.closest("button[data-exd]");if(!b)return;const id=b.dataset.exd;editDay(cur,d=>{d.ex=d.ex||{};d.ex[id]=!d.ex[id]});renderEx()};
+
 /* ---------- health ---------- */
 function renderHealth(){
   const q=($("fq").value||"").trim();
@@ -700,14 +814,15 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe(chart);
 
-function renderAll(){if(!$("vToday").hidden)renderToday();if(!$("vIbadat").hidden)renderIbadat();if(!$("vAvoid").hidden)renderAvoid();if(!$("vHealth").hidden)renderHealth();if(!$("vHist").hidden)renderHist()}
+function renderAll(){if(!$("vToday").hidden)renderToday();if(!$("vEx").hidden)renderEx();if(!$("vIbadat").hidden)renderIbadat();if(!$("vAvoid").hidden)renderAvoid();if(!$("vHealth").hidden)renderHealth();if(!$("vHist").hidden)renderHist()}
 function show(v){
-  v=["ibadat","avoid","health","record"].includes(v)?v:"today";
-  $("vToday").hidden=v!=="today";$("vIbadat").hidden=v!=="ibadat";$("tIbadat").setAttribute("aria-pressed",String(v==="ibadat"));$("vAvoid").hidden=v!=="avoid";$("tAvoid").setAttribute("aria-pressed",String(v==="avoid"));$("vHealth").hidden=v!=="health";$("vHist").hidden=v!=="record";
+  v=["ibadat","ex","avoid","health","record"].includes(v)?v:"today";
+  $("vToday").hidden=v!=="today";$("vIbadat").hidden=v!=="ibadat";$("vEx").hidden=v!=="ex";$("tEx").setAttribute("aria-pressed",String(v==="ex"));exAnim(v==="ex");$("tIbadat").setAttribute("aria-pressed",String(v==="ibadat"));$("vAvoid").hidden=v!=="avoid";$("tAvoid").setAttribute("aria-pressed",String(v==="avoid"));$("vHealth").hidden=v!=="health";$("vHist").hidden=v!=="record";
   $("tToday").setAttribute("aria-pressed",String(v==="today"));$("tHealth").setAttribute("aria-pressed",String(v==="health"));$("tHist").setAttribute("aria-pressed",String(v==="record"));
   renderAll();
 }
 $("tToday").onclick=()=>{location.hash="today";show("today")};
+$("tEx").onclick=()=>{location.hash="ex";show("ex")};
 $("tIbadat").onclick=()=>{location.hash="ibadat";show("ibadat")};
 $("tAvoid").onclick=()=>{location.hash="avoid";show("avoid")};
 $("tHealth").onclick=()=>{location.hash="health";show("health")};
