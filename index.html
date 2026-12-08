@@ -34,7 +34,31 @@ html[lang=en] .tabs button{font-size:11.5px!important}
 .tabs button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer}
 .tabs button[aria-pressed=true],.btn.pri{background:var(--tl);color:var(--card);border-color:var(--tl)}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--am);outline-offset:2px}
-.hmHi{font-size:15px;color:var(--mut);margin:12px 2px 4px}
+.hmHero{position:relative;overflow:hidden;border-radius:20px;padding:16px 16px 14px;margin:10px 0 12px;min-height:196px;color:#f7efe2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23efe6d6' stroke-opacity='.14'%3E%3Cpath d='M28 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='4'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(150deg,#7c2739,#4a1622)}
+.heroTxt{position:relative;z-index:1;max-width:68%}
+.hmHero .hmHi{font-size:20px;font-weight:600;line-height:1.8;animation:tipIn .6s ease-out both}
+.hDate{font-size:12.5px;opacity:.85;line-height:1.8;animation:tipIn .6s .15s ease-out both}
+.arch{position:absolute;left:10px;bottom:0;width:96px;height:150px;z-index:0;animation:archIn 1s ease-out both}
+.tip{position:relative;z-index:1;margin-top:12px;max-width:68%;background:rgba(255,253,249,.97);color:#2a1a1d;border-radius:14px;padding:8px 12px 6px;font-size:14px;line-height:1.95;box-shadow:0 6px 18px rgba(40,6,14,.28)}
+.tip.pop{animation:tipIn .55s cubic-bezier(.2,.9,.3,1.3) both}
+.tip small{display:block;color:#9c7444;font-size:11.5px;line-height:1.6}
+.tip::after{content:"";position:absolute;bottom:-7px;right:22px;border:8px solid transparent;border-top-color:rgba(255,253,249,.97);border-bottom:0}
+@keyframes tipIn{0%{opacity:0;transform:translateY(10px) scale(.95)}100%{opacity:1;transform:none}}
+@keyframes archIn{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:none}}
+.hmGrid button{animation:tipIn .45s ease-out both}
+.hmGrid button:nth-child(2){animation-delay:.05s}.hmGrid button:nth-child(3){animation-delay:.1s}.hmGrid button:nth-child(4){animation-delay:.15s}.hmGrid button:nth-child(5){animation-delay:.2s}.hmGrid button:nth-child(6){animation-delay:.25s}.hmGrid button:nth-child(7){animation-delay:.3s}
+@media (min-width:900px){
+ .wrap.wide{max-width:1040px}
+ .wrap.wide .hmHero{min-height:250px;padding:30px 36px}
+ .hmHero .hmHi{font-size:28px}.hDate{font-size:14px}
+ .heroTxt{max-width:60%}
+ .wrap.wide .tip{max-width:52%;font-size:15.5px;padding:10px 16px 8px}
+ .wrap.wide .arch{width:160px;height:220px;left:48px}
+ .wrap.wide .hmGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ .wrap.wide .hmGrid button{min-height:110px}
+ .wrap.wide .hmGrid button.top{grid-column:span 2;min-height:110px}
+}
+@media (prefers-reduced-motion:reduce){.hmHero *,.hmGrid button,.tip.pop{animation:none!important}}
 .hmGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
 .hmGrid button{font:inherit;text-align:start;display:flex;flex-direction:column;gap:2px;justify-content:center;min-height:84px;padding:12px 14px;border-radius:16px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer}
 .hmGrid button b{font-size:17px;font-weight:600;color:var(--tl)}.hmGrid button small{font-size:12.5px;color:var(--mut)}
@@ -203,7 +227,11 @@ textarea{min-height:70px;resize:vertical}
 </div>
 
 <section id="vHome" hidden>
-  <div class="hmHi" id="hmHi"></div>
+  <div class="hmHero" id="hmHero">
+    <svg class="arch" viewBox="0 0 120 170" aria-hidden="true"><g fill="none" stroke="#efe6d6" stroke-width="2.2" stroke-linecap="round"><path d="M8 170V78Q8 30 60 8q52 22 52 70v92" stroke-opacity=".55"/><path d="M22 170V82q0-38 38-58 38 20 38 58v88" stroke-opacity=".32"/><path d="M60 24v34" stroke-opacity=".45"/></g><g fill="#e9d8bb"><path d="M52 74h16l-2 22H54z" opacity=".9"/><circle cx="60" cy="100" r="3" opacity=".9"/></g><path d="M66 120a12 12 0 1 1-6-22 9.5 9.5 0 1 0 6 22z" fill="#e9d8bb" opacity=".95"/><path d="M74 104l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#e9d8bb"/></svg>
+    <div class="heroTxt"><div class="hmHi" id="hmHi"></div><div class="hDate" id="hmDate"></div></div>
+    <div class="tip" id="hmTip" aria-live="polite"><span id="hmTipT"></span><small id="hmTipS"></small></div>
+  </div>
   <div class="hmGrid" id="hmGrid"></div>
   <div class="hmPref"><label for="hmFirst">سب سے پہلے کیا ہو؟</label><select id="hmFirst"></select></div>
 </section>
@@ -878,15 +906,20 @@ function goHome(k){if(k==="quran"){location.hash="ibadat";show("ibadat");openRea
 function renderHome(){
   const f=S.settings.first||"quran",L=[...HOME].sort((a,b)=>(b[0]===f)-(a[0]===f));
   $("hmHi").textContent=(EN_ON?"Assalamu alaikum":"السلام علیکم")+(S.settings.name?"، "+S.settings.name:"");
+  try{const d=new Date(),g=d.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"}),h=new Intl.DateTimeFormat((EN_ON?"en":"ur")+"-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d);$("hmDate").textContent=g+" · "+h}catch(e){}
+  setTimeout(tipNext,0);
   $("hmGrid").innerHTML=L.map((x,i)=>`<button data-h="${x[0]}"${i===0?' class="top"':""}><b>${x[1]}</b><small>${x[2]}</small></button>`).join("");
   $("hmFirst").innerHTML=HOME.map(x=>`<option value="${x[0]}"${x[0]===f?" selected":""}>${x[1]}</option>`).join("");
 }
+let tipI=-1,tipTm=0;
+function tipNext(){clearTimeout(tipTm);if($("vHome").hidden)return;let Q=[];try{Q=QUOTES}catch(e){}if(!Q.length)return;tipI=tipI<0?new Date().getDate()%Q.length:(tipI+1)%Q.length;const q=Q[tipI],t=$("hmTip");$("hmTipT").textContent=q[0];$("hmTipS").textContent=q[1]||"";t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop");tipTm=setTimeout(tipNext,8000)}
+$("hmTip").onclick=tipNext;
 $("hmGrid").onclick=e=>{const b=e.target.closest("button[data-h]");if(b)goHome(b.dataset.h)};
 $("hmFirst").onchange=e=>{S.settings.first=e.target.value;persist();renderHome()};
 $("tHome").onclick=()=>{location.hash="home";show("home")};
 function show(v){
   v=["home","ibadat","ex","avoid","health","record"].includes(v)?v:"today";
-  $("vHome").hidden=v!=="home";$("tHome").setAttribute("aria-pressed",String(v==="home"));if(v==="home")renderHome();
+  $("vHome").hidden=v!=="home";document.querySelector(".wrap").classList.toggle("wide",v==="home");$("tHome").setAttribute("aria-pressed",String(v==="home"));if(v==="home")renderHome();
   $("vToday").hidden=v!=="today";$("vIbadat").hidden=v!=="ibadat";$("vEx").hidden=v!=="ex";$("tEx").setAttribute("aria-pressed",String(v==="ex"));$("tIbadat").setAttribute("aria-pressed",String(v==="ibadat"));$("vAvoid").hidden=v!=="avoid";$("tAvoid").setAttribute("aria-pressed",String(v==="avoid"));$("vHealth").hidden=v!=="health";$("vHist").hidden=v!=="record";
   $("tToday").setAttribute("aria-pressed",String(v==="today"));$("tHealth").setAttribute("aria-pressed",String(v==="health"));$("tHist").setAttribute("aria-pressed",String(v==="record"));
   renderAll();
