@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صحت کا روزنامچہ</title>
+<meta name="theme-color" content="#0f5c4d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+/* VOICE: kind, plain, encouraging; a friend keeping your daily register and calling you by name
+   IDEA: a printed daily diet register (roznamcha) you tick with a pen
+   PICTURE: big progress ring for today, then the tick list itself; food guide as coloured chips
+   COLOUR and TYPE: deep teal + paper white + amber accent, red only for harmful; Noto Nastaliq Urdu
+   LAYOUT: one phone column; tabs today / health / record; 44px targets; reminder sheet from the bottom */
+@font-face{font-family:"Noto Nastaliq Urdu";src:url(fonts/NotoNastaliqUrdu-Variable.ttf) format("truetype");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f6,#0d1716);--card:light-dark(#ffffff,#15221f);--ink:light-dark(#1b2826,#e6efec);--mut:light-dark(#5d6e6a,#9db3ad);--tl:light-dark(#0f5c4d,#5fc9ad);--tlbg:light-dark(#e3f3ee,#173b33);--am:light-dark(#b2620f,#f0a94b);--ambg:light-dark(#fdf3e3,#33260f);--rd:light-dark(#b0402a,#ff8a70);--rdbg:light-dark(#fdeee9,#3a1d16);--ln:light-dark(#dce7e3,#24352f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/2 "Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:10px 14px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;flex-wrap:wrap}
+.top h1{font-size:21px;margin:0;color:var(--tl);font-weight:600}
+.tabs{display:flex;gap:5px}
+.tabs button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true],.btn.pri{background:var(--tl);color:var(--card);border-color:var(--tl)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:10px 14px;margin:10px 0}
+.datebar{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.datebar .btn{width:48px;padding:0;font-size:22px;line-height:1}
+.dt{text-align:center;line-height:1.9}.dt b{display:block;font-size:17px}.dt small{color:var(--mut);font-size:13px}
+.hero{display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:116px;height:116px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.5;font-size:26px;color:var(--tl);font-weight:600}
+.ring .n small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.msg{font-size:15px;line-height:2}
+.voicebar{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--ambg);border-color:transparent}
+.voicebar p{margin:0;font-size:14px;line-height:1.9}
+.menu{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;font-size:15px;line-height:2.1}
+.menu dt{color:var(--am)}.menu dd{margin:0}
+h2{font-size:17px;margin:4px 0;color:var(--tl);font-weight:600}
+h3{font-size:15px;margin:6px 0 0;font-weight:600}
+ul.tasks{list-style:none;margin:0;padding:0}
+.tasks button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;font:inherit;font-size:15px;line-height:1.9;text-align:start;background:none;border:0;border-bottom:1px solid var(--ln);color:var(--ink);padding:6px 2px;cursor:pointer}
+.tasks li:last-child button{border-bottom:0}
+.box{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--ln);display:grid;place-items:center;transition:background .15s}
+.box svg{width:18px;height:18px;opacity:0}
+.tasks button[aria-pressed=true] .box{background:var(--tl);border-color:var(--tl)}
+.tasks button[aria-pressed=true] .box svg{opacity:1}
+.tasks button[aria-pressed=true] .tx{color:var(--mut)}
+.tx small{display:block;font-size:12px;color:var(--mut);line-height:1.6}
+.water{display:flex;align-items:center;gap:10px}
+.glasses{display:flex;gap:3px;flex-wrap:wrap;flex:1;justify-content:center}
+.gl{width:14px;height:24px;border:2px solid var(--tl);border-top:0;border-radius:0 0 6px 6px;opacity:.35}
+.gl.on{background:var(--tl);opacity:1}
+.water .btn{width:48px;padding:0;font-size:22px;flex:none}
+label.f{display:block;font-size:15px;margin:4px 0 0}
+input[type=number],input[type=date],input[type=time],input[type=text],input[type=search],textarea{font-size:16px;line-height:1.8;font-family:inherit;width:100%;min-height:44px;padding:4px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chips button{font:inherit;font-size:15px;min-height:44px;padding:0 15px;border-radius:22px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--tlbg);border-color:var(--tl);color:var(--tl)}
+.advice{font-size:14px;line-height:2.1;border-radius:12px;padding:6px 12px;margin-top:8px}
+.advice.g{background:var(--ambg)}.advice.r{background:var(--rdbg)}
+.cond{border-inline-start:0}
+.cond ul{margin:0;padding-inline-start:20px;font-size:14px;line-height:2.1}
+.cond .tag{display:inline-block;font-size:12px;padding:0 10px;border-radius:10px;background:var(--tlbg);color:var(--tl);margin-inline-start:6px}
+.avoid{list-style:none;margin:0;padding:0}.avoid button{display:block;width:100%;text-align:start;font:inherit;background:none;border:0;border-bottom:1px solid var(--ln);color:var(--ink);padding:6px 2px;cursor:pointer;line-height:1.9}.avoid li:last-child button{border-bottom:0}.avoid b{display:block;font-size:16px;font-weight:600}.avoid small{display:block;font-size:13px;color:var(--mut)}
+.foods{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.foods button{font:inherit;font-size:14px;min-height:44px;padding:0 13px;border-radius:22px;border:1.5px solid;cursor:pointer;background:var(--card)}
+.foods .g{border-color:var(--tl);color:var(--tl)}.foods .y{border-color:var(--am);color:var(--am)}.foods .r{border-color:var(--rd);color:var(--rd)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:6px 12px;line-height:1.8}
+.stat small{color:var(--mut);font-size:13px;display:block}.stat b{font-size:23px;color:var(--tl);font-weight:600}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr}
+.grid30{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.grid30 button{font:inherit;font-size:14px;line-height:1.4;aspect-ratio:1;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+.grid30 button small{display:block;font-size:11px}
+.p1{background:var(--ambg)!important}.p2{background:var(--tlbg)!important}.p3{background:var(--tl)!important;color:var(--card)!important}
+.today{outline:2px solid var(--am)}
+.remrow{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;align-items:center;border-bottom:1px solid var(--ln);padding:4px 0;font-size:14px;line-height:1.9}
+.remrow:last-child{border-bottom:0}
+.recs{display:flex;gap:6px;margin-top:2px;flex-wrap:wrap}.mini{font:inherit;font-size:13px;min-height:38px;padding:0 10px;border-radius:9px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer}.mini:disabled{opacity:.4}.mini.on{background:var(--rd);color:#fff;border-color:var(--rd)}
+.err{color:var(--rd);font-size:13px}
+.foot a{color:var(--tl)}
+.foot{font-size:12px;color:var(--mut);text-align:center;line-height:2}
+.sync{font-size:12px;color:var(--mut);text-align:center}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:12px}
+.sheet[hidden]{display:none}
+.pop{background:var(--card);border-radius:20px;max-width:520px;width:100%;padding:14px 18px 16px;border-top:6px solid var(--tl);animation:up .25s ease-out}
+.pop.y{border-top-color:var(--am)}.pop.r{border-top-color:var(--rd)}
+.pop .kind{font-size:13px;color:var(--mut)}
+.pop .big{font-size:19px;line-height:2.1;margin:2px 0 6px}
+.pop .why{font-size:14px;line-height:2.1;color:var(--mut);margin:0 0 10px}
+.pop .acts{display:flex;gap:8px;flex-wrap:wrap}
+.pop .acts .btn{flex:1 1 120px}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <h1>صحت کا روزنامچہ</h1>
+  <div class="tabs"><button id="tToday" aria-pressed="true">آج</button><button id="tAvoid" aria-pressed="false">پرہیز</button><button id="tHealth" aria-pressed="false">صحت</button><button id="tHist" aria-pressed="false">ریکارڈ</button></div>
+</div>
+
+<section id="vToday">
+  <div class="card" id="setup" hidden>
+    <h2>خوش آمدید! پہلے یہ بتا دیں</h2>
+    <label class="f" for="su_nm">آپ کا نام (یاد دہانی میں اسی نام سے پکارا جائے گا)</label><input id="su_nm" type="text" autocomplete="given-name">
+    <label class="f" for="su_w">آج کا وزن (کلو)</label><input id="su_w" type="number" inputmode="decimal" step="0.1" placeholder="مثلاً 86">
+    <div class="err" id="su_err"></div>
+    <button class="btn pri" id="su_go" style="width:100%;margin-top:8px">شروع کریں</button>
+  </div>
+  <div class="card voicebar" id="voiceBar">
+    <p id="voiceTxt">یاد دہانیاں آواز کے ساتھ سننے کے لیے ایک بار یہ بٹن دبائیں۔</p>
+    <button class="btn pri" id="voiceOn">آواز آن کریں</button>
+  </div>
+
+  <div class="card datebar">
+    <button class="btn" id="prev" aria-label="پچھلا دن">›</button>
+    <div class="dt"><b id="dName"></b><small id="dPlan"></small></div>
+    <button class="btn" id="next" aria-label="اگلا دن">‹</button>
+  </div>
+
+  <div class="card hero">
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--ln)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="var(--tl)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition:stroke-dashoffset .4s"/></svg>
+      <div class="n"><div><span id="pct">0</span>٪<small id="cnt"></small></div></div></div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card"><h2>آج کا کھانا</h2><dl class="menu" id="menu"></dl></div>
+  <div class="card"><h2>آج کے کام</h2><ul class="tasks" id="tasks"></ul></div>
+
+  <div class="card">
+    <h2>پانی کے گلاس <span id="wN" style="color:var(--am)"></span></h2>
+    <div class="water"><button class="btn" id="wMinus" aria-label="ایک گلاس کم">−</button><div class="glasses" id="glasses"></div><button class="btn" id="wPlus" aria-label="ایک گلاس اور">+</button></div>
+    <div class="foot">یورک ایسڈ کی وجہ سے 10 سے 12 گلاس پانی ضروری ہے۔</div>
+  </div>
+
+  <div class="card">
+    <h2>کچھ سوال</h2>
+    <div class="row2">
+      <div><label class="f" for="wt">آج کا وزن (کلو)</label><input id="wt" type="number" inputmode="decimal" step="0.1" min="30" max="200" placeholder="مثلاً 85.5"></div>
+      <div><label class="f" for="ws">کمر کا ناپ (انچ)</label><input id="ws" type="number" inputmode="decimal" step="0.5" min="20" max="70" placeholder="اختیاری"></div>
+    </div>
+    <div class="foot" style="text-align:start">وزن ہفتے میں ایک بار، صبح خالی پیٹ کریں۔</div>
+    <label class="f">آج پیٹ کیسا رہا؟</label>
+    <div class="chips" id="stom"><button data-v="ok">ٹھیک</button><button data-v="gas">گیس یا گڑگڑاہٹ</button><button data-v="loose">دست</button></div>
+    <div id="advice"></div>
+    <label class="f">جوڑوں میں درد (یورک ایسڈ)؟</label>
+    <div class="chips" id="joint"><button data-v="no">نہیں</button><button data-v="yes">ہاں، درد ہے</button></div>
+    <div id="jadvice"></div>
+    <label class="f" for="note">آج کا نوٹ</label>
+    <textarea id="note" placeholder="کوئی بات لکھنی ہو تو یہاں لکھیں"></textarea>
+  </div>
+  <div class="sync" id="sync"></div>
+</section>
+
+<section id="vAvoid" hidden>
+  <div class="card" style="background:var(--rdbg);border-color:transparent"><h2 style="color:var(--rd)">یہ چیزیں آپ کو نہیں لینی</h2><p class="msg" style="margin:0" id="avoidIntro"></p></div>
+  <div class="card"><h2 style="color:var(--rd)">بالکل نہیں</h2><ul class="avoid" id="avR"></ul></div>
+  <div class="card"><h2 style="color:var(--am)">کم کریں، احتیاط سے</h2><ul class="avoid" id="avY"></ul></div>
+  <div class="foot">کسی چیز پر دبائیں تو اس کی وجہ آواز کے ساتھ بھی سن سکتے ہیں۔</div>
+</section>
+
+<section id="vHealth" hidden>
+  <div class="card">
+    <h2>کیا یہ میرے لیے ٹھیک ہے؟</h2>
+    <div class="legend"><span><i style="background:var(--tl)"></i>فائدہ مند</span><span><i style="background:var(--am)"></i>تھوڑا، احتیاط سے</span><span><i style="background:var(--rd)"></i>نقصان دہ، استعمال نہ کریں</span></div>
+    <input type="search" id="fq" placeholder="کھانے کا نام لکھ کر ڈھونڈیں" style="margin-top:6px">
+    <div class="foods" id="foods"></div>
+    <div class="foot">کسی چیز پر دبائیں تو بتائے گا کہ وہ کیوں فائدہ مند یا نقصان دہ ہے۔</div>
+  </div>
+  <div id="conds"></div>
+  <div class="foot">یہ عام رہنمائی ہے، ڈاکٹر کے علاج کا متبادل نہیں۔ کولیسٹرول یا یورک ایسڈ کی دوا ڈاکٹر کے مشورے کے بغیر نہ چھوڑیں نہ شروع کریں۔</div>
+</section>
+
+<section id="vHist" hidden>
+  <div class="stats" style="margin-top:10px">
+    <div class="stat"><small>تازہ وزن</small><b id="sW">—</b></div>
+    <div class="stat"><small>اب تک کم ہوا</small><b id="sL">—</b></div>
+    <div class="stat"><small>ہدف (75 کلو) تک باقی</small><b id="sR">—</b></div>
+    <div class="stat"><small>لگاتار اچھے دن</small><b id="sS">0</b></div>
+  </div>
+  <div class="card"><h2>وزن کا گراف</h2><div class="fig"><svg id="chart" role="img" aria-label="وزن کا گراف"></svg></div><div class="foot" id="chartNote"></div></div>
+  <div class="card"><h2>30 دن کا ریکارڈ</h2><div class="grid30" id="grid"></div>
+    <div class="foot">ہلکا پیلا: آدھے سے کم &nbsp;·&nbsp; ہلکا سبز: آدھے سے زیادہ &nbsp;·&nbsp; گہرا: 80٪ سے زیادہ۔ کسی دن پر دبا کر اسے کھولیں۔</div></div>
+  <div class="card">
+    <h2>یاد دہانی کے اوقات</h2>
+    <div class="foot" style="text-align:start">وقت بدلنا ہو تو خانے پر دبا کر نیا وقت چنیں۔ اپنی آواز میں سننا ہو تو «اپنی آواز» دبا کر وہ جملہ خود بولیں، پھر «روکیں» دبائیں۔</div>
+    <div id="remList"></div>
+    <button class="btn" id="testRem" style="width:100%;margin-top:8px">ایک یاد دہانی ابھی آزمائیں</button>
+  </div>
+  <div class="card">
+    <h2>موبائل نوٹیفکیشن</h2>
+    <div class="foot" style="text-align:start" id="notifTxt"></div>
+    <button class="btn" id="notifOn" style="width:100%;margin-top:6px">نوٹیفکیشن کی اجازت دیں</button>
+  </div>
+  <div class="card">
+    <h2>بیک اپ (OneDrive)</h2>
+    <div class="foot" style="text-align:start">آپ کا ریکارڈ اسی موبائل میں رہتا ہے۔ ہفتے میں ایک بار بیک اپ بنا کر OneDrive میں رکھ لیں، تاکہ موبائل بدلنے یا خراب ہونے پر سب واپس آ جائے۔</div>
+    <button class="btn pri" id="bkSave" style="width:100%;margin-top:6px">بیک اپ بنائیں اور OneDrive میں رکھیں</button>
+    <label class="btn" for="bkFile" style="display:flex;align-items:center;justify-content:center;margin-top:8px">OneDrive سے بیک اپ واپس لائیں</label>
+    <input type="file" id="bkFile" accept="application/json,.json" hidden>
+    <div class="foot" id="bkLast"></div>
+  </div>
+  <div class="card">
+    <h2>ترتیبات</h2>
+    <label class="f" for="nm">آپ کا نام (یاد دہانی میں پکارنے کے لیے)</label><input id="nm" type="text">
+    <div class="row2">
+      <div><label class="f" for="sd">پلان شروع ہونے کی تاریخ</label><input id="sd" type="date"></div>
+      <div><label class="f" for="sw0">شروع کا وزن (کلو)</label><input id="sw0" type="number" inputmode="decimal" step="0.1"></div>
+    </div>
+  </div>
+  <div class="foot">آواز والی یاد دہانی تب آتی ہے جب یہ ایپ کھلی ہو۔ ایپ بند ہو تب بھی موبائل بجے، اس کے لیے <a href="reminders.ics">کیلنڈر والی فائل</a> ایک بار موبائل کے کیلنڈر میں لگا لیں۔</div>
+</section>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popBig">
+    <div class="kind" id="popKind"></div>
+    <div class="big" id="popBig"></div>
+    <p class="why" id="popWhy"></p>
+    <div class="acts" id="popActs"></div>
+  </div>
+</div>
+
+<script>
+{
+const PLAN=[["ایک انڈا","مونگ کی دال","لوکی"],["دلیہ (روٹی کے بغیر)","ٹینڈے اور دہی","مسور کی پتلی دال"],["دہی کی کٹوری","مسور کی دال","توری"],["ایک انڈا","کدو اور دہی","مونگ کی دال"],["دلیہ (روٹی کے بغیر)","چکن، شوربا کم (ورنہ مونگ کی دال)","پالک"],["رات کی بچی سبزی","مونگ مسور مکس دال","گاجر"],["ایک انڈا","مونگ کی کھچڑی اور دہی","بھنڈی"],
+["دلیہ (روٹی کے بغیر)","مسور کی دال","شلجم"],["ایک انڈا","لوکی چنے کی دال (بھگو کر)","میتھی"],["دہی کی کٹوری","مونگ کی دال","ٹینڈے"],["دلیہ (روٹی کے بغیر)","کدو اور دہی","مسور کی دال"],["ایک انڈا","چکن یا انڈا کری","ساگ"],["رات کی بچی دال","مونگ مسور مکس دال","توری"],["دہی کی کٹوری","سفید چنے، آدھی کٹوری (رات بھر بھگو کر)","لوکی"],
+["ایک انڈا","مسور کی دال","کدو"],["دلیہ (روٹی کے بغیر)","پالک اور دہی","مونگ کی دال"],["دہی کی کٹوری","مونگ کی دال","گاجر"],["ایک انڈا","ٹینڈے اور دہی","مسور کی دال"],["دلیہ (روٹی کے بغیر)","چکن یا مچھلی، تلی نہیں (ورنہ مونگ)","لوکی"],["رات کی بچی سبزی","مونگ مسور مکس دال","شلجم"],["ایک انڈا","مونگ کی کھچڑی اور دہی","توری"],
+["دلیہ (روٹی کے بغیر)","مسور کی دال","میتھی"],["ایک انڈا","لوکی اور دہی","مونگ کی دال"],["دہی کی کٹوری","مونگ کی دال","پالک"],["دلیہ (روٹی کے بغیر)","کدو اور دہی","مسور کی دال"],["ایک انڈا","چکن یا لوبیا، آدھی کٹوری (بھگو کر)","ساگ"],["رات کی بچی دال","مونگ مسور مکس دال","ٹینڈے"],["دہی کی کٹوری","مونگ کی کھچڑی اور دہی","گاجر"],["ایک انڈا","مسور کی دال","لوکی"],["دلیہ (روٹی کے بغیر)","ٹینڈے اور دہی","مونگ کی دال"]];
+const WALK=[25,30,35,40], WGOAL=10;
+const TASKS=[
+ {id:"wam",t:"صبح اٹھ کر 1 سے 2 گلاس پانی پیا"},
+ {id:"bf",t:"ناشتہ پلان کے مطابق کیا",s:"ایک روٹی (چوکر والے آٹے کی) اور آج کی چیز"},
+ {id:"cof",t:"بلیک کافی، بغیر چینی",s:"ناشتے کے بعد، دن میں 2 کپ تک، عصر کے بعد نہیں"},
+ {id:"cin",t:"سیلون دارچینی، آدھا ہموار چمچ",s:"دن میں ایک بار"},
+ {id:"oil",t:"زیتون کا تیل، ایک بڑا چمچ",s:"کھانے کے ساتھ، خالی پیٹ نہیں"},
+ {id:"snk",t:"دوپہر سے پہلے: کھیرا، گاجر یا ایک پھل"},
+ {id:"lun",t:"دوپہر: پہلے سلاد، روٹی 2 سے زیادہ نہیں"},
+ {id:"din",t:"رات: ایک روٹی، مغرب سے عشاء کے درمیان"},
+ {id:"chew",t:"کھانا آہستہ اور چبا کر کھایا",s:"گیس کم کرنے کے لیے"},
+ {id:"walk",t:"تیز واک، پہلا حصہ"},
+ {id:"walk2",t:"تیز واک، دوسرا حصہ"},
+ {id:"nos",t:"چینی، مشروبات اور تلی چیز نہیں کھائی",s:"کولڈ ڈرنک، جوس، مٹھائی، پراٹھا، سموسہ"},
+ {id:"nom",t:"بڑا گوشت، کلیجی، پائے، مغز نہیں کھائے",s:"یورک ایسڈ اور کولیسٹرول کے لیے"},
+ {id:"slp",t:"کل رات 7 گھنٹے نیند پوری ہوئی"}
+];
+const REMS=[
+ {id:"r1",t:"07:00",task:"wam",m:n=>`${n}، صبح بخیر! اٹھتے ہی ایک سے دو گلاس پانی پی لیں۔`,w:"پانی سے یورک ایسڈ نکلتا ہے اور دن اچھا شروع ہوتا ہے۔"},
+ {id:"r2",t:"08:30",task:"bf",m:n=>`${n}، ناشتے کا وقت ہو گیا ہے۔ ایک روٹی اور آج کا ناشتہ کریں۔`,w:"ناشتے کے بعد بلیک کافی اور آدھا چمچ دارچینی لیں۔ چائے میں چینی نہیں۔"},
+ {id:"r3",t:"10:30",task:null,m:n=>`${n}، پانی کا ایک گلاس پی لیں۔`,w:"آج کم سے کم دس گلاس پانی پینا ہے۔"},
+ {id:"r4",t:"11:30",task:"snk",m:n=>`${n}، بھوک لگی ہو تو کھیرا، گاجر یا ایک پھل کھائیں۔`,w:"بسکٹ، رس اور نمکو نہیں۔"},
+ {id:"r5",t:"13:30",task:"lun",m:n=>`${n}، دوپہر کے کھانے کا وقت ہو گیا ہے۔ پہلے سلاد کھائیں، روٹی دو سے زیادہ نہیں۔`,w:"آہستہ اور چبا کر کھائیں تاکہ گیس نہ بنے۔ زیتون کا تیل کھانے کے ساتھ لیں۔"},
+ {id:"r7b",t:"14:15",task:"walk",m:n=>`${n}، کھانے کے بعد واک کا پہلا حصہ کر لیں۔`,w:"کھانے کے بعد پندرہ بیس منٹ چلنے سے گیس کم ہوتی ہے اور شوگر قابو میں رہتی ہے۔"},
+ {id:"r6",t:"16:00",task:"nos",m:n=>`${n}، یاد رکھیں: آپ نے چینی اور کولڈ ڈرنک استعمال نہیں کرنی۔`,w:"مشروبات اور جوس فیٹی لیور اور یورک ایسڈ دونوں کو بڑھاتے ہیں۔ پانی پی لیں۔"},
+ {id:"r7",t:"17:30",task:"cof",m:n=>`${n}، چاہیں تو آج کی آخری بلیک کافی پی لیں۔`,w:"اس کے بعد کافی نہیں، ورنہ نیند خراب ہو گی۔"},
+ {id:"r8",t:"19:30",task:"din",m:n=>`${n}، رات کے کھانے کا وقت ہو گیا ہے۔ صرف ایک روٹی اور سبزی۔`,w:"سونے سے کم از کم دو تین گھنٹے پہلے کھانا ختم کریں۔"},
+ {id:"r9",t:"20:30",task:"walk2",m:n=>`${n}، واک کا دوسرا حصہ کرنے کا وقت ہو گیا ہے۔`,w:"فیٹی لیور، کولیسٹرول اور گیس، سب کے لیے واک سب سے اچھی دوا ہے۔"},
+ {id:"r10",t:"22:30",task:null,m:n=>`${n}، سونے کا وقت ہو گیا ہے۔ آج کے کاموں پر ٹک لگا کر سو جائیں۔`,w:"سات گھنٹے کی نیند وزن کم کرنے میں مدد دیتی ہے۔"}
+];
+const FOODS=[
+ ["لوکی، توری، ٹینڈے، کدو","g","ہلکی سبزیاں ہیں، گیس کم بناتی ہیں، اور لیور اور وزن دونوں کے لیے بہترین ہیں۔"],
+ ["دلیہ (جو)","g","اس کا فائبر خراب کولیسٹرول (LDL) کم کرتا ہے۔ چینی کے بغیر کھائیں۔"],
+ ["مونگ کی دال","g","سب سے ہلکی دال ہے، گیس کم بناتی ہے۔ ایک کٹوری روزانہ ٹھیک ہے۔"],
+ ["مسور کی دال","g","ہلکی دال ہے، پروٹین اور فائبر دیتی ہے۔ ایک کٹوری۔"],
+ ["دہی","g","ہاضمہ ٹھیک کرتا ہے اور گیس کم کرتا ہے۔ کم چکنائی والا بہتر ہے۔"],
+ ["کھیرا","g","پانی سے بھرا ہے، یورک ایسڈ نکالنے میں مدد دیتا ہے، کیلوریز بہت کم ہیں۔"],
+ ["گاجر","g","سستی اور فائبر والی ہے۔ سلاد میں روز کھا سکتے ہیں۔"],
+ ["پالک، ساگ، میتھی","g","سبزیوں کے پیورین یورک ایسڈ کو زیادہ نہیں بڑھاتے۔ تیل کم ڈال کر پکائیں۔"],
+ ["لیموں","g","وٹامن سی یورک ایسڈ کم کرنے میں مدد دیتا ہے۔ سلاد پر نچوڑیں۔"],
+ ["امرود، مالٹا، کینو، سیب","g","موسم کا سستا پھل، دن میں ایک عدد۔ جوس نہیں، پورا پھل کھائیں۔"],
+ ["بلیک کافی (بغیر چینی)","g","لیور کے لیے فائدہ مند ہے اور یورک ایسڈ کم کرنے میں بھی مدد دیتی ہے۔ دن میں 2 کپ۔"],
+ ["زیتون کا تیل (ایک چمچ)","g","اچھی چکنائی ہے، کولیسٹرول کے لیے بہتر ہے۔ گھی کی جگہ استعمال کریں۔"],
+ ["اخروٹ، بادام (5 سے 6)","g","کولیسٹرول کم کرنے میں مدد دیتے ہیں۔ مٹھی بھر سے زیادہ نہیں۔"],
+ ["سونف یا اجوائن کا قہوہ","g","گیس اور پیٹ پھولنے میں آرام دیتا ہے۔"],
+ ["سیلون دارچینی (آدھا چمچ)","g","اس مقدار میں ٹھیک ہے۔ اس سے زیادہ نہیں۔"],
+ ["پانی (10 سے 12 گلاس)","g","یورک ایسڈ گردوں کے راستے پانی سے نکلتا ہے۔ سب سے سستی دوا۔"],
+ ["انڈا","y","ہفتے میں 3 سے 4، ابلا ہوا یا کم تیل میں۔ کولیسٹرول زیادہ ہے اس لیے روزانہ نہیں۔"],
+ ["چکن","y","ہفتے میں ایک دو بار، بغیر کھال کے، شوربا کم۔ یخنی نہ پئیں۔"],
+ ["مچھلی","y","کبھی کبھار، تلی ہوئی نہیں۔ کچھ مچھلیوں میں پیورین زیادہ ہوتا ہے۔"],
+ ["چنے، لوبیا، ماش","y","گیس بہت بناتے ہیں۔ ہفتے میں ایک بار، آدھی کٹوری، رات بھر بھگو کر پکائیں۔"],
+ ["بند گوبھی، گوبھی، مولی","y","گیس بناتی ہیں۔ گیس زیادہ ہو تو کچھ دن چھوڑ دیں۔"],
+ ["آلو","y","وزن بڑھاتا ہے۔ سالن میں تھوڑا، الگ سے آلو کی بھجیا نہیں۔"],
+ ["چاول","y","ہفتے میں ایک دو بار، چھوٹی پلیٹ۔ روٹی کی جگہ، روٹی کے ساتھ نہیں۔"],
+ ["کیلا","y","کبھی کبھار ایک۔ دست ہوں تو فائدہ مند ہے۔"],
+ ["دودھ","y","آدھا کپ تک۔ گیس بنتی ہو تو اس کی جگہ دہی لیں۔"],
+ ["چائے","y","بغیر چینی، دن میں ایک دو کپ۔ چینی والی چائے نقصان دہ ہے۔"],
+ ["چینی اور مٹھائی","r","فیٹی لیور کی سب سے بڑی وجہ ہے۔ وزن اور یورک ایسڈ بھی بڑھاتی ہے۔"],
+ ["کولڈ ڈرنک اور ڈبے کا جوس","r","اس کی میٹھاس (فرکٹوز) لیور میں چربی اور یورک ایسڈ دونوں بڑھاتی ہے۔ بالکل نہیں۔"],
+ ["انرجی ڈرنک","r","چینی اور کیفین بہت زیادہ۔ استعمال نہ کریں۔"],
+ ["بڑا گوشت (بیف، مٹن)","r","یورک ایسڈ اور خراب کولیسٹرول دونوں بڑھاتا ہے۔ بچیں۔"],
+ ["کلیجی، گردے، مغز، پائے","r","یورک ایسڈ اور کولیسٹرول بہت زیادہ ہے۔ بالکل نہیں۔"],
+ ["گوشت کی یخنی، شوربا","r","پیورین شوربے میں آ جاتا ہے۔ یورک ایسڈ کے لیے نقصان دہ۔"],
+ ["گھی اور بناسپتی","r","خراب کولیسٹرول (LDL) بڑھاتا ہے۔ ہانڈی میں بہت کم تیل۔"],
+ ["پراٹھا، سموسہ، پکوڑے","r","تلی ہوئی چیزیں لیور، کولیسٹرول اور گیس تینوں کے لیے نقصان دہ۔"],
+ ["نان، بیکری، بسکٹ، کیک","r","میدہ اور چینی۔ وزن اور لیور کی چربی بڑھاتے ہیں۔"],
+ ["فاسٹ فوڈ (برگر، پیزا)","r","تیل، نمک اور میدہ بہت زیادہ۔ استعمال نہ کریں۔"],
+ ["نمکو اور چپس","r","تلے ہوئے اور نمک زیادہ۔ کولیسٹرول اور وزن بڑھاتے ہیں۔"],
+ ["رات دیر سے کھانا","r","کھانا ہضم نہیں ہوتا، گیس بنتی ہے اور وزن بڑھتا ہے۔"]
+];
+const CONDS=[
+ ["فیٹی لیور","لیور پر چربی",["وزن کا 7 سے 10 فیصد کم ہونا (6 سے 9 کلو) لیور کی چربی کافی کم کر دیتا ہے۔","چینی، کولڈ ڈرنک، جوس اور میدہ سب سے زیادہ نقصان دیتے ہیں۔","روزانہ واک، بلیک کافی اور زیتون کا تیل فائدہ مند ہیں۔","3 مہینے بعد LFT اور الٹراساؤنڈ دوبارہ کروائیں۔"]],
+ ["کولیسٹرول (LDL زیادہ)","خراب کولیسٹرول",["گھی، بناسپتی، تلی چیزیں، بڑا گوشت اور کلیجی بند کریں۔","دلیہ، دالیں، سبزیاں اور سلاد LDL کم کرتے ہیں۔","اخروٹ اور بادام تھوڑی مقدار میں روز لیں۔","انڈا ہفتے میں 3 سے 4، ابلا ہوا۔","3 مہینے بعد Lipid Profile ٹیسٹ کروائیں۔ دوا ڈاکٹر کے کہنے پر ہی چلائیں۔"]],
+ ["یورک ایسڈ","جوڑوں کا درد، گاؤٹ",["روزانہ 10 سے 12 گلاس پانی۔","بڑا گوشت، کلیجی، گردے، مغز، پائے اور گوشت کی یخنی نہیں۔","کولڈ ڈرنک اور میٹھے جوس سب سے زیادہ یورک ایسڈ بڑھاتے ہیں۔","وزن آہستہ کم کریں۔ فاقہ یا بہت تیز ڈائٹ سے یورک ایسڈ اچانک بڑھ جاتا ہے۔","بلیک کافی، لیموں اور کم چکنائی والا دہی مدد دیتے ہیں۔"]],
+ ["پیٹ میں گیس","پیٹ پھولنا، گڑگڑاہٹ",["چنے، لوبیا اور ماش ہفتے میں ایک بار، آدھی کٹوری، رات بھر بھگو کر۔","مونگ اور مسور کی دال ہلکی ہیں، انہیں ترجیح دیں۔","بند گوبھی، گوبھی اور مولی گیس بنائیں تو کچھ دن چھوڑ دیں۔","آہستہ اور چبا کر کھائیں، کھانے کے فوراً بعد نہ لیٹیں۔","کھانے کے بعد 10 منٹ ٹہلیں۔ سونف یا اجوائن کا قہوہ پئیں۔","زیتون کا تیل اور کافی خالی پیٹ نہ لیں۔"]]
+];
+const TOTAL=TASKS.length+1, KEY="sehat-v1", SKEY="sehat-shown";
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const keyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const dateOf=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(k,n)=>{const d=dateOf(k);d.setDate(d.getDate()+n);return keyOf(d)};
+const diff=(a,b)=>Math.round((dateOf(a)-dateOf(b))/864e5);
+const num=n=>Number(n).toLocaleString("ur-PK",{maximumFractionDigits:1});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayKey=()=>keyOf(new Date());
+const hm=t=>{const[h,m]=t.split(":").map(Number);return h*60+m};
+const timeTxt=t=>{const[h,m]=t.split(":").map(Number);const p=h<12?"صبح":h<16?"دوپہر":h<19?"شام":"رات";return num(((h+11)%12)+1)+":"+pad(m)+" "+p};
+
+let S={days:{},settings:{start:todayKey(),startW:"",name:"",times:{},setup:false,voice:false}};
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.days)S={days:p.days,settings:Object.assign(S.settings,p.settings||{})}}}catch(e){}
+let shown={};try{shown=JSON.parse(localStorage.getItem(SKEY)||"{}")||{}}catch(e){}
+let cur=todayKey(), voiceOn=!!S.settings.voice, queue=[], showing=null, recId=null, mr=null, chunks=[];
+const CLIPS=new Set();
+
+const day=k=>S.days[k]||{tasks:{},water:0,weight:"",waist:"",stomach:"",joint:"",note:"",ts:0};
+const score=d=>{let n=0;for(const t of TASKS)if(d.tasks&&d.tasks[t.id])n++;if((d.water||0)>=WGOAL)n++;return n};
+const planIdx=k=>diff(k,S.settings.start);
+const nm=()=>(S.settings.name||"").trim()||"دوست";
+const remTime=r=>(S.settings.times&&S.settings.times[r.id])||r.t;
+
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(k){persist()}
+function editDay(k,fn){const d=JSON.parse(JSON.stringify(day(k)));d.tasks=d.tasks||{};fn(d);d.ts=Date.now();S.days[k]=d;save(k)}
+function edit(fn){editDay(cur,fn);renderToday()}
+
+/* ---------- recordings (IndexedDB) ---------- */
+let idbP=null;
+const idb=()=>idbP||(idbP=new Promise((res,rej)=>{const q=indexedDB.open("sehat-audio",1);q.onupgradeneeded=()=>q.result.createObjectStore("clips");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}));
+const tx=async(mode,fn)=>{try{const db=await idb();return await new Promise(res=>{const st=db.transaction("clips",mode).objectStore("clips");const q=fn(st);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})}catch(e){return null}};
+const clipGet=id=>tx("readonly",st=>st.get(id));
+const clipPut=(id,b)=>tx("readwrite",st=>st.put(b,id));
+const clipDel=id=>tx("readwrite",st=>st.delete(id));
+const clipKeys=async()=>(await tx("readonly",st=>st.getAllKeys()))||[];
+
+/* ---------- voice ---------- */
+let actx=null, curAudio=null;
+const urVoice=()=>{try{return speechSynthesis.getVoices().find(x=>/^ur/i.test(x.lang))||null}catch(e){return null}};
+function unlock(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}}
+addEventListener("pointerdown",unlock,{once:true});
+function chime(){try{unlock();const t=actx.currentTime;[880,660,990].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);const s0=t+i*.22;g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(.3,s0+.02);g.gain.exponentialRampToValueAtTime(.0001,s0+.35);o.start(s0);o.stop(s0+.4)})}catch(e){}}
+function stopVoice(){try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}}
+function playBlob(b){stopVoice();curAudio=new Audio(URL.createObjectURL(b));return curAudio.play()}
+async function speak(text,clipId){
+  if(!voiceOn)return;
+  try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}
+  stopVoice();
+  const b=clipId?await clipGet(clipId):null;
+  if(b){playBlob(b).catch(()=>chime());return}
+  const v=urVoice();
+  if(v){const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.95;speechSynthesis.speak(u);return}
+  chime();
+}
+function renderVoice(){
+  $("voiceOn").textContent=voiceOn?"آواز بند کریں":"آواز آن کریں";
+  $("voiceTxt").textContent=voiceOn?(urVoice()?"آواز آن ہے۔ یاد دہانی کے وقت ایپ بول کر بتائے گی۔":"آواز آن ہے۔ اس موبائل میں اردو آواز نہیں ملی، اس لیے گھنٹی بجے گی۔ «ریکارڈ» والے صفحے پر جملے اپنی آواز میں ریکارڈ کر لیں۔"):"یاد دہانیاں آواز کے ساتھ سننے کے لیے یہ بٹن دبائیں۔";
+}
+$("voiceOn").onclick=()=>{voiceOn=!voiceOn;S.settings.voice=voiceOn;persist();renderVoice();unlock();if(voiceOn)speak(nm()+"، السلام علیکم! اب میں آپ کو وقت پر یاد دلاتا رہوں گا۔ ان شاء اللہ۔");else stopVoice()};
+try{speechSynthesis.onvoiceschanged=renderVoice}catch(e){}
+async function notify(p){try{if(!document.hidden||!("Notification" in window)||Notification.permission!=="granted")return;const reg=await navigator.serviceWorker.ready;reg.showNotification("صحت کا روزنامچہ",{body:p.big,tag:p.id||"sehat",icon:"icons/icon-192.png",badge:"icons/icon-192.png",vibrate:[250,120,250],renotify:true})}catch(e){}}
+
+/* ---------- popup ---------- */
+function openPop(p){
+  if(showing){queue.push(p);return}
+  showing=p;
+  $("pop").className="pop "+(p.tone||"");
+  $("popKind").textContent=p.kind;$("popBig").textContent=p.big;$("popWhy").textContent=p.why||"";
+  $("popActs").innerHTML=p.acts.map((a,i)=>`<button class="btn${i===0?" pri":""}" data-i="${i}">${esc(a[0])}</button>`).join("")+`<button class="btn" data-i="say" style="flex:0 0 auto">دوبارہ سنیں</button>`;
+  $("sheet").hidden=false;
+  $("popActs").querySelector("button").focus();
+  speak(p.big+" "+(p.why||""),p.clip);
+  notify(p);
+}
+function closePop(){$("sheet").hidden=true;showing=null;if(queue.length)setTimeout(()=>openPop(queue.shift()),300)}
+$("popActs").onclick=e=>{const b=e.target.closest("button");if(!b||!showing)return;if(b.dataset.i==="say"){speak(showing.big+" "+(showing.why||""),showing.clip);return}const a=showing.acts[Number(b.dataset.i)];if(a[1])a[1]();closePop()};
+$("sheet").onclick=e=>{if(e.target===$("sheet"))closePop()};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&showing)closePop()});
+
+function remPop(r){
+  const k=todayKey(), task=r.task?TASKS.find(t=>t.id===r.task):null;
+  const done=task&&day(k).tasks&&day(k).tasks[r.task];
+  openPop({id:r.id,clip:r.id,kind:"یاد دہانی · "+timeTxt(remTime(r)),big:r.m(nm()),why:r.w,acts:[
+    task&&!done?["ہاں، کر لیا",()=>{editDay(k,d=>{d.tasks[r.task]=true});renderAll()}]:["ٹھیک ہے",null],
+    ["10 منٹ بعد",()=>{(shown[k]=shown[k]||{})[r.id]=Date.now()+600000;try{localStorage.setItem(SKEY,JSON.stringify(shown))}catch(e){}}]
+  ]});
+}
+function checkRems(){
+  if(!S.settings.setup)return;
+  const k=todayKey();if(cur!==k&&cur===addDays(k,-1)){}
+  const now=new Date(), mins=now.getHours()*60+now.getMinutes();
+  shown[k]=shown[k]||{};
+  for(const r of REMS){
+    const t=hm(remTime(r)), st=shown[k][r.id];
+    const due=st===undefined?(mins>=t&&mins<t+150):(st>1&&Date.now()>=st);
+    if(due&&!(showing&&showing.id===r.id)&&!queue.some(q=>q.id===r.id)){shown[k][r.id]=1;remPop(r)}
+  }
+  const lb=S.settings.lastBackup, nd=Object.keys(S.days).length;
+  if(S.settings.setup&&!shown[k].bk&&nd>=3&&(!lb||diff(k,lb)>=7)){shown[k].bk=1;openPop({id:"bk",kind:"بیک اپ",tone:"y",big:nm()+"، ریکارڈ کا بیک اپ لینے کا وقت ہو گیا ہے۔",why:"«ریکارڈ» والے صفحے پر «بیک اپ بنائیں» دبا کر OneDrive میں رکھ لیں۔",acts:[["ابھی بیک اپ لیں",()=>{location.hash="record";show("record");setTimeout(()=>$("bkSave").scrollIntoView({block:"center"}),300)}],["بعد میں",null]]})}
+  for(const kk in shown)if(kk<addDays(k,-3))delete shown[kk];
+  try{localStorage.setItem(SKEY,JSON.stringify(shown))}catch(e){}
+  if(cur!==k&&diff(k,cur)===1&&$("vToday").hidden===false){}
+}
+
+/* ---------- today ---------- */
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function renderToday(){
+  const T=todayKey(), d=day(cur), i=planIdx(cur), pi=((i%30)+30)%30;
+  $("dName").textContent=(cur===T?"آج، ":"")+dateOf(cur).toLocaleDateString("ur-PK",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("dPlan").textContent=i>=0&&i<30?"پلان کا دن "+num(i+1)+" از "+num(30):(i<0?"پلان ابھی شروع نہیں ہوا":"30 دن پورے، پلان دوبارہ پہلے دن سے");
+  const p=PLAN[pi], w=WALK[Math.min(3,Math.floor(pi/7))];
+  $("menu").innerHTML="<dt>ناشتہ</dt><dd></dd><dt>دوپہر</dt><dd></dd><dt>رات</dt><dd></dd><dt>واک</dt><dd></dd>";
+  const dds=$("menu").querySelectorAll("dd");
+  dds[0].textContent=p[0].includes("دلیہ")?p[0]:p[0]+" اور ایک روٹی";dds[1].textContent=p[1]+"، سلاد، ڈیڑھ سے 2 روٹی";dds[2].textContent=p[2]+"، ایک روٹی";dds[3].textContent=num(w)+" منٹ تیز واک، دو حصوں میں: "+num(Math.ceil(w/2))+" اور "+num(Math.ceil(w/2))+" منٹ";
+  $("tasks").innerHTML=TASKS.map(t=>`<li><button data-id="${t.id}" aria-pressed="${!!(d.tasks&&d.tasks[t.id])}"><span class="box">${tick}</span><span class="tx">${t.t}${t.id==="walk"||t.id==="walk2"?`<small>${num(Math.ceil(w/2))} منٹ (آج کل ${num(w)} منٹ)</small>`:t.s?`<small>${t.s}</small>`:""}</span></button></li>`).join("");
+  const wtr=d.water||0;
+  $("glasses").innerHTML=Array.from({length:12},(_,j)=>`<span class="gl${j<wtr?" on":""}"></span>`).join("");
+  $("wN").textContent="("+num(wtr)+" از "+num(WGOAL)+")";
+  const sc=score(d), pc=Math.round(sc/TOTAL*100);
+  $("pct").textContent=num(pc);$("cnt").textContent=num(sc)+" از "+num(TOTAL)+" کام";
+  $("arc").setAttribute("stroke-dashoffset",(314.16*(1-pc/100)).toFixed(1));
+  $("msg").textContent=pc===0?nm()+"، شروع کریں! ہر کام کے بعد اس پر ٹک لگاتے جائیں۔":pc<50?"اچھی شروعات ہے "+nm()+"، آگے بڑھتے رہیں۔":pc<80?"ماشاء اللہ، آدھے سے زیادہ کام ہو گئے۔":pc<100?"بہت خوب "+nm()+"! بس تھوڑا سا باقی ہے۔":"ماشاء اللہ! آج کے سارے کام پورے۔ اللہ قبول کرے۔";
+  if(document.activeElement!==$("wt"))$("wt").value=d.weight||"";
+  if(document.activeElement!==$("ws"))$("ws").value=d.waist||"";
+  if(document.activeElement!==$("note"))$("note").value=d.note||"";
+  for(const b of $("stom").children)b.setAttribute("aria-pressed",String(d.stomach===b.dataset.v));
+  for(const b of $("joint").children)b.setAttribute("aria-pressed",String(d.joint===b.dataset.v));
+  $("advice").innerHTML=d.stomach==="gas"?`<div class="advice g">تیل اور کافی کھانے کے بعد لیں۔ آج چنے، لوبیا، ماش، گوبھی اور مولی نہ کھائیں، مونگ کی دال لیں۔ آہستہ چبا کر کھائیں، کھانے کے بعد 10 منٹ ٹہلیں۔ سونف یا اجوائن کا قہوہ پئیں۔</div>`
+   :d.stomach==="loose"?`<div class="advice r">آج زیتون کا تیل، کافی اور دارچینی بند کریں۔ او آر ایس یا نمک چینی کا پانی بار بار پئیں۔ کھچڑی، دہی چاول، ابلے آلو اور کیلا کھائیں۔<br><b>فوراً ڈاکٹر کے پاس جائیں اگر:</b> پاخانے میں خون آئے، بخار ہو، دست 2 دن سے زیادہ رہیں، کمزوری یا چکر آئیں، یا پیشاب بہت کم ہو جائے۔</div>`:"";
+  $("jadvice").innerHTML=d.joint==="yes"?`<div class="advice r">پانی زیادہ پئیں (12 گلاس)، گوشت، یخنی اور میٹھا بالکل نہ لیں، جوڑ کو آرام دیں۔ اگر جوڑ سوج جائے، لال ہو جائے یا بخار ہو تو ڈاکٹر کو دکھائیں۔ درد کی گولی اپنی مرضی سے نہ لیں، خاص طور پر لیور کی وجہ سے۔</div>`:"";
+  $("next").disabled=cur>=T;$("next").style.opacity=cur>=T?.35:1;
+}
+
+/* ---------- health ---------- */
+function renderHealth(){
+  const q=($("fq").value||"").trim();
+  $("foods").innerHTML=FOODS.map((f,i)=>q&&!f[0].includes(q)?"":`<button class="${f[1]}" data-i="${i}">${esc(f[0])}</button>`).join("")||`<div class="foot">یہ نام فہرست میں نہیں ملا۔</div>`;
+  $("conds").innerHTML=CONDS.map(c=>`<div class="card cond"><h2>${c[0]}<span class="tag">${c[1]}</span></h2><ul>${c[2].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+}
+$("fq").oninput=renderHealth;
+$("foods").onclick=e=>{const b=e.target.closest("button[data-i]");if(b)foodPop(Number(b.dataset.i))};
+
+function renderAvoid(){
+  $("avoidIntro").textContent=nm()+"، فیٹی لیور، کولیسٹرول، یورک ایسڈ اور گیس کی وجہ سے یہ چیزیں آپ کے لیے نقصان دہ ہیں۔ ان سے بچنا ہی آدھا علاج ہے۔";
+  const li=(f,i)=>`<li><button data-i="${i}"><b>${esc(f[0])}</b><small>${esc(f[2])}</small></button></li>`;
+  $("avR").innerHTML=FOODS.map((f,i)=>f[1]==="r"?li(f,i):"").join("");
+  $("avY").innerHTML=FOODS.map((f,i)=>f[1]==="y"?li(f,i):"").join("");
+}
+function foodPop(i){const f=FOODS[i];const lab={g:"فائدہ مند ہے",y:"تھوڑا اور احتیاط سے",r:"نقصان دہ ہے، استعمال نہ کریں"}[f[1]];
+  openPop({kind:"کھانے کی رہنمائی",tone:f[1]==="g"?"":f[1],big:nm()+"، "+f[0]+": "+lab,why:f[2],acts:[["ٹھیک ہے",null]]})}
+$("avR").onclick=$("avY").onclick=e=>{const b=e.target.closest("button[data-i]");if(b)foodPop(Number(b.dataset.i))};
+
+/* ---------- record ---------- */
+function renderRems(){
+  const ae=document.activeElement;if(ae&&ae.matches&&ae.matches("#remList input"))return;
+  $("remList").innerHTML=REMS.map(r=>`<div class="remrow"><input type="time" data-r="${r.id}" value="${remTime(r)}" aria-label="یاد دہانی کا وقت"><span>${esc(r.m(nm()))}<span class="recs"><button class="mini${recId===r.id?" on":""}" data-rec="${r.id}" ${recId&&recId!==r.id?"disabled":""}>${recId===r.id?"روکیں":"اپنی آواز"}</button><button class="mini" data-play="${r.id}" ${CLIPS.has(r.id)?"":"disabled"}>سنیں</button><button class="mini" data-del="${r.id}" ${CLIPS.has(r.id)?"":"disabled"}>مٹائیں</button></span></span></div>`).join("");
+}
+$("remList").onclick=async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.play){const bl=await clipGet(b.dataset.play);if(bl)playBlob(bl).catch(()=>{});return}
+  if(b.dataset.del){await clipDel(b.dataset.del);CLIPS.delete(b.dataset.del);renderRems();return}
+  if(b.dataset.rec){
+    if(recId){if(mr&&mr.state!=="inactive")mr.stop();return}
+    try{
+      const st=await navigator.mediaDevices.getUserMedia({audio:true});
+      chunks=[];mr=new MediaRecorder(st);recId=b.dataset.rec;
+      mr.ondataavailable=ev=>{if(ev.data&&ev.data.size)chunks.push(ev.data)};
+      mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());const id=recId;recId=null;if(chunks.length){await clipPut(id,new Blob(chunks,{type:mr.mimeType||"audio/webm"}));CLIPS.add(id)}renderRems()};
+      mr.start();renderRems();
+      const mine=recId;setTimeout(()=>{if(recId===mine&&mr&&mr.state!=="inactive")mr.stop()},15000);
+    }catch(err){recId=null;renderRems();openPop({kind:"ریکارڈنگ",tone:"y",big:"مائیک کی اجازت نہیں ملی۔",why:"موبائل کی Settings میں Chrome یا اس ایپ کو مائیک کی اجازت دیں، پھر دوبارہ کوشش کریں۔",acts:[["ٹھیک ہے",null]]})}
+  }
+};
+$("notifOn").onclick=async()=>{try{await Notification.requestPermission()}catch(e){}renderHist()};
+function b64(blob){return new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=()=>res(null);f.readAsDataURL(blob)})}
+$("bkSave").onclick=async()=>{
+  const clips={};for(const id of CLIPS){const bl=await clipGet(id);if(bl){const u=await b64(bl);if(u)clips[id]=u}}
+  S.settings.lastBackup=todayKey();persist();
+  const data={app:"sehat-roznamcha",v:1,saved:new Date().toISOString(),S,clips};
+  const name="sehat-backup-"+todayKey()+".json";
+  const file=new File([JSON.stringify(data)],name,{type:"application/json"});
+  renderHist();
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  openPop({kind:"بیک اپ",big:"بیک اپ فائل ڈاؤن لوڈ ہو گئی۔",why:"اب موبائل کی Files ایپ میں Downloads کھولیں، فائل پر دبا کر Share کریں اور OneDrive چنیں۔",acts:[["ٹھیک ہے",null]]});
+};
+$("bkFile").onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+  let d=null;try{d=JSON.parse(await f.text())}catch(err){}
+  if(!d||d.app!=="sehat-roznamcha"||!d.S||!d.S.days){openPop({kind:"بیک اپ",tone:"r",big:"یہ فائل اس ایپ کا بیک اپ نہیں لگتی۔",why:"OneDrive سے وہ فائل چنیں جس کا نام sehat-backup سے شروع ہوتا ہے۔",acts:[["ٹھیک ہے",null]]});return}
+  openPop({kind:"بیک اپ واپس لانا",tone:"y",big:"کیا "+String(d.saved||"").slice(0,10)+" والا بیک اپ واپس لائیں؟",why:"اس موبائل کا موجودہ ریکارڈ اس بیک اپ سے بدل جائے گا۔",acts:[["ہاں، واپس لائیں",async()=>{
+    S={days:d.S.days,settings:Object.assign({},S.settings,d.S.settings||{})};persist();
+    for(const id in (d.clips||{})){try{const bl=await (await fetch(d.clips[id])).blob();await clipPut(id,bl);CLIPS.add(id)}catch(err){}}
+    voiceOn=!!S.settings.voice;renderVoice();renderSetup();renderAll();
+  }],["نہیں",null]]});
+};
+function renderSetup(){$("setup").hidden=!!S.settings.setup}
+$("su_go").onclick=()=>{const n=$("su_nm").value.trim(),w=Number($("su_w").value);if(!n){$("su_err").textContent="اپنا نام لکھیں۔";return}S.settings.name=n;if(w>30){S.settings.startW=w;editDay(todayKey(),d=>{d.weight=String(w)})}S.settings.start=todayKey();S.settings.setup=true;persist();renderSetup();renderAll();setTimeout(checkRems,800)};
+
+function weights(){return Object.keys(S.days).filter(k=>S.days[k].weight).sort().map(k=>({k,w:Number(S.days[k].weight)}))}
+function renderHist(){
+  const T=todayKey(), ws=weights(), sw=Number(S.settings.startW)||86, last=ws.length?ws[ws.length-1].w:null;
+  $("sW").textContent=last?num(last)+" کلو":"—";
+  $("sL").textContent=last?num(Math.max(0,sw-last))+" کلو":"—";
+  $("sR").textContent=last?(last<=75?"ہدف پورا!":num(last-75)+" کلو"):"—";
+  let st=0,k=score(day(T))/TOTAL>=.7?T:addDays(T,-1);
+  while(S.days[k]&&score(S.days[k])/TOTAL>=.7){st++;k=addDays(k,-1)}
+  $("sS").textContent=num(st)+" دن";
+  if(document.activeElement!==$("sd"))$("sd").value=S.settings.start;
+  if(document.activeElement!==$("sw0"))$("sw0").value=sw;
+  if(document.activeElement!==$("nm"))$("nm").value=S.settings.name||"";
+  $("grid").innerHTML=Array.from({length:30},(_,j)=>{const kk=addDays(S.settings.start,j),d=S.days[kk],pc=d?score(d)/TOTAL:0,c=!d||pc===0?"":pc<.5?"p1":pc<.8?"p2":"p3";const fut=kk>T;return`<button data-k="${kk}" class="${c}${kk===T?" today":""}" ${fut?'disabled style="opacity:.4"':""}>${num(j+1)}<small>${d&&pc?num(Math.round(pc*100))+"٪":""}</small></button>`}).join("");
+  renderRems();
+  const lb=S.settings.lastBackup;$("bkLast").textContent=lb?"آخری بیک اپ: "+dateOf(lb).toLocaleDateString("ur-PK",{day:"numeric",month:"long",year:"numeric"}):"ابھی تک کوئی بیک اپ نہیں لیا۔";
+  const np=("Notification" in window)?Notification.permission:"none";
+  $("notifTxt").textContent=np==="granted"?"اجازت مل گئی ہے۔ ایپ کھلی ہو اور آپ کسی اور ایپ میں ہوں تو بھی نوٹیفکیشن آئے گا۔":np==="denied"?"نوٹیفکیشن بند ہیں۔ موبائل کی Settings میں جا کر اس ایپ کے نوٹیفکیشن آن کریں۔":np==="none"?"یہ موبائل نوٹیفکیشن نہیں دکھا سکتا۔":"اجازت دیں تاکہ یاد دہانی موبائل کے اوپر بھی نظر آئے۔";
+  $("notifOn").hidden=np==="granted"||np==="none";
+  draw();
+}
+const chart=$("chart");
+function draw(){
+  const W=chart.clientWidth,H=chart.clientHeight;if(!W||!H)return;
+  const sw=Number(S.settings.startW)||86;
+  const pts=[{k:S.settings.start,w:sw}].concat(weights().filter(p=>p.k>=S.settings.start));
+  const lastK=pts.length>1?pts[pts.length-1].k:addDays(S.settings.start,30);
+  const span=Math.max(7,diff(lastK,S.settings.start));
+  const vals=pts.map(p=>p.w).concat([75]);const lo=Math.floor(Math.min(...vals)-1),hi=Math.ceil(Math.max(...vals)+1);
+  const L=44,R=12,T=14,B=26,x=k=>W-L-(diff(k,S.settings.start)/span)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  let g="";const step=(hi-lo)>12?4:2;
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<line x1="${R}" x2="${W-L+4}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ln)"/><text x="${W-L+10}" y="${y(v)+4}" font-size="12" fill="var(--mut)" font-family="sans-serif">${v}</text>`;
+  g+=`<line x1="${R}" x2="${W-L}" y1="${y(75)}" y2="${y(75)}" stroke="var(--am)" stroke-dasharray="6 5" stroke-width="1.5"/><text x="${R+4}" y="${y(75)-6}" font-size="12" fill="var(--am)" font-family="sans-serif">75 kg</text>`;
+  g+=`<polyline fill="none" stroke="var(--tl)" stroke-width="3" stroke-linejoin="round" points="${pts.map(p=>x(p.k).toFixed(1)+","+y(p.w).toFixed(1)).join(" ")}"/>`;
+  g+=pts.map(p=>`<circle cx="${x(p.k).toFixed(1)}" cy="${y(p.w).toFixed(1)}" r="4.5" fill="var(--card)" stroke="var(--tl)" stroke-width="2.5"/>`).join("");
+  chart.innerHTML=g;
+  $("chartNote").textContent=pts.length>1?"دائیں طرف شروع کا دن ہے، بائیں طرف تازہ ترین۔ پیلی لکیر آپ کا ہدف ہے۔":"ابھی صرف شروع کا وزن ہے۔ ہفتے میں ایک بار «آج» والے صفحے پر وزن لکھیں، گراف بنتا جائے گا۔";
+}
+const ro=new ResizeObserver(draw);ro.observe(chart);
+
+function renderAll(){if(!$("vToday").hidden)renderToday();if(!$("vAvoid").hidden)renderAvoid();if(!$("vHealth").hidden)renderHealth();if(!$("vHist").hidden)renderHist()}
+function show(v){
+  v=["avoid","health","record"].includes(v)?v:"today";
+  $("vToday").hidden=v!=="today";$("vAvoid").hidden=v!=="avoid";$("tAvoid").setAttribute("aria-pressed",String(v==="avoid"));$("vHealth").hidden=v!=="health";$("vHist").hidden=v!=="record";
+  $("tToday").setAttribute("aria-pressed",String(v==="today"));$("tHealth").setAttribute("aria-pressed",String(v==="health"));$("tHist").setAttribute("aria-pressed",String(v==="record"));
+  renderAll();
+}
+$("tToday").onclick=()=>{location.hash="today";show("today")};
+$("tAvoid").onclick=()=>{location.hash="avoid";show("avoid")};
+$("tHealth").onclick=()=>{location.hash="health";show("health")};
+$("tHist").onclick=()=>{location.hash="record";show("record")};
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+$("prev").onclick=()=>{cur=addDays(cur,-1);renderToday()};
+$("next").onclick=()=>{if(cur<todayKey()){cur=addDays(cur,1);renderToday()}};
+$("tasks").onclick=e=>{const b=e.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;edit(d=>{d.tasks[id]=!d.tasks[id]})};
+$("wPlus").onclick=()=>edit(d=>{d.water=Math.min(12,(d.water||0)+1)});
+$("wMinus").onclick=()=>edit(d=>{d.water=Math.max(0,(d.water||0)-1)});
+$("stom").onclick=e=>{const b=e.target.closest("button");if(!b)return;edit(d=>{d.stomach=d.stomach===b.dataset.v?"":b.dataset.v})};
+$("joint").onclick=e=>{const b=e.target.closest("button");if(!b)return;edit(d=>{d.joint=d.joint===b.dataset.v?"":b.dataset.v})};
+$("wt").oninput=e=>edit(d=>{d.weight=e.target.value});
+$("ws").oninput=e=>edit(d=>{d.waist=e.target.value});
+$("note").oninput=e=>edit(d=>{d.note=e.target.value});
+$("grid").onclick=e=>{const b=e.target.closest("button[data-k]");if(!b||b.disabled)return;cur=b.dataset.k;location.hash="today";show("today")};
+$("sd").onchange=e=>{if(e.target.value){S.settings.start=e.target.value;save("settings");renderHist()}};
+$("sw0").onchange=e=>{const v=Number(e.target.value);if(v>30){S.settings.startW=v;save("settings");renderHist()}};
+$("nm").onchange=e=>{S.settings.name=e.target.value.trim();save("settings");renderAll()};
+$("remList").onchange=e=>{const i=e.target.closest("input[data-r]");if(!i||!i.value)return;S.settings.times=Object.assign({},S.settings.times,{[i.dataset.r]:i.value});const k=todayKey();if(shown[k])delete shown[k][i.dataset.r];save("settings")};
+$("testRem").onclick=()=>{const T=todayKey(),mins=new Date().getHours()*60+new Date().getMinutes();let r=REMS.filter(x=>hm(remTime(x))<=mins).pop()||REMS[0];remPop(r)};
+
+show(location.hash.slice(1));
+$("sync").textContent="آپ کا ریکارڈ اسی موبائل میں محفوظ ہے۔ ہفتے میں ایک بار OneDrive میں بیک اپ لیں۔";
+let lastDay=todayKey();
+setInterval(()=>{const k=todayKey();if(k!==lastDay){if(cur===lastDay)cur=k;lastDay=k;renderAll()}checkRems()},30000);
+setTimeout(checkRems,1500);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkRems()});
+
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+clipKeys().then(ks=>{ks.forEach(k=>CLIPS.add(k));if(!$("vHist").hidden)renderRems()});
+renderSetup();renderVoice();
+}
+</script>
+</body>
+</html>
