@@ -88,6 +88,18 @@ textarea{min-height:70px;resize:vertical}
 .recs{display:flex;gap:6px;margin-top:2px;flex-wrap:wrap}.mini{font:inherit;font-size:13px;min-height:38px;padding:0 10px;border-radius:9px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer}.mini:disabled{opacity:.4}.mini.on{background:var(--rd);color:#fff;border-color:var(--rd)}
 .err{color:var(--rd);font-size:13px}
 .foot a{color:var(--tl)}
+#lock{position:fixed;inset:0;z-index:20;background:linear-gradient(170deg,#0f5c4d,#0a3f35);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+#lock[hidden]{display:none}
+.lk{width:100%;max-width:380px;text-align:center}
+.pic{width:132px;height:132px;border-radius:50%;margin:0 auto 6px;border:4px solid #f0a94b;background:#0a3f35;display:grid;place-items:center;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic svg{width:70px;height:70px;opacity:.8}
+.lk h1{font-size:22px;margin:4px 0 0;font-weight:600}
+.lk .q{font-size:15px;line-height:2.2;background:rgba(255,255,255,.1);border-radius:14px;padding:8px 14px;margin:10px 0 14px}
+.lk .q small{display:block;color:#f0c27a;font-size:12px}
+.lk input{font-size:16px;font-family:inherit;width:100%;min-height:46px;padding:4px 12px;border:0;border-radius:12px;margin-top:8px;background:#fff;color:#1b2826;text-align:start}
+.lk button{font:inherit;font-size:17px;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;background:#f0a94b;color:#3a2405;font-weight:600;cursor:pointer}
+.lk .le{color:#ffc4b5;font-size:14px;min-height:28px}
 .foot{font-size:12px;color:var(--mut);text-align:center;line-height:2}
 .sync{font-size:12px;color:var(--mut);text-align:center}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:12px}
@@ -104,6 +116,17 @@ textarea{min-height:70px;resize:vertical}
 </style>
 </head>
 <body>
+<div id="lock">
+  <form class="lk" id="lkForm" autocomplete="off">
+    <div class="pic" id="lkPic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+    <h1 id="lkName">السلام علیکم</h1>
+    <div class="q" id="lkQ"></div>
+    <input id="lkU" type="text" placeholder="یوزر نیم" aria-label="یوزر نیم" autocapitalize="none" spellcheck="false">
+    <input id="lkP" type="password" placeholder="پاس ورڈ" aria-label="پاس ورڈ">
+    <div class="le" id="lkE"></div>
+    <button type="submit">کھولیں</button>
+  </form>
+</div>
 <div class="wrap">
 <div class="top">
   <h1>صحت کا روزنامچہ</h1>
@@ -113,7 +136,7 @@ textarea{min-height:70px;resize:vertical}
 <section id="vToday">
   <div class="card" id="setup" hidden>
     <h2>خوش آمدید! پہلے یہ بتا دیں</h2>
-    <label class="f" for="su_nm">آپ کا نام (یاد دہانی میں اسی نام سے پکارا جائے گا)</label><input id="su_nm" type="text" autocomplete="given-name">
+    <label class="f" for="su_nm">آپ کا نام (یاد دہانی میں اسی نام سے پکارا جائے گا)</label><input id="su_nm" type="text" autocomplete="given-name" value="محسن">
     <label class="f" for="su_w">آج کا وزن (کلو)</label><input id="su_w" type="number" inputmode="decimal" step="0.1" placeholder="مثلاً 86">
     <div class="err" id="su_err"></div>
     <button class="btn pri" id="su_go" style="width:100%;margin-top:8px">شروع کریں</button>
@@ -210,6 +233,20 @@ textarea{min-height:70px;resize:vertical}
     <label class="btn" for="bkFile" style="display:flex;align-items:center;justify-content:center;margin-top:8px">OneDrive سے بیک اپ واپس لائیں</label>
     <input type="file" id="bkFile" accept="application/json,.json" hidden>
     <div class="foot" id="bkLast"></div>
+  </div>
+  <div class="card">
+    <h2>لاگ ان اور تصویر</h2>
+    <div class="foot" style="text-align:start">ایپ کھلتے وقت یہ تصویر، صحت کا جملہ اور یوزر نیم اور پاس ورڈ آتا ہے۔ پاس ورڈ اپنا بنا لیں جو کسی کو معلوم نہ ہو۔</div>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:6px">
+      <div class="pic" id="setPic" style="width:72px;height:72px;margin:0;border-width:3px"></div>
+      <div style="flex:1"><label class="btn" for="picFile" style="display:flex;align-items:center;justify-content:center">تصویر لگائیں یا بدلیں</label><input type="file" id="picFile" accept="image/*" hidden></div>
+    </div>
+    <div class="row2">
+      <div><label class="f" for="newU">نیا یوزر نیم</label><input id="newU" type="text" autocapitalize="none" spellcheck="false"></div>
+      <div><label class="f" for="newP">نیا پاس ورڈ</label><input id="newP" type="password"></div>
+    </div>
+    <div class="err" id="lgMsg"></div>
+    <button class="btn" id="lgSave" style="width:100%;margin-top:6px">یوزر نیم اور پاس ورڈ محفوظ کریں</button>
   </div>
   <div class="card">
     <h2>ترتیبات</h2>
@@ -404,7 +441,7 @@ function remPop(r){
     ["10 منٹ بعد",()=>{(shown[k]=shown[k]||{})[r.id]=Date.now()+600000;try{localStorage.setItem(SKEY,JSON.stringify(shown))}catch(e){}}]
   ]});
 }
-function checkRems(){
+function _baseCheckRems(){
   if(!S.settings.setup)return;
   const k=todayKey();if(cur!==k&&cur===addDays(k,-1)){}
   const now=new Date(), mins=now.getHours()*60+now.getMinutes();
@@ -588,8 +625,51 @@ show(location.hash.slice(1));
 $("sync").textContent="آپ کا ریکارڈ اسی موبائل میں محفوظ ہے۔ ہفتے میں ایک بار OneDrive میں بیک اپ لیں۔";
 let lastDay=todayKey();
 setInterval(()=>{const k=todayKey();if(k!==lastDay){if(cur===lastDay)cur=k;lastDay=k;renderAll()}checkRems()},30000);
+/* ---------- lock screen ---------- */
+const DEF_USER="mohsin", DEF_HASH="8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918";
+const QUOTES=[["دو نعمتیں ایسی ہیں جن کے بارے میں بہت سے لوگ دھوکے میں ہیں: صحت اور فراغت۔","صحیح بخاری"],["صحت اللہ کی بڑی نعمت ہے، اس کی حفاظت شکر ادا کرنے کا ایک طریقہ ہے۔",""],["آج کا ہر اچھا قدم کل کی صحت ہے۔",""],["کم کھانا، زیادہ چلنا اور پانی پینا، یہی سب سے سستی دوا ہے۔",""],["بیماری آنے سے پہلے صحت کی قدر کر لیں۔",""]];
+let locked=true, hiddenAt=0;
+function checkRems(){if(locked)return;_baseCheckRems()}
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+let picUrl=null;
+async function renderPic(){
+  const b=await clipGet("__photo");if(picUrl){URL.revokeObjectURL(picUrl);picUrl=null}
+  const ph='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+  if(b){picUrl=URL.createObjectURL(b);$("lkPic").innerHTML=$("setPic").innerHTML='<img alt="تصویر">';$("lkPic").firstChild.src=picUrl;$("setPic").firstChild.src=picUrl}
+  else{$("lkPic").innerHTML=$("setPic").innerHTML='<img alt="تصویر" src="icons/photo.jpg">'}
+}
+function showLock(){
+  locked=true;const q=QUOTES[new Date().getDate()%QUOTES.length];
+  $("lkName").textContent="السلام علیکم"+(S.settings.name?"، "+S.settings.name:"");
+  $("lkQ").innerHTML="";$("lkQ").append(q[0]);if(q[1]){const sm=document.createElement("small");sm.textContent=q[1];$("lkQ").append(sm)}
+  $("lkU").value="";$("lkP").value="";$("lkE").textContent="";$("lock").hidden=false;
+  if(showing){$("sheet").hidden=true;queue.unshift(showing);showing=null}
+}
+$("lkForm").onsubmit=async e=>{
+  e.preventDefault();
+  const u=$("lkU").value.trim().toLowerCase(), want=(S.settings.user||DEF_USER).toLowerCase();
+  const okU=u===want||(!S.settings.user&&u==="محسن");
+  const okP=(await sha($("lkP").value))===(S.settings.passHash||DEF_HASH);
+  if(!okU||!okP){$("lkE").textContent="یوزر نیم یا پاس ورڈ غلط ہے۔";$("lkP").value="";return}
+  locked=false;$("lock").hidden=true;unlock();renderAll();
+  if(queue.length)openPop(queue.shift());
+  setTimeout(checkRems,600);
+};
+$("lgSave").onclick=async()=>{
+  const u=$("newU").value.trim(), pw=$("newP").value;
+  if(!u||pw.length<4){$("lgMsg").textContent="یوزر نیم لکھیں اور پاس ورڈ کم از کم 4 حروف کا رکھیں۔";return}
+  S.settings.user=u;S.settings.passHash=await sha(pw);persist();$("newP").value="";
+  $("lgMsg").style.color="var(--tl)";$("lgMsg").textContent="محفوظ ہو گیا۔ اگلی بار یہی یوزر نیم اور پاس ورڈ ڈالیں۔ اسے یاد رکھیں!";
+};
+$("picFile").onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+  try{const bm=await createImageBitmap(f);const sz=420,sc=Math.max(sz/bm.width,sz/bm.height);const c=document.createElement("canvas");c.width=c.height=sz;const g=c.getContext("2d");g.drawImage(bm,(sz-bm.width*sc)/2,(sz-bm.height*sc)/2,bm.width*sc,bm.height*sc);
+    const blob=await new Promise(res=>c.toBlob(res,"image/jpeg",.85));await clipPut("__photo",blob);CLIPS.add("__photo");renderPic()}catch(err){}
+};
+
 setTimeout(checkRems,1500);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkRems()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){hiddenAt=Date.now()}else{if(!locked&&hiddenAt&&Date.now()-hiddenAt>600000)showLock();checkRems()}});
+showLock();renderPic();
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
