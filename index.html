@@ -21,8 +21,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/2 "Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;overflow-x:clip}
 html[lang=en] body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 html[lang=en] .tabs button{font-size:13px!important}
-.lng{display:flex;gap:6px;justify-content:center;margin:0 0 10px}
-.lng button{width:auto!important;min-height:36px!important;margin:0!important;padding:0 16px;font-size:15px!important;border-radius:20px!important;background:rgba(255,255,255,.14)!important;color:#fff!important;font-weight:400!important}
+.lng{display:flex;gap:6px;justify-content:center;margin:0 0 18px}
+.lng button{width:auto!important;min-height:28px!important;margin:0!important;padding:0 12px;font-size:12px!important;border-radius:20px!important;background:rgba(255,255,255,.14)!important;color:#fff!important;font-weight:400!important}
 .lng button[aria-pressed=true]{background:#f0a94b!important;color:#3a2405!important;font-weight:600!important}
 .lng.in button{background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--ln)!important}
 .lng.in button[aria-pressed=true]{background:var(--am)!important;color:#2e1c04!important}
@@ -98,16 +98,18 @@ textarea{min-height:70px;resize:vertical}
 .foot a{color:var(--tl)}
 #lock{position:fixed;inset:0;z-index:20;background:linear-gradient(170deg,#0f5c4d,#0a3f35);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
 #lock[hidden]{display:none}
-.lk{width:100%;max-width:380px;text-align:center}
-.pic{width:96px;height:96px;border-radius:50%;margin:0 auto 6px;border:4px solid #f0a94b;background:#0a3f35;display:grid;place-items:center;overflow:hidden}
+.lk{width:100%;max-width:290px;text-align:center}
+.pic{width:72px;height:72px;border-radius:50%;margin:0 auto 8px;border:2px solid #f0a94b;background:#0a3f35;display:grid;place-items:center;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:cover}
-.pic svg{width:70px;height:70px;opacity:.8}
-.lk h1{font-size:22px;margin:4px 0 0;font-weight:600}
-.lk .q{font-size:15px;line-height:2.2;background:rgba(255,255,255,.1);border-radius:14px;padding:8px 14px;margin:10px 0 14px}
+.pic svg{width:38px;height:38px;opacity:.8}
+.lk h1{font-size:17px;margin:2px 0 0;font-weight:500}
+.lk .q{font-size:13px;line-height:2;background:rgba(255,255,255,.1);border-radius:14px;padding:8px 14px;margin:10px 0 6px}
 .lk .q small{display:block;color:#f0c27a;font-size:12px}
-.lk input{font-size:16px;font-family:inherit;width:100%;min-height:46px;padding:4px 12px;border:0;border-radius:12px;margin-top:8px;background:#fff;color:#1b2826;text-align:start}
-.lk button{font:inherit;font-size:17px;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;background:#f0a94b;color:#3a2405;font-weight:600;cursor:pointer}
-.lk .le{color:#ffc4b5;font-size:14px;min-height:28px}
+.lk input{font-size:14px;font-family:inherit;width:100%;min-height:40px;padding:2px 12px;border:1px solid rgba(255,255,255,.22);border-radius:10px;margin-top:8px;background:rgba(255,255,255,.07);color:#fff;text-align:start}
+.lk input::placeholder{color:rgba(255,255,255,.55)}
+.lk input:focus{outline:none;border-color:#f0a94b;background:rgba(255,255,255,.12)}
+.lk button{font:inherit;font-size:14px;width:100%;min-height:40px;margin-top:6px;border:0;border-radius:10px;background:#f0a94b;color:#3a2405;font-weight:600;cursor:pointer}
+.lk .le{color:#ffc4b5;font-size:12px;min-height:22px}
 @font-face{font-family:"Amiri Quran";src:url(fonts/AmiriQuran.ttf) format("truetype");font-display:swap}
 .ibrow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--ln)}.ibrow:last-child{border-bottom:0}
 .ibrow>button:first-child{flex:1;border-bottom:0!important}
