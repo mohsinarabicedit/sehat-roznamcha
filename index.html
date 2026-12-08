@@ -172,7 +172,6 @@ textarea{min-height:70px;resize:vertical}
     <input id="lkU" type="text" placeholder="یوزر نیم" aria-label="یوزر نیم" autocapitalize="none" spellcheck="false">
     <input id="lkP" type="password" placeholder="پاس ورڈ" aria-label="پاس ورڈ">
     <div class="le" id="lkE"></div>
-    <div id="lkNote" hidden style="font-size:11px;opacity:.7;margin:-4px 0 2px">آپ کا نام، عمر اور موبائل نمبر ایپ کے ایڈمن کو بھیجا جائے گا۔</div>
     <button type="submit" id="lkGo">کھولیں</button>
   </form>
 </div>
@@ -883,7 +882,7 @@ function showLock(){
   $("lkName").textContent="السلام علیکم"+(S.settings.name?"، "+S.settings.name:"");
   $("lkQ").innerHTML="";$("lkQ").append(q[0]);if(q[1]){const sm=document.createElement("small");sm.textContent=q[1];$("lkQ").append(sm)}
   const fresh=!S.settings.passHash;
-  $("lkNew").hidden=!fresh;$("lkNote").hidden=!fresh;$("lkQ").hidden=fresh;$("lkGo").textContent=fresh?"بنائیں اور کھولیں":"کھولیں";
+  $("lkNew").hidden=!fresh;$("lkQ").hidden=fresh;$("lkGo").textContent=fresh?"بنائیں اور کھولیں":"کھولیں";
   if(fresh){$("lkName").textContent="خوش آمدید"+(URL_NAME?"، "+URL_NAME:"");$("lkNm").value=URL_NAME||S.settings.name||"";$("lkP").autocomplete="new-password"}
   $("lkU").value="";$("lkP").value="";$("lkE").textContent="";$("lock").hidden=false;
   if(showing){$("sheet").hidden=true;queue.unshift(showing);showing=null}
