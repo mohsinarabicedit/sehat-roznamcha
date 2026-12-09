@@ -1,5 +1,5 @@
-const CACHE="sehat-v30";
-const FILES=["./","index.html","quran.json","fonts/AlQalamQuranMajeed.ttf","fonts/UthmanTahaNaskh.ttf","manifest.webmanifest","icons/dome-192.png","icons/dome-512.png","fonts/NotoNastaliqUrdu-Variable.ttf","reminders.ics","img/hero.jpg","img/madina.jpg","img/splash.jpg","img/ex/walk.jpg","img/ex/wind.jpg","img/ex/squat.jpg","img/ex/wallpush.jpg","img/ex/bridge.jpg","img/ex/plank.jpg","img/ex/deadbug.jpg","img/ex/birddog.jpg"];
+const CACHE="sehat-v31";
+const FILES=["./","index.html","quran.json","fonts/AlQalamQuranMajeed.ttf","fonts/UthmanTahaNaskh.ttf","manifest.webmanifest","icons/night-192.png","icons/night-512.png","fonts/NotoNastaliqUrdu-Variable.ttf","reminders.ics","img/dome.webp","img/ex/walk.jpg","img/ex/wind.jpg","img/ex/squat.jpg","img/ex/wallpush.jpg","img/ex/bridge.jpg","img/ex/plank.jpg","img/ex/deadbug.jpg","img/ex/birddog.jpg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=="sehat-audio").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
