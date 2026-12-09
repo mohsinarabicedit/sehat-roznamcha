@@ -245,12 +245,15 @@ textarea{min-height:70px;resize:vertical}
 .tlBody{flex:1;overflow:auto;padding:16px 16px 40px;-webkit-overflow-scrolling:touch}
 .tlBody .qt{line-height:2.5}
 .tlBody .qb{margin-bottom:14px}
-.tlw{display:inline-block;padding:0 2px;border-radius:8px;filter:blur(6px);opacity:.28;transition:filter .35s,opacity .35s,background .3s;cursor:pointer}
-.tlw.ok{filter:none;opacity:1}
-.tlw.cur{opacity:.55;background:rgba(230,196,110,.10);box-shadow:0 0 0 1px rgba(230,196,110,.35) inset}
-.tlw.miss{filter:none;opacity:1;background:rgba(239,138,114,.18);box-shadow:0 0 0 1.5px var(--rd) inset}
-.tlw.err{animation:tlShake .45s;background:rgba(255,59,79,.28)!important;box-shadow:0 0 0 2px #ff3b4f inset!important;opacity:.8}
-.tlw.hint{filter:none;opacity:1;background:rgba(255,59,79,.22);box-shadow:0 0 0 1.5px #ff3b4f inset}
+.tlw{display:inline-block;padding:0 2px;border-radius:8px;transition:background .3s;cursor:pointer}
+.tlw,.tlw *{transition:color .7s ease,-webkit-text-stroke-color .7s ease}
+.tlw:not(.ok):not(.miss):not(.hint),.tlw:not(.ok):not(.miss):not(.hint) *{color:transparent!important;-webkit-text-stroke:.9px rgba(230,196,110,.6)}
+.tlw.cur,.tlw.cur *{-webkit-text-stroke-color:#f3ecdc!important}
+.tlw.cur{background:rgba(230,196,110,.10);box-shadow:0 0 0 1px rgba(230,196,110,.35) inset}
+.tlw.miss{background:rgba(239,138,114,.18);box-shadow:0 0 0 1.5px var(--rd) inset}
+.tlw.err{animation:tlShake .45s;background:rgba(255,59,79,.22)!important;box-shadow:0 0 0 2px #ff3b4f inset!important}
+.tlw.err,.tlw.err *{-webkit-text-stroke-color:#ff5a6a!important}
+.tlw.hint{background:rgba(255,59,79,.22);box-shadow:0 0 0 1.5px #ff3b4f inset}
 @keyframes tlShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .tlFoot{padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--ln);background:rgba(18,26,48,.92);display:flex;flex-direction:column;gap:8px}
 .tlRow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
