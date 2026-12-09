@@ -302,6 +302,12 @@ textarea{min-height:70px;resize:vertical}
 .rdBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .rdBar audio{flex:1;min-width:220px;height:40px}
 .qt{font-family:"Arabic Naskh",serif;font-size:var(--qs,27px);line-height:2.2;text-align:right;direction:rtl;margin:0;color:var(--ink)}
+@font-face{font-family:"Almarai";src:url(fonts/Almarai-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+.mkBy{display:flex;flex-direction:column;align-items:center;gap:2px;color:#d8cba8;font-size:11px;line-height:1.6;pointer-events:none}#spl .mkBy img,#mn .mkBy img{height:20px!important;width:auto!important;max-width:none!important;margin:0!important;filter:none!important;animation:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;opacity:.92}
+#spl .mkBy{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2}
+#spl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,rgba(7,18,15,.9));pointer-events:none}
+.mnBy{flex:none;padding:10px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(230,196,110,.18)}
+.brand{font-family:"Almarai",sans-serif!important;font-weight:800!important;letter-spacing:0;line-height:1.4}
 @font-face{font-family:"Ayah Num";src:url(fonts/UthmanTahaNaskh.ttf) format("truetype");font-display:swap}
 .qt .an{font-family:"Ayah Num",serif;color:var(--am);font-size:.85em;white-space:nowrap}
 .qb{font-family:"Arabic Naskh",serif;font-size:calc(var(--qs,27px)*1.05);text-align:center;color:var(--tl);margin:4px 0 12px;line-height:2.2}
@@ -448,14 +454,14 @@ body.onHome #drdBar{display:none}
 </style>
 </head>
 <body>
-<div id="spl" aria-hidden="true"><div class="spTx"><div class="spT">مشکوٰۃِ حیات</div><div class="spS">صحت و عبادت کا روزنامچہ</div></div><img src="img/dome.webp" alt=""></div>
+<div id="spl" aria-hidden="true"><div class="spTx"><div class="spT brand">مشکوٰۃِ حیات</div><div class="spS">صحت و عبادت کا روزنامچہ</div></div><img src="img/dome.webp" alt=""><div class="mkBy"><img src="img/mishkat-logo.webp" alt="Mishkat"></div></div>
 <div id="lock">
   <img class="lkArt" src="img/dome.webp" alt="" aria-hidden="true">
   <form class="lk" id="lkForm" autocomplete="off">
     <div class="lng" data-notr><button type="button" data-lang="ur" lang="ur">اردو</button><button type="button" data-lang="en" lang="en">English</button></div>
     <div class="pic" id="lkPic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
     <h1 id="lkName">السلام علیکم</h1>
-    <div data-notr style="font-size:13px;color:#d4af5a">مشکوٰۃِ حیات · Mishkat-e-Hayat</div>
+    <div data-notr style="font-size:13px;color:#d4af5a"><span class="brand">مشکوٰۃِ حیات</span> · Mishkat-e-Hayat</div>
     <div class="q" id="lkQ"></div>
     <div id="lkNew" hidden>
       <input id="lkNm" type="text" placeholder="آپ کا نام" aria-label="آپ کا نام">
@@ -478,7 +484,7 @@ body.onHome #drdBar{display:none}
 <div id="drdBox" hidden><div class="drdIn"><h3>درود پاک</h3><div class="dq" lang="ar" dir="rtl">اللهم صل على سيدنا محمد وعلى آله وسلم</div><button type="button" id="drdTap"><span id="drdN">0</span><small>/ 313</small></button><p class="msg" id="drdMsg" style="margin:4px 0 10px">ہر بار درود پڑھ کر اسکرین پر کہیں بھی دبائیں</p><div style="display:flex;gap:8px"><button class="btn pri" id="drdDone" style="flex:1">پڑھ لیا</button><button class="btn" id="drdClose" style="flex:1">بند کریں</button></div></div></div>
 <div id="mnBg" hidden></div>
 <nav id="mn" aria-label="مینو" aria-hidden="true">
-  <div class="mnHd"><img src="img/dome.webp" alt=""><div><b id="mnName"></b><small>مشکوٰۃِ حیات · صحت و عبادت</small></div><button type="button" id="mnX" aria-label="بند کریں">✕</button></div>
+  <div class="mnHd"><img src="img/dome.webp" alt=""><div><b id="mnName"></b><small><span class="brand">مشکوٰۃِ حیات</span> · صحت و عبادت</small></div><button type="button" id="mnX" aria-label="بند کریں">✕</button></div>
   <div class="mnScroll">
   <button data-m="home" class="mnI"><i data-ic="home"></i>ہوم</button>
   <div class="mnG">عبادت</div>
@@ -498,12 +504,13 @@ body.onHome #drdBar{display:none}
   <button data-m="record" class="mnI"><i data-ic="record"></i>ریکارڈ، نماز کے اوقات اور سیٹنگ</button>
   <button data-m="out" class="mnI mnOut"><i data-ic="out"></i>لاگ آؤٹ</button>
   </div>
+  <div class="mkBy mnBy"><img src="img/mishkat-logo.webp" alt="Mishkat"></div>
 </nav>
 <div class="wrap">
 <div class="top">
   <button type="button" class="mnBtn" id="mnBtn" aria-label="مینو"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
   <div class="hdR"><div class="lng hd" data-notr><button type="button" data-lang="ur" lang="ur">اردو</button><button type="button" data-lang="en" lang="en">English</button></div><button type="button" class="hdOut" id="hdOut" title="لاگ آؤٹ" aria-label="لاگ آؤٹ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span>لاگ آؤٹ</span></button></div>
-  <h1>مشکوٰۃِ حیات <small dir="ltr" style="font-size:12px;color:var(--mut);font-weight:400;font-family:system-ui,sans-serif">Mishkat-e-Hayat</small> <small style="font-size:13px;color:var(--mut);font-weight:400">صحت و عبادت کا روزنامچہ</small></h1>
+  <h1><span class="brand">مشکوٰۃِ حیات</span> <small dir="ltr" style="font-size:12px;color:var(--mut);font-weight:400;font-family:system-ui,sans-serif">Mishkat-e-Hayat</small> <small style="font-size:13px;color:var(--mut);font-weight:400">صحت و عبادت کا روزنامچہ</small></h1>
   <div class="tabs nav5" hidden><button id="tHome" aria-pressed="false">ہوم</button><button id="tIbadat" aria-pressed="false">قرآن</button><button id="tDrd" class="cen" aria-label="درود پاک"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="10" r="2.2"/><circle cx="18" cy="10" r="2.2"/><circle cx="8" cy="17" r="2.2"/><circle cx="16" cy="17" r="2.2"/><path d="M12 19v3"/></svg></span>درود</button><button id="tToday" aria-pressed="true">صحت</button><button id="tHist" aria-pressed="false">میرا</button><button id="tEx" hidden></button><button id="tAvoid" hidden></button><button id="tHealth" hidden></button></div>
 </div>
 
