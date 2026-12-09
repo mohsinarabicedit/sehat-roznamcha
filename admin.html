@@ -53,7 +53,8 @@ input:focus,textarea:focus{outline:2px solid var(--am)}
     <h2>ایڈمن لاگ اِن</h2>
     <p class="adTx">مشکوٰۃِ حیات ایپ کی سیٹنگ بدلنے کے لیے اپنا ایڈمن پاس ورڈ لکھیں۔</p>
     <form id="adForm" autocomplete="off">
-      <input id="adPass" type="password" placeholder="ایڈمن پاس ورڈ" autocomplete="current-password">
+      <input id="adPass" type="password" placeholder="ایڈمن پاس ورڈ" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <label class="adTx" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="adShow" style="width:auto;min-height:0"> پاس ورڈ دکھائیں</label>
       <button type="submit" class="mkWa" id="adGo">لاگ اِن</button>
     </form>
     <p class="adTx adErr" id="adMsg"></p>
@@ -95,12 +96,13 @@ const SET_KEYS=[["announce","اعلان (سب کے ہوم صفحے پر)",1],["t
 let adData=null;
 async function adCall(body){const r=await fetch(ADMIN_API,{method:"POST",body:JSON.stringify(body)});return r.json()}
 function adMsg(t){$("adMsg").textContent=t}
-const AD_ERR={wrong:"پاس ورڈ غلط ہے۔",locked:"بہت بار غلط پاس ورڈ لکھا گیا، 15 منٹ بعد کوشش کریں۔",nopass:"ابھی ایڈمن پاس ورڈ سیٹ نہیں ہوا (Apps Script › Script properties › ADMIN_PASS)۔"};
+const AD_ERR={wrong:"پاس ورڈ غلط ہے۔ وہی پاس ورڈ لکھیں جو Apps Script میں ADMIN_PASS کے سامنے لکھا تھا، چھوٹے بڑے حروف سمیت۔",locked:"بہت بار غلط پاس ورڈ لکھا گیا، 15 منٹ بعد کوشش کریں۔",nopass:"ابھی ایڈمن پاس ورڈ سیٹ نہیں ہوا (Apps Script › Script properties › ADMIN_PASS)۔"};
 function adRender(){$("adSheet").href=MK_EDIT;const ps=sessionStorage.getItem("mk-adm");
   $("adLogin").hidden=!!(ps&&adData);$("adPanel").hidden=!(ps&&adData);
   if(!ADMIN_API){adMsg("ایڈمن سیٹ اپ ابھی مکمل نہیں ہوا۔");return}
   if(ps&&!adData){adMsg("…");adLoad(ps)}}
-async function adLoad(ps){try{const d=await adCall({pass:ps,action:"read"});if(!d.ok){sessionStorage.removeItem("mk-adm");adData=null;adMsg(AD_ERR[d.err]||"کچھ مسئلہ ہوا، دوبارہ کوشش کریں۔");$("adLogin").hidden=false;$("adPanel").hidden=true;return}
+function pwVars(p){const t=p.trim(),sw=t?(t[0]===t[0].toLowerCase()?t[0].toUpperCase():t[0].toLowerCase())+t.slice(1):t;return [...new Set([p,t,sw,t+" "].filter(Boolean))]}
+async function adLoad(ps,tryVars){try{let d;for(const v of (tryVars?pwVars(ps):[ps])){d=await adCall({pass:v,action:"read"});if(d.ok){ps=v;break}if(d.err!=="wrong")break}if(!d.ok){sessionStorage.removeItem("mk-adm");adData=null;adMsg(AD_ERR[d.err]||"کچھ مسئلہ ہوا، دوبارہ کوشش کریں۔");$("adLogin").hidden=false;$("adPanel").hidden=true;return}
   sessionStorage.setItem("mk-adm",ps);adData=d;adMsg("");adFill();$("adLogin").hidden=true;$("adPanel").hidden=false}catch(e){adMsg("انٹرنیٹ چیک کریں، پھر دوبارہ کوشش کریں۔")}}
 function adFill(){const st={};for(const c of adData.settings.slice(1))st[c[0]]=c[1];
   $("adSet").innerHTML=SET_KEYS.map(([k,l,big])=>`<div class="adF"><label for="ad_${k}">${l}</label>${big?`<textarea id="ad_${k}" data-k="${k}">${esc(st[k]||"")}</textarea>`:`<input id="ad_${k}" data-k="${k}" value="${esc(st[k]||"")}"${["phone","whatsapp","jazzcash","facebook"].includes(k)?' dir="ltr"':""}>`}</div>`).join("");
@@ -109,7 +111,8 @@ function adRow(c){c=c||["","","","",""," "];const d=document.createElement("div"
   d.innerHTML=`<button type="button" class="adX" aria-label="ہٹائیں">✕</button><input class="w2" placeholder="نام (اردو)" value="${esc(c[1]||"")}"><input placeholder="English name" value="${esc(c[2]||"")}" dir="ltr"><input placeholder="کوڈ، جیسے beri" value="${esc(c[0]||"")}" dir="ltr"><input placeholder="وزن، جیسے ایک کلو" value="${esc(c[3]||"")}"><input placeholder="قیمت" inputmode="numeric" value="${esc(String(c[4]||"").trim())}" dir="ltr"><input class="w2" placeholder="تصویر کا لنک (اختیاری)" value="${esc((c[5]||"").trim())}" dir="ltr">`;
   d.querySelector(".adX").onclick=()=>d.remove();$("adProd").appendChild(d);if(typeof pImg==="function"&&ctDef)pImg(d)}
 $("adAdd").onclick=()=>{adRow();$("adProd").lastChild.querySelector("input").focus()};
-$("adForm").onsubmit=e=>{e.preventDefault();const ps=$("adPass").value;if(!ps)return;if(!ADMIN_API){adMsg("ایڈمن سیٹ اپ ابھی مکمل نہیں ہوا۔");return}$("adPass").value="";adMsg("…");adLoad(ps)};
+$("adForm").onsubmit=e=>{e.preventDefault();const ps=$("adPass").value;if(!ps)return;if(!ADMIN_API){adMsg("ایڈمن سیٹ اپ ابھی مکمل نہیں ہوا۔");return}$("adPass").value="";adMsg("…");adLoad(ps,true)};
+$("adShow").onchange=e=>{$("adPass").type=e.target.checked?"text":"password"};
 $("adOut").onclick=()=>{sessionStorage.removeItem("mk-adm");adData=null;adRender()};
 $("adSave").onclick=async()=>{const ps=sessionStorage.getItem("mk-adm");if(!ps)return adRender();
   const settings={};for(const x of $("adSet").querySelectorAll("[data-k]"))settings[x.dataset.k]=x.value.trim();
