@@ -242,6 +242,13 @@ textarea{min-height:70px;resize:vertical}
 .cd.td{border-color:var(--tl);background:rgba(230,196,110,.16)}
 .cd.ev::after{content:"";position:absolute;top:5px;left:6px;width:7px;height:7px;border-radius:50%;background:var(--gr)}
 .cd.em{background:none}
+.cd[data-d]{cursor:pointer}.cd.sel{outline:2px solid var(--gr);outline-offset:-2px}
+.cd.ur::before{content:"";position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--tl)}
+.calDay{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--tlbg);border:1px solid var(--ln)}
+.calDay h3{margin:0 0 2px;font-size:17px;color:var(--tl)}.calDay .dt{color:var(--mut);font-size:13px;margin-bottom:6px}
+.calDay ul{margin:4px 0 0;padding:0 18px 0 0;line-height:2}.calDay li small{color:var(--mut)}
+.calDay .dq{margin-top:8px;padding:8px 10px;border-radius:12px;background:rgba(60,207,142,.12);color:var(--gr);font-size:14px;line-height:1.9}
+.calKey{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--mut);margin-top:8px}.calKey i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:4px}
 .calEv{margin-top:10px}.calEv div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:14px}.calEv div:last-child{border:0}.calEv i{font-style:normal;color:var(--mut);font-size:12.5px}
 .hDate{cursor:pointer}
 .prChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.prChips button{padding:6px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--tlbg);color:var(--ink);font:inherit;font-size:13px}.prChips button.on{background:var(--tl);color:#0a0f1d;border-color:var(--tl)}
@@ -647,9 +654,11 @@ body.onHome #drdBar{display:none}
     <div class="seg" id="calMode" style="margin-bottom:10px"><button type="button" data-c="h" aria-pressed="true">اسلامی مہینہ</button><button type="button" data-c="g" aria-pressed="false">انگریزی مہینہ</button></div>
     <div class="calHd"><button class="btn" id="calPv" aria-label="پچھلا مہینہ">›</button><b id="calT"></b><button class="btn" id="calNx" aria-label="اگلا مہینہ">‹</button></div>
     <div class="calG" id="calG"></div>
+    <div class="calKey"><span><i style="background:var(--tl)"></i>عرس مبارک</span><span><i style="background:var(--gr)"></i>اہم دن</span></div>
+    <div class="calDay" id="calDay" hidden></div>
     <div class="rdBar" style="margin-top:10px;justify-content:space-between"><button class="btn" id="calToday">آج</button><label class="foot" style="display:flex;align-items:center;gap:6px">چاند کے حساب سے فرق<select id="calOff"><option value="-2">−2 دن</option><option value="-1">−1 دن</option><option value="0">0</option><option value="1">+1 دن</option><option value="2">+2 دن</option></select></label></div>
   </div>
-  <div class="card"><h2>اس مہینے کے اہم دن</h2><div class="calEv" id="calEv"></div><div class="foot" style="text-align:start">اسلامی تاریخ ام القریٰ حساب سے ہے۔ پاکستان میں چاند ایک دن بعد نظر آئے تو اوپر «فرق» میں −1 چن لیں۔</div></div>
+  <div class="card"><h2>اس مہینے کے اہم دن</h2><div class="calEv" id="calEv"></div><div class="foot" style="text-align:start">کسی بھی تاریخ پر دبائیں تو اس دن کے عرس مبارک اور خاص باتیں نیچے آ جائیں گی۔ اسلامی تاریخ ام القریٰ حساب سے ہے۔ پاکستان میں چاند ایک دن بعد نظر آئے تو اوپر «فرق» میں −1 چن لیں۔</div></div>
 </section>
 
 <section id="vHist" hidden>
@@ -664,6 +673,12 @@ body.onHome #drdBar{display:none}
     <div class="rdBar" style="margin-top:6px"><label class="btn" style="cursor:pointer">اذان کی فائل چنیں<input type="file" id="azFile" accept="audio/*" hidden></label><button class="btn" id="azTest">▶ سنیں</button><button class="btn" id="azStop">■ روکیں</button><button class="btn" id="azDel" hidden>فائل ہٹائیں</button></div>
     <div class="rdBar"><button class="btn pri" id="azIcs" style="width:100%">⤓ اگلے 3 مہینوں کے نماز الارم (کیلنڈر فائل)</button></div>
     <div class="foot" style="text-align:start">اذان تب بجتی ہے جب ایپ کھلی ہو یا پیچھے چل رہی ہو۔ ایپ مکمل بند ہو تب بھی موبائل بجے، اس کے لیے اوپر والی کیلنڈر فائل ایک بار کھول کر موبائل کے کیلنڈر میں ڈال دیں (آپ کے شہر کے اوقات کے ساتھ)، اور 3 مہینے بعد دوبارہ ڈالیں۔</div>
+  </div>
+  <div class="card"><h2>دعا کی قبولیت کی گھڑیاں</h2>
+    <div class="foot" style="text-align:start">جمعہ کا پورا دن، خاص طور پر عصر سے مغرب تک، اور بدھ کو ظہر سے عصر تک ایپ بار بار یاد دلائے گی کہ دعا کر لیں۔</div>
+    <div class="swRow"><span>دعا کی یاد دہانی</span><button class="btn" id="dqOn"></button></div>
+    <div class="swRow"><span>خاص وقت میں کتنی دیر بعد</span><select id="dqInt"><option value="15">ہر 15 منٹ</option><option value="20">ہر 20 منٹ</option><option value="30">ہر 30 منٹ</option><option value="60">ہر گھنٹے</option></select></div>
+    <div class="swRow"><span>جمعہ کے باقی دن میں</span><select id="dqFri"><option value="0">نہیں</option><option value="60">ہر گھنٹے</option><option value="120">ہر 2 گھنٹے</option><option value="180">ہر 3 گھنٹے</option></select></div>
   </div>
   <div class="stats" style="margin-top:10px">
     <div class="stat"><small>تازہ وزن</small><b id="sW">—</b></div>
@@ -1143,9 +1158,10 @@ function calRender(){if(!CAL)calInit();const t=new Date(),tk=t.toDateString();
   const evs=[];
   for(const d of days){const h=hij(d),ev=H_EV.find(e=>e[0]===h.m&&e[1]===h.d);if(ev)evs.push([d,h,ev[2]]);
     const big=CAL.mode==="g"?d.getDate():h.d,sm=CAL.mode==="g"?(h.d===1?HMN()[h.m-1].split(" ")[0]:h.d):(d.getDate()===1?d.toLocaleDateString(LOC(),{month:"short"}):d.getDate());
-    g+=`<div class="cd${d.getDay()===5?" fr":""}${d.toDateString()===tk?" td":""}${ev?" ev":""}"${ev?` title="${ev[2]}"`:""}><b>${num(big)}</b><small>${typeof sm==="number"?num(sm):sm}</small></div>`}
+    g+=`<div class="cd${d.getDay()===5?" fr":""}${d.toDateString()===tk?" td":""}${ev?" ev":""}${ursOf(h).length?" ur":""}${d.toDateString()===calSel?" sel":""}" data-d="${d.toDateString()}"><b>${num(big)}</b><small>${typeof sm==="number"?num(sm):sm}</small></div>`}
   $("calG").innerHTML=g;
   $("calEv").innerHTML=evs.length?evs.map(([d,h,n])=>`<div><span>${n}</span><i>${num(h.d)} ${HMN()[h.m-1]} · ${d.toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"short"})}</i></div>`).join(""):`<div><span class="foot">اس مہینے میں کوئی خاص دن نہیں</span></div>`;
+  {const sd=days.find(d=>d.toDateString()===(calSel||tk));if(sd)calDayShow(sd);else $("calDay").hidden=true}
   trTree($("vCal"));
 }
 function calMove(k){if(!CAL)calInit();if(CAL.mode==="g"){CAL.gm+=k;if(CAL.gm<0){CAL.gm=11;CAL.gy--}if(CAL.gm>11){CAL.gm=0;CAL.gy++}}else{CAL.hm+=k;if(CAL.hm<1){CAL.hm=12;CAL.hy--}if(CAL.hm>12){CAL.hm=1;CAL.hy++}}calRender()}
@@ -1190,6 +1206,67 @@ $("azIcs").onclick=()=>{const L=[],pad=n=>String(n).padStart(2,"0"),stamp=new Da
     for(const [id,n] of P5N){if(S.settings.adhan!==false)ev("az-"+id+"-"+ds,d,pt[id],"🕌 "+n+" کا وقت شروع — اذان","حی علی الصلوۃ");
       if(S.settings.prEnd!==false&&peSet().includes(id)){const e=id==="isha"?prayTimes(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,12)).fajr+1440:E[id];ev("pe-"+id+"-"+ds,d,e-10,"⏳ "+n+" کا وقت ختم ہونے والا ہے (10 منٹ)",n+" کا وقت "+fmtT(e)+" پر ختم")}}}
   L.push("END:VCALENDAR");const blob=new Blob([L.join("\r\n")],{type:"text/calendar"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="namaz-alarms.ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)};
+
+/* ---------- urs of the awliya (Hijri month, day) ---------- */
+const URS=[
+[1,1,"یوم شہادت حضرت سیدنا عمر فاروق اعظم رضی اللہ عنہ"],
+[1,5,"عرس حضرت بابا فرید الدین گنج شکر رحمۃ اللہ علیہ (پاکپتن)"],
+[1,10,"یوم شہادت حضرت سیدنا امام حسین رضی اللہ عنہ اور شہدائے کربلا"],
+[2,7,"عرس حضرت بہاء الدین زکریا ملتانی رحمۃ اللہ علیہ"],
+[2,14,"عرس حضرت شاہ عبداللطیف بھٹائی رحمۃ اللہ علیہ"],
+[2,18,"عرس حضرت داتا گنج بخش علی ہجویری رحمۃ اللہ علیہ (لاہور)"],
+[2,25,"عرس امام اہل سنت اعلیٰ حضرت امام احمد رضا خان رحمۃ اللہ علیہ"],
+[2,28,"عرس حضرت مجدد الف ثانی شیخ احمد سرہندی رحمۃ اللہ علیہ"],
+[2,29,"عرس حضرت پیر مہر علی شاہ گولڑوی رحمۃ اللہ علیہ"],
+[3,7,"عرس حضرت میاں میر رحمۃ اللہ علیہ (لاہور)"],
+[3,12,"میلاد النبی ﷺ"],
+[3,14,"عرس حضرت خواجہ قطب الدین بختیار کاکی رحمۃ اللہ علیہ"],
+[4,11,"گیارہویں شریف، عرس حضور غوث اعظم شیخ عبدالقادر جیلانی رحمۃ اللہ علیہ"],
+[4,18,"عرس حضرت خواجہ نظام الدین اولیاء محبوب الٰہی رحمۃ اللہ علیہ"],
+[6,1,"عرس حضرت سلطان باہو رحمۃ اللہ علیہ"],
+[6,22,"یوم وصال حضرت سیدنا ابوبکر صدیق اکبر رضی اللہ عنہ"],
+[7,6,"عرس حضرت خواجہ غریب نواز معین الدین چشتی اجمیری رحمۃ اللہ علیہ"],
+[7,22,"کونڈے شریف، حضرت امام جعفر صادق رضی اللہ عنہ / یوم وصال حضرت امیر معاویہ رضی اللہ عنہ"],
+[7,27,"شب معراج"],
+[8,15,"شب برات"],
+[8,18,"عرس حضرت لال شہباز قلندر رحمۃ اللہ علیہ (سیہون شریف)"],
+[9,3,"یوم وصال حضرت سیدہ فاطمۃ الزہرا رضی اللہ عنہا / عرس حکیم الامت مفتی احمد یار خان نعیمی رحمۃ اللہ علیہ"],
+[9,10,"یوم وصال ام المؤمنین حضرت سیدہ خدیجۃ الکبریٰ رضی اللہ عنہا"],
+[9,14,"عرس حضرت سچل سرمست رحمۃ اللہ علیہ"],
+[9,17,"یوم بدر / یوم وصال ام المؤمنین حضرت سیدہ عائشہ صدیقہ رضی اللہ عنہا"],
+[9,21,"یوم شہادت حضرت سیدنا علی المرتضیٰ رضی اللہ عنہ"],
+[11,2,"عرس صدر الشریعہ مفتی امجد علی اعظمی رحمۃ اللہ علیہ"],
+[12,18,"یوم شہادت حضرت سیدنا عثمان غنی رضی اللہ عنہ / عرس صدر الافاضل مولانا نعیم الدین مرادآبادی رحمۃ اللہ علیہ"],
+[12,20,"عرس حضرت عبداللہ شاہ غازی رحمۃ اللہ علیہ (کراچی)"]];
+const ursOf=h=>URS.filter(u=>u[0]===h.m&&u[1]===h.d).map(u=>u[2]);
+let calSel=null;
+function calDayShow(d){calSel=d.toDateString();const h=hij(d),u=ursOf(h),ev=H_EV.find(e=>e[0]===h.m&&e[1]===h.d),wd=d.getDay();
+  for(const c of $("calG").querySelectorAll(".cd[data-d]"))c.classList.toggle("sel",c.dataset.d===calSel);
+  let li=u.map(x=>`<li>${x}</li>`);if(ev&&!u.some(x=>x.includes(ev[2])))li.unshift(`<li>${ev[2]}</li>`);
+  let dq="";if(wd===5)dq="جمعہ کا دن: پورا دن دعا کی قبولیت کی امید ہے، خاص طور پر عصر سے مغرب تک کی گھڑی۔ سورہ کہف کی تلاوت اور کثرت سے درود پاک پڑھیں۔";else if(wd===3)dq="بدھ کا دن: ظہر اور عصر کے درمیان دعا کی قبولیت کی گھڑی ہے۔";
+  const el=$("calDay");el.hidden=false;
+  el.innerHTML=`<h3>${d.toLocaleDateString(LOC(),{weekday:"long"})}</h3><div class="dt">${d.toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"})} · ${num(h.d)} ${HMN()[h.m-1]} ${String(h.y)}${EN_ON?" AH":" ھ"}</div>${li.length?`<b style="font-size:14px">اس دن:</b><ul>${li.join("")}</ul>`:`<div class="foot" style="text-align:start">اس تاریخ پر کسی عرس مبارک کا اندراج نہیں۔</div>`}${dq?`<div class="dq">${dq}</div>`:""}`;
+  trTree(el)}
+$("calG").onclick=e=>{const c=e.target.closest(".cd[data-d]");if(!c)return;calDayShow(new Date(c.dataset.d));$("calDay").scrollIntoView({behavior:"smooth",block:"nearest"})};
+
+/* ---------- dua acceptance hours: Friday (esp. Asr→Maghrib), Wednesday Zuhr→Asr ---------- */
+const dqOn=()=>S.settings.dq!==false,dqInt=()=>+(S.settings.dqInt||20),dqFri=()=>+(S.settings.dqFri??120);
+function dqWin(now){const pt=prayTimes(now),m=now.getHours()*60+now.getMinutes(),wd=now.getDay();
+  if(wd===5){if(m>=pt.asr&&m<pt.maghrib)return {id:"fa",iv:dqInt(),big:"جمعہ کی قبولیت کی گھڑی ہے، دعا کر لیں",why:"جمعہ کے دن عصر سے مغرب تک کی گھڑی میں دعا قبول ہوتی ہے۔ مغرب "+fmtT(pt.maghrib)+" پر ہے۔"};
+    if(dqFri()&&m>=pt.fajr&&m<pt.isha)return {id:"fd",iv:dqFri(),big:"آج جمعہ ہے، دعا کی قبولیت کا دن ہے",why:"جمعہ کے دن ایک گھڑی ایسی ہے جس میں جو دعا مانگی جائے قبول ہوتی ہے۔ دعا کر لیں اور درود پاک پڑھیں۔"}}
+  if(wd===3&&m>=pt.zuhr&&m<pt.asr)return {id:"wz",iv:dqInt(),big:"بدھ کو ظہر کے بعد دعا کی قبولیت کی گھڑی ہے، دعا کر لیں",why:"بدھ کے دن ظہر اور عصر کے درمیان دعا قبول ہوتی ہے۔ عصر "+fmtT(pt.asr)+" پر ہے۔"};
+  return null}
+function dqCheck(){if(locked||!S.settings.setup||!dqOn())return;const now=new Date(),k=todayKey(),w=dqWin(now);if(!w)return;shown[k]=shown[k]||{};const sk=shown[k];
+  if(sk.dq_off||sk["dq_done_"+w.id])return;if(showing&&String(showing.id).startsWith("dq"))return;
+  const last=sk["dq_last_"+w.id]||0;if(Date.now()-last<w.iv*60000)return;sk["dq_last_"+w.id]=Date.now();try{localStorage.setItem(SKEY,JSON.stringify(shown))}catch(e){}
+  const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(shown))}catch(e){}};
+  speak(w.big);notify({id:"dq",big:w.big});
+  openPop({id:"dq_"+w.id,kind:"دعا کی قبولیت کی گھڑی",tone:"g",big:w.big,why:w.why,acts:[["دعا کر لی ✓",()=>{sk["dq_done_"+w.id]=1;save()}],["دعائیں کھولیں",()=>{location.hash="dua";show("dua")}],["آج بند کریں",()=>{sk.dq_off=1;save()}],["ہمیشہ کے لیے بند",()=>{S.settings.dq=false;persist();try{dqUI()}catch(e){}}]]})}
+setInterval(()=>{try{dqCheck()}catch(e){}},30000);setTimeout(()=>{try{dqCheck()}catch(e){}},6000);
+function dqUI(){$("dqOn").textContent=dqOn()?"✓ آن":"بند";$("dqOn").classList.toggle("pri",dqOn());$("dqInt").value=String(dqInt());$("dqFri").value=String(dqFri());trTree($("dqOn").closest(".card"))}
+$("dqOn").onclick=()=>{S.settings.dq=!dqOn();persist();dqUI()};
+$("dqInt").onchange=e=>{S.settings.dqInt=+e.target.value;persist()};
+$("dqFri").onchange=e=>{S.settings.dqFri=+e.target.value;persist()};
 let QD=null, rdStack=[];
 const arNum=n=>Number(n).toLocaleString("ar-EG");
 async function quran(){if(QD)return QD;const r=await fetch("quran.json");QD=await r.json();return QD}
@@ -1534,7 +1611,7 @@ $("mn").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const m=b.
 
 $("hSeg").onclick=e=>{const b=e.target.closest("button[data-v]");if(b){location.hash=b.dataset.v;show(b.dataset.v)}};
 function show(v){
-  v=["home","dua","hadith","ibadat","ex","avoid","health","record","cal"].includes(v)?v:"today";$("vCal").hidden=v!=="cal";if(v==="cal")calRender();if(v==="record")azUI();
+  v=["home","dua","hadith","ibadat","ex","avoid","health","record","cal"].includes(v)?v:"today";$("vCal").hidden=v!=="cal";if(v==="cal")calRender();if(v==="record"){azUI();dqUI()}
   $("vHome").hidden=v!=="home";$("vHadith").hidden=v!=="hadith";$("vDua").hidden=v!=="dua";if(v==="dua"){$("duaList").innerHTML=DUA.map(d=>`<div class="duaI"><p class="qt" lang="ar" dir="rtl">${esc(d[0])}</p><p>${esc(d[1])}</p><small>${esc(d[2])}</small></div>`).join("")}if(v==="hadith"){$("hdList").innerHTML=HADITH.map((h,i)=>`<div class="hdI"><b style="color:var(--am);font-weight:600">${i+1}.</b> ${esc(h[0])}<small>${esc(h[1])}</small></div>`).join("")}document.querySelector(".wrap").classList.toggle("wide",v==="home");$("tHome").setAttribute("aria-pressed",String(v==="home"));if(v==="home")renderHome();
   $("vToday").hidden=v!=="today";$("vIbadat").hidden=v!=="ibadat";$("vEx").hidden=v!=="ex";$("tEx").setAttribute("aria-pressed",String(v==="ex"));$("tIbadat").setAttribute("aria-pressed",String(v==="ibadat"));$("vAvoid").hidden=v!=="avoid";$("tAvoid").setAttribute("aria-pressed",String(v==="avoid"));$("vHealth").hidden=v!=="health";$("vHist").hidden=v!=="record";
   const HV=["today","health","ex","avoid"].includes(v);$("tToday").setAttribute("aria-pressed",String(HV));$("tIbadat").setAttribute("aria-pressed",String(["ibadat","dua","hadith"].includes(v)));$("tHome").setAttribute("aria-pressed",String(v==="home"));$("tHist").setAttribute("aria-pressed",String(v==="record"));
