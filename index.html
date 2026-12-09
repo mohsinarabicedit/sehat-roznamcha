@@ -1788,7 +1788,8 @@ const MK_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vRaZ1NZcxyawCMo8lp
 const MK_EDIT="https://docs.google.com/spreadsheets/d/1OxYraMyWAsXsxf7Vld-xSCscK_Bw2dCqa9KzKq1mIPk/edit";
 const MK_IMG=["beri","shilajit-honey","dryfruit","badi","ghee","shilajit"];
 const MK_WEN={"ایک پاؤ":"250 g","آدھا کلو":"500 g","ایک کلو":"1 kg","ایک ڈبی":"1 jar"};
-function mkImg(p){return p[4]||(MK_IMG.includes(p[0])?"img/mk/"+p[0]+".webp":"img/mishkat-logo.webp")}
+var CTI=null;
+function mkImg(p){return (CTI&&CTI[p[0]])||p[4]||(MK_IMG.includes(p[0])?"img/mk/"+p[0]+".webp":"img/mishkat-logo.webp")}
 function csvRows(t){const R=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"){row.push(f);R.push(row);row=[];f=""}else if(c!=="\r")f+=c}if(f||row.length){row.push(f);R.push(row)}return R}
 function mkParse(t){const R=csvRows(t).slice(1),M=[],ix={};for(const c of R){const id=(c[0]||"").trim(),ur=(c[1]||"").trim(),pr=parseInt(String(c[4]||"").replace(/[^0-9]/g,""),10);if(!id||!ur||!pr)continue;
   if(!(id in ix)){ix[id]=M.length;const im=(c[5]||"").trim();M.push([id,ur,(c[2]||"").trim()||ur,[],/^https:\/\//.test(im)?im:""])}
@@ -1824,7 +1825,7 @@ function setApply(o){SET=o||{};const v=k=>SET[k]||"";
 try{const c=localStorage.getItem("mk-set");if(c)setApply(setParse(c))}catch(e){}
 let setLast=0;
 async function setFetch(force){if(!navigator.onLine||(!force&&Date.now()-setLast<6e5))return;setLast=Date.now();
-  try{const r=await fetch(SET_CSV+"&t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();if(!/^key,/.test(t))return;localStorage.setItem("mk-set",t);setApply(setParse(t))}catch(e){}}
+  try{const r=await fetch(SET_CSV+"&t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();if(!/^key,/.test(t))return;localStorage.setItem("mk-set",t);setApply(setParse(t));if(CT_ON&&ctApply())ctRedraw()}catch(e){}}
 setTimeout(()=>setFetch(),3000);
 function waNum(){return (SET.whatsapp||"").replace(/[^0-9]/g,"")||MK_WA}
 
@@ -1929,6 +1930,17 @@ $("picFile").onchange=async e=>{
 setTimeout(checkRems,1500);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){hiddenAt=Date.now()}else{checkRems()}});
 let sessOk=false;try{localStorage.removeItem("sehat-sess");sessOk=sessionStorage.getItem("sehat-sess")==="1"}catch(e){}
+var CT_ON=false,ctSig="";
+const CT_REF={QUOTES,HADITH,DUA,FOODS,CONDS,PLAN,TASKS,EX,URS,H_EV,WZT,TSB,HOME};
+function ctApply(){const o=SET||{},ks=Object.keys(o).filter(k=>/^c\d+$/.test(k)&&o[k]).sort((a,b)=>a.slice(1)-b.slice(1));
+  const sig=ks.map(k=>o[k]).join("");if(sig===ctSig)return false;ctSig=sig;if(!sig)return false;
+  let b;try{b=JSON.parse(ks.map(k=>o[k].slice(1,-1)).join(""))}catch(e){return false}
+  for(const k in (b.s||{})){const t=CT_REF[k],v=b.s[k];if(!t||v==null)continue;
+    if(Array.isArray(t)){if(Array.isArray(v)&&v.length&&(!["PLAN","TASKS","EX","TSB","HOME"].includes(k)||v.length===t.length))t.splice(0,t.length,...v)}
+    else if(typeof v==="object")for(const x of Object.keys(t))if(typeof v[x]==="string")t[x]=v[x]}
+  CTI=b.i&&typeof b.i==="object"?b.i:null;return true}
+function ctRedraw(){try{if(!locked){const v=location.hash.slice(1)||"home";show(v)}if(!$("vMk").hidden)mkRender()}catch(e){}}
+try{ctApply()}catch(e){}CT_ON=true;
 if(S.settings.setup||S.settings.passHash){locked=false;$("lock").hidden=true;unlock();applyGoals();const h0=location.hash.slice(1);show(h0||"home");if(!h0)location.hash="home";if(!S.settings.goals)openOnb();setTimeout(checkRems,600);setTimeout(drdAsk,1500);drdRender()}else showLock();renderPic();
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});

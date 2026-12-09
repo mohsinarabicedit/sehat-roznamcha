@@ -32,6 +32,18 @@ input:focus,textarea:focus{outline:2px solid var(--am)}
 .adP .w2{grid-column:1/-1}
 .adBar{position:sticky;bottom:10px;z-index:5;background:rgba(10,14,26,.92);border-radius:16px;padding:8px 12px;margin:10px 0}
 .adGhost{background:transparent!important;color:inherit!important;border:1px solid rgba(255,255,255,.25)!important}
+.ctSel{width:100%;font:inherit;font-size:15px;min-height:44px;padding:4px 10px;border-radius:10px;border:1px solid rgba(230,196,110,.5);background:#1c2442;color:#fff}
+.ctI{border:1px solid rgba(230,196,110,.22);border-radius:14px;padding:6px 10px 8px;margin:10px 0;position:relative}
+.ctN{font-size:12px;color:var(--am);opacity:.8}
+.ctI .adX{position:absolute;top:-10px;left:-6px}
+.ctI label{display:block;font-size:12.5px;opacity:.75;margin-top:6px}
+.ctI textarea{min-height:64px;resize:vertical}
+.ctI textarea.big{min-height:260px;font-size:14px}
+.ctBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pImg{display:flex;align-items:center;gap:8px;grid-column:1/-1;margin-top:4px}
+.pImg img{width:52px;height:52px;object-fit:cover;border-radius:10px;background:#0006}
+.pImg label{cursor:pointer}
+.adX,.adSm{cursor:pointer}
 </style>
 </head>
 <body>
@@ -57,6 +69,14 @@ input:focus,textarea:focus{outline:2px solid var(--am)}
       <p class="adTx">ہر لائن ایک وزن ہے۔ ایک پروڈکٹ کے کئی وزن ہوں تو «کوڈ» ایک جیسا رکھیں۔ لائن ہٹانے کے لیے ✕ دبائیں۔</p>
       <div id="adProd"></div>
       <button type="button" class="adSm" id="adAdd">+ نئی لائن</button>
+    </div>
+    <div class="card">
+      <h2>ایپ کا مواد</h2>
+      <p class="adTx">یہاں سے ایپ کی ہر فہرست بدل سکتے ہیں۔ اوپر سے حصہ چنیں، لکھیں، پھر نیچے «محفوظ کریں» دبائیں۔</p>
+      <select id="ctSec" class="ctSel"></select>
+      <p class="adTx" id="ctInfo"></p>
+      <div id="ctList"><p class="adTx">لوڈ ہو رہا ہے…</p></div>
+      <div class="ctBtns"><button type="button" class="adSm" id="ctAdd">+ نیا اضافہ کریں</button><button type="button" class="adSm" id="ctReset">یہ حصہ اصل حالت پر واپس</button></div>
     </div>
     <div class="adBar"><button type="button" class="mkWa" id="adSave">محفوظ کریں</button><p class="adTx" id="adSt"></p></div>
     <div class="card">
@@ -84,10 +104,10 @@ async function adLoad(ps){try{const d=await adCall({pass:ps,action:"read"});if(!
   sessionStorage.setItem("mk-adm",ps);adData=d;adMsg("");adFill();$("adLogin").hidden=true;$("adPanel").hidden=false}catch(e){adMsg("انٹرنیٹ چیک کریں، پھر دوبارہ کوشش کریں۔")}}
 function adFill(){const st={};for(const c of adData.settings.slice(1))st[c[0]]=c[1];
   $("adSet").innerHTML=SET_KEYS.map(([k,l,big])=>`<div class="adF"><label for="ad_${k}">${l}</label>${big?`<textarea id="ad_${k}" data-k="${k}">${esc(st[k]||"")}</textarea>`:`<input id="ad_${k}" data-k="${k}" value="${esc(st[k]||"")}"${["phone","whatsapp","jazzcash","facebook"].includes(k)?' dir="ltr"':""}>`}</div>`).join("");
-  $("adProd").innerHTML="";for(const c of adData.products.slice(1))adRow(c);$("adSt").textContent=""}
+  $("adProd").innerHTML="";for(const c of adData.products.slice(1))adRow(c);$("adSt").textContent="";ctInit()}
 function adRow(c){c=c||["","","","",""," "];const d=document.createElement("div");d.className="adP";
   d.innerHTML=`<button type="button" class="adX" aria-label="ہٹائیں">✕</button><input class="w2" placeholder="نام (اردو)" value="${esc(c[1]||"")}"><input placeholder="English name" value="${esc(c[2]||"")}" dir="ltr"><input placeholder="کوڈ، جیسے beri" value="${esc(c[0]||"")}" dir="ltr"><input placeholder="وزن، جیسے ایک کلو" value="${esc(c[3]||"")}"><input placeholder="قیمت" inputmode="numeric" value="${esc(String(c[4]||"").trim())}" dir="ltr"><input class="w2" placeholder="تصویر کا لنک (اختیاری)" value="${esc((c[5]||"").trim())}" dir="ltr">`;
-  d.querySelector(".adX").onclick=()=>d.remove();$("adProd").appendChild(d)}
+  d.querySelector(".adX").onclick=()=>d.remove();$("adProd").appendChild(d);if(typeof pImg==="function"&&ctDef)pImg(d)}
 $("adAdd").onclick=()=>{adRow();$("adProd").lastChild.querySelector("input").focus()};
 $("adForm").onsubmit=e=>{e.preventDefault();const ps=$("adPass").value;if(!ps)return;if(!ADMIN_API){adMsg("ایڈمن سیٹ اپ ابھی مکمل نہیں ہوا۔");return}$("adPass").value="";adMsg("…");adLoad(ps)};
 $("adOut").onclick=()=>{sessionStorage.removeItem("mk-adm");adData=null;adRender()};
@@ -97,9 +117,76 @@ $("adSave").onclick=async()=>{const ps=sessionStorage.getItem("mk-adm");if(!ps)r
     if(!row[0]&&!row[1])continue;if(!row[0]||!row[1]||!row[4]){bad++;continue}products.push(row)}
   if(bad){$("adSt").textContent=bad+" لائن میں نام، کوڈ یا قیمت خالی ہے، پہلے پوری کریں۔";return}
   if(!products.length){$("adSt").textContent="کم از کم ایک پروڈکٹ ضروری ہے۔";return}
+  const parts=ctChunks();if(parts){if(parts.length>CT_MAX){$("adSt").textContent="مواد اور تصویریں بہت زیادہ ہو گئیں، کچھ تصویریں ہٹا دیں۔";return}
+    const cur={};for(const r of adData.settings.slice(1))cur[r[0]]=r[1];for(let i=1;i<=CT_MAX;i++){const nv=parts[i-1]||"";if((cur["c"+i]||"")!==nv)settings["c"+i]=nv}}
   $("adSt").textContent="محفوظ ہو رہا ہے…";$("adSave").disabled=true;
   try{const d=await adCall({pass:ps,action:"save",settings,products});if(!d.ok){$("adSt").textContent=AD_ERR[d.err]||"محفوظ نہیں ہوا۔";if(d.err==="wrong"){sessionStorage.removeItem("mk-adm");adData=null;adRender()}return}
     adData=d;    $("adSt").textContent="محفوظ ہو گیا ✓ تقریباً 5 منٹ میں سب لوگوں کی ایپ میں آ جائے گا۔"}catch(e){$("adSt").textContent="انٹرنیٹ چیک کریں، پھر دوبارہ «محفوظ کریں» دبائیں۔"}finally{$("adSave").disabled=false}};
+
+const CT=[
+ ["QUOTES","سنہری پٹی کی باتیں",["بات","حوالہ"],1],
+ ["HADITH","احادیث مبارکہ",["حدیث","حوالہ"],1],
+ ["DUA","دعائیں",["عربی دعا","اردو ترجمہ","حوالہ"],1],
+ ["FOODS","کھانے کی رہنمائی (پرہیز)",["نام","قسم: g = فائدہ مند، y = احتیاط سے، r = نقصان دہ","وضاحت"],1],
+ ["CONDS","بیماریاں اور ہدایات",["بیماری کا نام","مختصر",["ہدایات (ہر لائن الگ)"]],1],
+ ["PLAN","30 دن کا کھانے کا پلان",["ناشتہ","دوپہر","رات"],0],
+ ["TASKS","روز کے کام (آج کا پلان)",{t:"کام",s:"ساتھ کی بات (اختیاری)"},0],
+ ["EX","ورزشیں",{t:"نام",rx:"کب اور کتنی",s:["طریقہ (ہر لائن الگ)"],ben:"فائدہ",q:"ویڈیو تلاش کے الفاظ (انگریزی)"},0],
+ ["URS","اعراس اور خاص ایام",["ہجری مہینہ (1 سے 12)","تاریخ","نام"],1],
+ ["H_EV","اسلامی دن",["ہجری مہینہ (1 سے 12)","تاریخ","نام"],1],
+ ["TSB","تسبیح",[null,"نام","عربی","تعداد"],0],
+ ["HOME","ہوم صفحے کے بٹن",[null,"نام","نیچے کی چھوٹی بات"],0],
+ ["WZT","وظائف کا مکمل متن",{hizb:"حزب البحر",saifi:"سیفی شریف",chahal:"چہل کاف",taj:"درود تاج شریف"},"obj"]
+];
+const CT_MAX=900;
+let ctDef=null,ctCur={},ctImg={},ctSel="QUOTES";
+const clone=o=>JSON.parse(JSON.stringify(o));
+function grab(src,name){const m=new RegExp("(^|\\n)(const|let) "+name+"=").exec(src);if(!m)return null;
+  let i=m.index+m[0].length,st=i,d=0,q=null;
+  for(;i<src.length;i++){const c=src[i];if(q){if(c==="\\"){i++;continue}if(c===q)q=null;continue}
+    if(c==='"'||c==="'"||c==="`"){q=c;continue}
+    if(c==="["||c==="{"||c==="(")d++;else if(c==="]"||c==="}"||c===")"){d--;if(!d){i++;break}}}
+  return src.slice(st,i)}
+async function ctDefaults(){const t=await (await fetch("./index.html?src="+Date.now(),{cache:"no-store"})).text();const o={};
+  for(const [k] of CT){const x=grab(t,k);if(x)try{o[k]=Function('"use strict";return ('+x+')')()}catch(e){}}return o}
+function ctBlob(rows){const m={};for(const r of rows.slice(1))if(/^c\d+$/.test(r[0])&&r[1])m[r[0]]=r[1];
+  const ks=Object.keys(m).sort((a,b)=>a.slice(1)-b.slice(1));if(!ks.length)return{};try{return JSON.parse(ks.map(k=>m[k].slice(1,-1)).join(""))}catch(e){return{}}}
+async function ctInit(){try{if(!ctDef)ctDef=await ctDefaults()}catch(e){$("ctList").innerHTML='<p class="adTx adErr">ایپ کا مواد لوڈ نہیں ہوا، صفحہ دوبارہ کھولیں۔</p>';return}
+  const b=ctBlob(adData.settings);ctImg=b.i&&typeof b.i==="object"?b.i:{};
+  for(const [k] of CT)if(ctDef[k]!==undefined)ctCur[k]=clone((b.s&&b.s[k]!==undefined)?b.s[k]:ctDef[k]);
+  $("ctSec").innerHTML=CT.filter(c=>ctCur[c[0]]!==undefined).map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+  $("ctSec").value=ctSel;ctRender();ctImgs()}
+function ctField(lab,val,set,big){const w=document.createElement("div");const L=document.createElement("label");L.textContent=Array.isArray(lab)?lab[0]:lab;w.append(L);
+  let el;if(Array.isArray(lab)){el=document.createElement("textarea");el.value=(val||[]).join("\n");el.oninput=()=>set(el.value.split("\n").map(x=>x.trim()).filter(Boolean))}
+  else if(typeof val==="number"){el=document.createElement("input");el.inputMode="numeric";el.dir="ltr";el.value=val;el.oninput=()=>set(Number(el.value.replace(/[^0-9]/g,""))||0)}
+  else{const t=String(val??"");el=document.createElement(big||t.length>45?"textarea":"input");if(big)el.className="big";el.value=t;el.oninput=()=>set(el.value)}
+  w.append(el);return w}
+function ctRender(){const c=CT.find(x=>x[0]===ctSel);if(!c)return;const [k,,sch,add]=c,v=ctCur[k],box=$("ctList");box.innerHTML="";
+  $("ctAdd").hidden=add!==1;
+  $("ctInfo").textContent=add==="obj"?"متن میں <p> جیسے نشان ویسے ہی رہنے دیں۔":add===1?`کل ${v.length}۔ ✕ سے ہٹائیں، نیچے سے نیا اضافہ کریں۔`:`کل ${v.length}۔ یہاں صرف لکھائی بدلی جا سکتی ہے۔`;
+  if(add==="obj"){for(const key in sch){const d=document.createElement("div");d.className="ctI";d.append(ctField(sch[key],v[key],x=>v[key]=x,true));box.append(d)}return}
+  v.forEach((it,i)=>{const d=document.createElement("div");d.className="ctI";d.innerHTML=`<div class="ctN">${i+1}</div>`;
+    if(add===1){const x=document.createElement("button");x.type="button";x.className="adX";x.textContent="✕";x.setAttribute("aria-label","ہٹائیں");x.onclick=()=>{if(v.length<2)return;if(confirm("یہ ہٹا دیں؟")){v.splice(i,1);ctRender()}};d.append(x)}
+    if(Array.isArray(sch))sch.forEach((lab,j)=>{if(lab!=null)d.append(ctField(lab,it[j],val=>it[j]=val))});
+    else for(const key in sch)d.append(ctField(sch[key],it[key],val=>{if(val===""||(Array.isArray(val)&&!val.length))delete it[key];else it[key]=val}));
+    box.append(d)})}
+$("ctSec").onchange=()=>{ctSel=$("ctSec").value;ctRender()};
+$("ctAdd").onclick=()=>{const [k,,sch]=CT.find(x=>x[0]===ctSel),v=ctCur[k];const f=v[0];
+  v.push(sch.map((l,j)=>Array.isArray(l)?[]:typeof(f&&f[j])==="number"?0:""));ctRender();const L=$("ctList").lastChild;L&&L.scrollIntoView({block:"center"});L&&L.querySelector("input,textarea").focus()};
+$("ctReset").onclick=()=>{if(!ctDef||!confirm("اس حصے کی سب تبدیلیاں ختم کر کے اصل حالت پر لے آئیں؟"))return;ctCur[ctSel]=clone(ctDef[ctSel]);ctRender()};
+// product photos
+async function ctPhoto(f){const bm=await createImageBitmap(f);const M=240,sc=Math.min(1,M/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+  let u=c.toDataURL("image/webp",.7);if(!u.startsWith("data:image/webp"))u=c.toDataURL("image/jpeg",.7);return u}
+function ctImgs(){for(const d of $("adProd").children)pImg(d)}
+function pImg(d){let w=d.querySelector(".pImg");if(!w){w=document.createElement("div");w.className="pImg";w.innerHTML='<img alt=""><label class="adSm">تصویر لگائیں<input type="file" accept="image/*" hidden></label><button type="button" class="adSm pDel">تصویر ہٹائیں</button>';d.append(w);
+    w.querySelector("input").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;const code=d.querySelectorAll("input")[2].value.trim();if(!code){$("adSt").textContent="پہلے اس لائن کا «کوڈ» لکھیں، پھر تصویر لگائیں۔";return}
+      try{ctImg[code]=await ctPhoto(f);ctImgs()}catch(x){$("adSt").textContent="یہ تصویر نہیں کھلی، کوئی اور چنیں۔"}};
+    w.querySelector(".pDel").onclick=()=>{const code=d.querySelectorAll("input")[2].value.trim();delete ctImg[code];ctImgs()}}
+  const ins=d.querySelectorAll("input"),code=ins[2].value.trim(),link=ins[5].value.trim();const u=ctImg[code]||link||(code?"img/mk/"+code+".webp":"");
+  const im=w.querySelector("img");im.onerror=()=>{im.onerror=null;im.src="img/mishkat-logo.webp"};im.src=u||"img/mishkat-logo.webp";w.querySelector(".pDel").hidden=!ctImg[code]}
+function ctChunks(){if(!ctDef)return null;const s={};for(const [k] of CT)if(ctCur[k]!==undefined&&JSON.stringify(ctCur[k])!==JSON.stringify(ctDef[k]))s[k]=ctCur[k];
+  const codes=new Set([...$("adProd").children].map(d=>d.querySelectorAll("input")[2].value.trim()));const i={};for(const k in ctImg)if(codes.has(k))i[k]=ctImg[k];
+  const js=(Object.keys(s).length||Object.keys(i).length)?JSON.stringify({s,i}):"";const parts=[];for(let x=0;x<js.length;x+=490)parts.push("~"+js.slice(x,x+490)+"~");return parts}
 adRender();
 </script>
 </body>
