@@ -474,6 +474,7 @@ body.onHome #drdBar{display:none}
 #drdTap small{font-size:15px!important}
 .drdIn .msg{color:var(--mut)}
 .drdIn>div:last-child{width:100%;max-width:420px}
+.adTx{font-size:14px;line-height:1.9;opacity:.9;margin:8px 0}ul.adTx{padding-inline-start:20px}#vAd .mkWa{margin-top:10px;width:100%;border:0;font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -728,6 +729,24 @@ body.onHome #drdBar{display:none}
     <div class="mkRow"><span>JazzCash / EasyPaisa</span><b dir="ltr">0342 2324068</b></div>
     <a class="mkRow" href="https://www.facebook.com/mishkat92/" target="_blank" rel="noopener"><span>فیس بک</span><b dir="ltr">Mishkat Store</b></a>
     <div class="mkRow"><span>پتا</span><b>ایل بلاک، کراچی</b></div>
+  </div>
+</section>
+
+<section id="vAd" hidden data-notr>
+  <div class="card">
+    <h2>ایڈمن · مشکات اسٹور</h2>
+    <p class="adTx">پروڈکٹ یا قیمت بدلنی ہو تو نیچے والا بٹن دبائیں۔ آپ کی Google Sheet کھلے گی (صرف آپ کے Google اکاؤنٹ سے کھلتی ہے)۔</p>
+    <ul class="adTx">
+      <li><b>قیمت بدلنی ہو:</b> «قیمت» والے خانے میں نئی رقم لکھ دیں۔</li>
+      <li><b>نیا وزن:</b> اسی پروڈکٹ کی نئی لائن ڈالیں، پہلا خانہ (id) اور نام وہی رکھیں۔</li>
+      <li><b>نئی پروڈکٹ:</b> نئی لائن، نیا انگریزی id (جیسے <span dir="ltr">olive-oil</span>)۔ تصویر کا لنک چاہیں تو چھٹے خانے میں ڈال دیں۔</li>
+      <li><b>پروڈکٹ ہٹانی ہو:</b> اس کی پوری لائن مٹا دیں۔</li>
+    </ul>
+    <p class="adTx">محفوظ کرنے کی ضرورت نہیں، Sheet خود محفوظ ہوتی ہے۔ تقریباً 5 منٹ میں سب لوگوں کی ایپ میں نئی قیمتیں آ جائیں گی۔</p>
+    <a class="mkWa" id="adSheet" href="#" target="_blank" rel="noopener">قیمتیں اور پروڈکٹس بدلیں</a>
+    <a class="mkWa" href="https://docs.google.com/forms/u/0/" target="_blank" rel="noopener">نئے صارفین کی فہرست (Google Forms)</a>
+    <button type="button" class="mkWa" id="adRef">ابھی تازہ کریں</button>
+    <p class="adTx" id="adSt"></p>
   </div>
 </section>
 
@@ -1773,27 +1792,47 @@ $("hmNotes").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const
 function qsApply(){const v=+S.settings.qs||27;document.documentElement.style.setProperty("--qs",v+"px")}
 document.addEventListener("click",e=>{const b=e.target.closest("#qsM,#qsP");if(!b)return;let v=+S.settings.qs||27;v=Math.max(18,Math.min(46,v+(b.id==="qsP"?3:-3)));S.settings.qs=v;persist();qsApply()});
 qsApply();
-const MK=[["beri","بیری شہد","Beri honey",[["ایک پاؤ","250 g",1400],["آدھا کلو","500 g",2800],["ایک کلو","1 kg",5500]]],
+let MK=[["beri","بیری شہد","Beri honey",[["ایک پاؤ","250 g",1400],["آدھا کلو","500 g",2800],["ایک کلو","1 kg",5500]]],
 ["shilajit-honey","شلاجیتی شہد","Shilajit honey",[["ایک پاؤ","250 g",1000],["آدھا کلو","500 g",1900],["ایک کلو","1 kg",3200]]],
 ["dryfruit","ڈرائی فروٹ شہد","Dry fruit honey",[["ایک پاؤ","250 g",1250],["آدھا کلو","500 g",2500],["ایک کلو","1 kg",5000]]],
 ["badi","بڑی مکھی کا شہد","Blend honey (big bee)",[["ایک پاؤ","250 g",550],["آدھا کلو","500 g",950],["ایک کلو","1 kg",1800]]],
 ["ghee","دیسی گھی","Desi cow ghee",[["ایک پاؤ","250 g",1000],["آدھا کلو","500 g",2000],["ایک کلو","1 kg",3800]]],
 ["shilajit","خالص سلاجیت","Pure shilajit",[["ایک ڈبی","1 jar",1500]]]];
 const MK_WA="923422324068";
+const MK_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vRaZ1NZcxyawCMo8lpFUN1CjJpugtE9dh2_A71LzPchscHMQyLMuj12BlHPUVDt-fXgP8fYhm6Pp5QI/pub?output=csv";
+const MK_EDIT="https://docs.google.com/spreadsheets/d/1OxYraMyWAsXsxf7Vld-xSCscK_Bw2dCqa9KzKq1mIPk/edit";
+const MK_IMG=["beri","shilajit-honey","dryfruit","badi","ghee","shilajit"];
+const MK_WEN={"ایک پاؤ":"250 g","آدھا کلو":"500 g","ایک کلو":"1 kg","ایک ڈبی":"1 jar"};
+function mkImg(p){return p[4]||(MK_IMG.includes(p[0])?"img/mk/"+p[0]+".webp":"img/mishkat-logo.webp")}
+function csvRows(t){const R=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"){row.push(f);R.push(row);row=[];f=""}else if(c!=="\r")f+=c}if(f||row.length){row.push(f);R.push(row)}return R}
+function mkParse(t){const R=csvRows(t).slice(1),M=[],ix={};for(const c of R){const id=(c[0]||"").trim(),ur=(c[1]||"").trim(),pr=parseInt(String(c[4]||"").replace(/[^0-9]/g,""),10);if(!id||!ur||!pr)continue;
+  if(!(id in ix)){ix[id]=M.length;const im=(c[5]||"").trim();M.push([id,ur,(c[2]||"").trim()||ur,[],/^https:\/\//.test(im)?im:""])}
+  const w=(c[3]||"").trim();M[ix[id]][3].push([w,MK_WEN[w]||w,pr])}return M}
+function mkApply(t){try{const M=mkParse(t);if(M.length){MK=M;return true}}catch(e){}return false}
+try{const c=localStorage.getItem("mk-sheet");if(c)mkApply(c)}catch(e){}
+let mkLast=0;
+async function mkFetch(force){if(!navigator.onLine||(!force&&Date.now()-mkLast<6e5))return false;mkLast=Date.now();
+  try{const r=await fetch(MK_CSV+"&t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const t=await r.text();
+    if(mkApply(t)){localStorage.setItem("mk-sheet",t);localStorage.setItem("mk-sheet-at",String(Date.now()));if(!$("vMk").hidden)mkRender();if(!$("vAd").hidden)adRender();return true}}catch(e){}return false}
+setTimeout(()=>mkFetch(),2500);
 function mkLink(t){return "https://wa.me/"+MK_WA+"?text="+encodeURIComponent(t)}
 function mkRender(){const en=S.settings.lang==="en";const sel=window._mkSel||(window._mkSel={});
   $("mkList").innerHTML=MK.map((p,i)=>{const k=sel[i]||0,z=p[3][k];const msg=(en?"Assalamu alaikum, I want to order: ":"السلام علیکم، مجھے آرڈر کرنا ہے: ")+(en?p[2]:p[1])+" - "+(en?z[1]:z[0])+" - Rs."+z[2]+(en?" (from Mishkat-e-Hayat app)":" (مشکوٰۃِ حیات ایپ سے)");
-   return `<div class="mkP" data-notr><img src="img/mk/${p[0]}.webp" alt="" loading="lazy"><div style="flex:1;min-width:0"><h3>${en?p[2]:p[1]}</h3><div class="mkSz">${p[3].map((x,j)=>`<button type="button" data-p="${i}" data-z="${j}" aria-pressed="${j===k}">${en?x[1]:x[0]} · Rs.${x[2]}</button>`).join("")}</div><a class="mkWa" href="${mkLink(msg)}" target="_blank" rel="noopener">${en?"Order on WhatsApp":"واٹس ایپ پر آرڈر"}</a></div></div>`}).join("");
+   return `<div class="mkP" data-notr><img src="${mkImg(p)}" alt="" loading="lazy"><div style="flex:1;min-width:0"><h3>${en?p[2]:p[1]}</h3><div class="mkSz">${p[3].map((x,j)=>`<button type="button" data-p="${i}" data-z="${j}" aria-pressed="${j===k}">${en?x[1]:x[0]} · Rs.${x[2]}</button>`).join("")}</div><a class="mkWa" href="${mkLink(msg)}" target="_blank" rel="noopener">${en?"Order on WhatsApp":"واٹس ایپ پر آرڈر"}</a></div></div>`}).join("");
   $("mkWaAll").href=mkLink(en?"Assalamu alaikum, I want to order from Mishkat Store (from Mishkat-e-Hayat app)":"السلام علیکم، مجھے مشکات اسٹور سے آرڈر کرنا ہے (مشکوٰۃِ حیات ایپ سے)")}
 const MK_AD_AT={home:"vHome",today:"vToday",health:"vHealth",ex:"vEx",avoid:"vAvoid",record:"vHist",cal:"vCal",rep:"vRep"};
 function mkAdPut(v){const id=MK_AD_AT[v];let a=$("mkAd");if(!id){if(a)a.remove();return}
   const en=S.settings.lang==="en";const n=(window._mkAdN=((window._mkAdN??Math.floor(Math.random()*MK.length))+1)%MK.length),p=MK[n],z=p[3][0];
   if(!a){a=document.createElement("button");a.type="button";a.id="mkAd";a.className="mkAd";a.setAttribute("data-notr","");a.onclick=()=>{location.hash="mk";show("mk");window.scrollTo(0,0)}}
-  a.innerHTML=`<img src="img/mk/${p[0]}.webp" alt=""><span><b>${en?p[2]:p[1]}</b> · Rs.${z[2]} ${en?"onwards":"سے"}</span><img class="mkAdL" src="img/mishkat-logo.webp" alt="Mishkat">`;
+  a.innerHTML=`<img src="${mkImg(p)}" alt=""><span><b>${en?p[2]:p[1]}</b> · Rs.${z[2]} ${en?"onwards":"سے"}</span><img class="mkAdL" src="img/mishkat-logo.webp" alt="Mishkat">`;
   $(id).appendChild(a)}
 document.addEventListener("click",e=>{const b=e.target.closest("#mkList .mkSz button");if(!b)return;window._mkSel[b.dataset.p]=+b.dataset.z;mkRender()});
+function adRender(){$("adSheet").href=MK_EDIT;const at=+localStorage.getItem("mk-sheet-at")||0;
+  const D=new Date(at),hh=D.getHours(),tm=(hh%12||12)+":"+String(D.getMinutes()).padStart(2,"0")+(hh<12?" صبح":" شام");$("adSt").innerHTML=(at?"آخری بار Sheet سے آیا: "+D.getDate()+"/"+(D.getMonth()+1)+" کو "+tm:"ابھی Sheet سے نہیں آیا، ایپ میں رکھی قیمتیں چل رہی ہیں")+"<br>ایپ میں "+MK.length+" پروڈکٹس ہیں"}
+$("adRef").onclick=async()=>{$("adSt").textContent="…";const ok=await mkFetch(true);adRender();if(!ok)$("adSt").textContent+=" (انٹرنیٹ چیک کریں)"};
+{let n=0,t=0;document.querySelector(".mkHd img").addEventListener("click",()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;if(n>=5){n=0;location.hash="ad";show("ad");window.scrollTo(0,0)}})}
 function show(v){
-  v=["home","dua","hadith","ibadat","ex","avoid","health","record","cal","mk","ts","kh","qb","rep"].includes(v)?v:"today";$("vTs").hidden=v!=="ts";$("vKh").hidden=v!=="kh";$("vQb").hidden=v!=="qb";$("vRep").hidden=v!=="rep";if(v==="ts")tsRender();if(v==="kh")khRender();if(v==="qb")qbInit();if(v==="rep")repRender();$("vCal").hidden=v!=="cal";$("vMk").hidden=v!=="mk";if(v==="mk")mkRender();mkAdPut(v);if(v==="cal")calRender();if(v==="record"){azUI();dqUI()}
+  v=["home","dua","hadith","ibadat","ex","avoid","health","record","cal","mk","ts","kh","qb","rep","ad"].includes(v)?v:"today";$("vTs").hidden=v!=="ts";$("vKh").hidden=v!=="kh";$("vQb").hidden=v!=="qb";$("vRep").hidden=v!=="rep";if(v==="ts")tsRender();if(v==="kh")khRender();if(v==="qb")qbInit();if(v==="rep")repRender();$("vCal").hidden=v!=="cal";$("vMk").hidden=v!=="mk";if(v==="mk"){mkRender();mkFetch()}$("vAd").hidden=v!=="ad";if(v==="ad")adRender();mkAdPut(v);if(v==="cal")calRender();if(v==="record"){azUI();dqUI()}
   $("vHome").hidden=v!=="home";$("vHadith").hidden=v!=="hadith";$("vDua").hidden=v!=="dua";if(v==="dua"){$("duaList").innerHTML=DUA.map(d=>`<div class="duaI"><p class="qt" lang="ar" dir="rtl">${esc(d[0])}</p><p>${esc(d[1])}</p><small>${esc(d[2])}</small></div>`).join("")}if(v==="hadith"){$("hdList").innerHTML=HADITH.map((h,i)=>`<div class="hdI"><b style="color:var(--am);font-weight:600">${i+1}.</b> ${esc(h[0])}<small>${esc(h[1])}</small></div>`).join("")}document.querySelector(".wrap").classList.toggle("wide",v==="home");$("tHome").setAttribute("aria-pressed",String(v==="home"));if(v==="home")renderHome();
   $("vToday").hidden=v!=="today";$("vIbadat").hidden=v!=="ibadat";$("vEx").hidden=v!=="ex";$("tEx").setAttribute("aria-pressed",String(v==="ex"));$("tIbadat").setAttribute("aria-pressed",String(v==="ibadat"));$("vAvoid").hidden=v!=="avoid";$("tAvoid").setAttribute("aria-pressed",String(v==="avoid"));$("vHealth").hidden=v!=="health";$("vHist").hidden=v!=="record";
   const HV=["today","health","ex","avoid"].includes(v);$("tToday").setAttribute("aria-pressed",String(HV));$("tIbadat").setAttribute("aria-pressed",String(["ibadat","dua","hadith"].includes(v)));$("tHome").setAttribute("aria-pressed",String(v==="home"));$("tHist").setAttribute("aria-pressed",String(v==="record"));
