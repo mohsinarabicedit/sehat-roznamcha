@@ -22,5 +22,17 @@
         "28:74:DE:28:14:57:89:86:18:DF:D4:0D:4E:DB:78:E8:8D:CE:7E:05:4B:42:38:D6:24:E8:5D:F1:8D:3D:43:12"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sunnatesuls.app",
+      "sha256_cert_fingerprints": [
+        "FD:14:C8:21:BA:1F:E4:6D:38:F1:D7:E0:1D:74:1D:01:41:00:FD:F2:A1:9D:A5:ED:56:D1:65:1D:91:E5:86:75"
+      ]
+    }
   }
 ]
