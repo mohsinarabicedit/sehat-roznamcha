@@ -862,7 +862,6 @@ body.onHome #drdBar{display:none}
     </div>
   </div>
   <div class="foot">آواز والی یاد دہانی تب آتی ہے جب یہ ایپ کھلی ہو۔ ایپ بند ہو تب بھی موبائل بجے، اس کے لیے <a href="reminders.ics">کیلنڈر والی فائل</a> ایک بار موبائل کے کیلنڈر میں لگا لیں۔</div>
-  <p class="adLk"><button type="button" id="adOpen">ایڈمن لاگ اِن</button></p>
 </section>
 </div>
 
@@ -1900,7 +1899,6 @@ $("adSave").onclick=async()=>{const ps=sessionStorage.getItem("mk-adm");if(!ps)r
     adData=d;const toCsv=a=>a.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");
     const pc=toCsv(d.products),sc=toCsv(d.settings);if(mkApply(pc))localStorage.setItem("mk-sheet",pc);localStorage.setItem("mk-set",sc);setApply(setParse(sc));
     $("adSt").textContent="محفوظ ہو گیا ✓ آپ کی ایپ میں ابھی، باقی سب کی ایپ میں تقریباً 5 منٹ میں۔"}catch(e){$("adSt").textContent="انٹرنیٹ چیک کریں، پھر دوبارہ «محفوظ کریں» دبائیں۔"}finally{$("adSave").disabled=false}};
-$("adOpen").onclick=()=>{location.hash="ad";show("ad");window.scrollTo(0,0)};
 {let n=0,t=0;document.querySelector(".mkHd img").addEventListener("click",()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;if(n>=5){n=0;location.hash="ad";show("ad");window.scrollTo(0,0)}})}
 function show(v){
   v=["home","dua","hadith","ibadat","ex","avoid","health","record","cal","mk","ts","kh","qb","rep","ad"].includes(v)?v:"today";$("vTs").hidden=v!=="ts";$("vKh").hidden=v!=="kh";$("vQb").hidden=v!=="qb";$("vRep").hidden=v!=="rep";if(v==="ts")tsRender();if(v==="kh")khRender();if(v==="qb")qbInit();if(v==="rep")repRender();$("vCal").hidden=v!=="cal";$("vMk").hidden=v!=="mk";if(v==="mk"){mkRender();mkFetch();setFetch()}$("vAd").hidden=v!=="ad";if(v==="ad")adRender();mkAdPut(v);if(v==="cal")calRender();if(v==="record"){azUI();dqUI()}
