@@ -5,6 +5,18 @@
     ],
     "target": {
       "namespace": "android_app",
+      "package_name": "com.mishkatehayat.app",
+      "sha256_cert_fingerprints": [
+        "2D:DF:FA:E5:CE:25:E9:7B:4C:03:36:1B:E6:2D:45:EE:F9:19:0A:34:2B:9D:4E:9F:AF:71:9F:5F:9E:43:CB:6D"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
       "package_name": "com.sunnatesuls.app",
       "sha256_cert_fingerprints": [
         "FD:14:C8:21:BA:1F:E4:6D:38:F1:D7:E0:1D:74:1D:01:41:00:FD:F2:A1:9D:A5:ED:56:D1:65:1D:91:E5:86:75"
