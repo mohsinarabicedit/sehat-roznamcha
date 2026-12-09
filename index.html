@@ -247,9 +247,13 @@ textarea{min-height:70px;resize:vertical}
 .tlBody .qb{margin-bottom:14px}
 .tlw{display:inline-block;padding:0 2px;border-radius:8px;transition:background .3s;cursor:pointer}
 .tlw,.tlw *{transition:color .6s ease,opacity .6s ease}
-.tlw:not(.ok):not(.miss):not(.hint),.tlw:not(.ok):not(.miss):not(.hint) *{color:rgba(243,236,220,.18)!important}
-.tlw.cur,.tlw.cur *{color:rgba(243,236,220,.42)!important}
-.tlw.cur{background:rgba(230,196,110,.10);box-shadow:0 0 0 1px rgba(230,196,110,.35) inset}
+.tlw:not(.ok):not(.miss):not(.hint):not(.pre){display:none}
+.tlw.pre:not(.ok),.tlw.pre:not(.ok) *{opacity:.6}
+.tla:not(.ok){display:none}
+.tlCar{display:inline-block;width:3px;height:1.1em;margin:0 6px;vertical-align:middle;border-radius:2px;background:var(--tl);animation:tlBlink 1s infinite}
+.tlCar.bad{background:#ff3b4f;width:26px;height:26px;border-radius:50%;animation:tlShake .45s;box-shadow:0 0 14px #ff3b4f}
+@keyframes tlBlink{50%{opacity:.15}}
+.tlw.pre.cur{background:rgba(230,196,110,.10);box-shadow:0 0 0 1px rgba(230,196,110,.35) inset}
 .tlw.miss{background:rgba(239,138,114,.18);box-shadow:0 0 0 1.5px var(--rd) inset}
 .tlw.err{animation:tlShake .45s;background:rgba(255,59,79,.22)!important;box-shadow:0 0 0 2px #ff3b4f inset!important}
 .tlw.err,.tlw.err *{color:rgba(255,90,106,.75)!important}
@@ -1013,25 +1017,29 @@ async function tlOpen(n){
   $("tlTitle").textContent="🎙 سورہ "+q.n[n-1];$("tlw").hidden=false;try{history.pushState({tl:1},"")}catch(e){}
   const W=[];let h="";
   const mk=(pieces,opt,ay)=>{const raw=pieces.map(p=>p.t).join(""),nm=AR_N(raw);if(!nm&&W.length){return {glue:pieces.map(tjSpan).join("")}}const i=W.length;W.push({n:nm,opt,ay});return {i,html:pieces.map(tjSpan).join("")}};
-  const emit=(ws,opt,ay)=>{let o="";for(const w of ws){const r=mk(w,opt,ay);if(r.glue!==undefined){o=o.replace(/<\/span>\s*$/,r.glue+"</span> ");continue}o+=`<span class="tlw" data-i="${r.i}">${r.html}</span> `}return o};
+  const emit=(ws,opt,ay)=>{let o="";for(const w of ws){const r=mk(w,opt,ay);if(r.glue!==undefined){o=o.replace(/<\/span>\s*$/,r.glue+"</span> ");continue}o+=`<span class="tlw${(ay<=1||(n===1&&ay<=2))?" pre":""}" data-i="${r.i}">${r.html}</span> `}return o};
   if(n!==1&&n!==9)h+=`<div class="qb">${emit(q.bis.split(" ").map(t=>[{t,c:""}]),true,0)}</div>`;
   const ays=tj||q.a[n-1];
-  h+=`<p class="qt">${ays.map((a,i)=>emit(tj?tjWords(a):a.split(" ").filter(Boolean).map(t=>[{t,c:""}]),false,i+1)+`<span class="an">﴿${arNum(i+1)}﴾</span> `).join("")}</p>`;
+  h+=`<p class="qt">${ays.map((a,i)=>emit(tj?tjWords(a):a.split(" ").filter(Boolean).map(t=>[{t,c:""}]),false,i+1)+`<span class="an tla" data-a="${i+1}">﴿${arNum(i+1)}﴾</span> `).join("")}</p>`;
   h+=`<div class="tlDone" id="tlDone" hidden><b>ماشاءاللہ! سورت مکمل ہو گئی</b><span id="tlScore"></span><div class="tlRow" style="margin-top:12px">${n<114?`<button class="btn" id="tlNext">اگلی سورت ←</button>`:""}<button class="btn" id="tlAgain">دوبارہ پڑھیں</button></div></div>`;
   $("tlBody").innerHTML=h;$("tlBody").scrollTop=0;
   TL={n,W,p:0,el:[...$("tlBody").querySelectorAll(".tlw")],on:false,rec:null,used:{},errAt:-1,errN:0,mist:0};
   $("tlBody").onclick=e=>{const b=e.target.closest(".tlw");if(b){const i=+b.dataset.i;if(i>=TL.p){tlReveal(i+1,false)}}if(e.target.id==="tlNext")tlOpen(n+1);if(e.target.id==="tlAgain")tlOpen(n)};
   $("tlHeard").textContent="";tlCur();
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  tlSt(SR?"مائیک دبا کر تلاوت شروع کریں، الفاظ خود بخود ظاہر ہوں گے":"اس براؤزر میں آواز پہچاننے کی سہولت نہیں۔ الفاظ پر دبا کر بھی مشق کر سکتے ہیں۔",SR?"":"bad");
+  tlSt(SR?"پہلی آیت سامنے ہے، آگے یاد سے پڑھیں۔ جو پڑھیں گے وہ لکھا آتا جائے گا":"اس براؤزر میں آواز پہچاننے کی سہولت نہیں۔ الفاظ پر دبا کر بھی مشق کر سکتے ہیں۔",SR?"":"bad");
   $("tlSnd").style.opacity=S.settings.tlSnd===false?.45:1;
 }
-function tlCur(){if(!TL)return;TL.el.forEach(e=>e.classList.remove("cur"));const c=TL.el[TL.p];if(c){c.classList.add("cur");const b=$("tlBody"),r=c.getBoundingClientRect(),br=b.getBoundingClientRect();if(r.top<br.top+40||r.bottom>br.bottom-60)b.scrollTo({top:b.scrollTop+r.top-br.top-br.height*.35,behavior:"smooth"})}
+function tlCur(){if(!TL)return;TL.el.forEach(e=>e.classList.remove("cur"));const c=TL.el[TL.p];
+  const done=TL.p>=TL.W.length?1e9:TL.W[TL.p].ay-1;$("tlBody").querySelectorAll(".tla").forEach(x=>x.classList.toggle("ok",+x.dataset.a<=done));
+  let car=$("tlCar");if(!car){car=document.createElement("span");car.id="tlCar";car.className="tlCar"}
+  if(c){c.before(car)}else car.remove();
+  if(c){c.classList.add("cur");const b=$("tlBody"),r=car.getBoundingClientRect(),br=b.getBoundingClientRect();if(r.top<br.top+40||r.bottom>br.bottom-60)b.scrollTo({top:b.scrollTop+r.top-br.top-br.height*.35,behavior:"smooth"})}
   $("tlPr").style.width=Math.round(100*TL.p/TL.W.length)+"%";
   if(TL.p>=TL.W.length){$("tlDone").hidden=false;const sc=$("tlScore");sc.textContent=tr(TL.mist?`غلطیاں: ${TL.mist}`:"کوئی غلطی نہیں 🌟");tlStop();tlDing();setTimeout(()=>$("tlDone").scrollIntoView({behavior:"smooth",block:"center"}),200)}}
 function tlReveal(to,miss){for(let i=TL.p;i<to&&i<TL.el.length;i++){const e=TL.el[i];e.classList.remove("err");e.classList.add(miss&&!TL.W[i].opt?"miss":"ok")}TL.p=Math.min(to,TL.W.length);TL.errAt=-1;TL.errN=0;tlCur()}
 function tlErr(){const i=TL.p,e=TL.el[i];if(!e)return;TL.mist++;if(TL.errAt===i)TL.errN++;else{TL.errAt=i;TL.errN=1}
-  e.classList.remove("err");void e.offsetWidth;e.classList.add("err");setTimeout(()=>e.classList.remove("err"),900);
+  const car=$("tlCar");if(car){car.classList.remove("bad");void car.offsetWidth;car.classList.add("bad");setTimeout(()=>car.classList.remove("bad"),1400)}
   if(TL.errN>=2)e.classList.add("hint");tlBeep();tlSt(TL.errN>=2?"غلطی! صحیح لفظ سرخ رنگ میں دکھا دیا گیا ہے، دوبارہ پڑھیں":"غلطی! یہاں کچھ اور ہے، دوبارہ پڑھیں","bad")}
 /* try to match one heard token at the pointer; returns true if matched */
 function tlTry(tok,next){const W=TL.W;const cands=[];for(let k=0;k<4&&TL.p+k<W.length;k++)cands.push(TL.p+k);
@@ -1062,7 +1070,7 @@ function tlStart(){const SR=window.SpeechRecognition||window.webkitSpeechRecogni
 function tlStop(){if(!TL)return;TL.on=false;const r=TL.rec;TL.rec=null;try{r&&r.abort()}catch(e){}$("tlMic").classList.remove("on");try{TL.wl&&TL.wl.release()}catch(e){}TL.wl=null}
 $("tlMic").onclick=()=>{if(!TL)return;if(TL.on){tlStop();tlSt("رک گیا۔ دوبارہ مائیک دبائیں")}else tlStart()};
 $("tlHint").onclick=()=>{if(TL&&TL.p<TL.W.length){TL.el[TL.p].classList.add("hint");tlReveal(TL.p+1,false)}};
-$("tlShow").onclick=()=>{if(TL){TL.el.forEach(e=>e.classList.add("ok"))}};
+$("tlShow").onclick=()=>{if(TL){TL.el.forEach(e=>e.classList.add("ok"));$("tlBody").querySelectorAll(".tla").forEach(x=>x.classList.add("ok"))}};
 $("tlRe").onclick=()=>{if(TL)tlOpen(TL.n)};
 $("tlSnd").onclick=()=>{S.settings.tlSnd=S.settings.tlSnd===false;persist();$("tlSnd").style.opacity=S.settings.tlSnd===false?.45:1;if(S.settings.tlSnd!==false)tlBeep()};
 function tlClose(){tlStop();$("tlw").hidden=true;TL=null}
