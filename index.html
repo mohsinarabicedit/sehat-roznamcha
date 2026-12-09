@@ -475,26 +475,34 @@ body.onHome #drdBar{display:none}
 .drdIn .msg{color:var(--mut)}
 .drdIn>div:last-child{width:100%;max-width:420px}
 .hmAn{border-color:rgba(230,196,110,.55)!important;background:rgba(230,196,110,.08)!important}
+#lock.wl{flex-direction:column!important;gap:0!important}
+#lock.wl .lk{max-width:330px;display:flex;flex-direction:column;align-items:center}
+#lock.wl .lng{align-self:center;margin-bottom:6px}
+#lock.wl .lkArt{width:min(62vw,240px)!important;margin:4px auto 2px!important;animation:wlUp 1s ease both}
+#lock.wl .wlHi{font-size:30px;line-height:1.9;color:#e6c46e;font-weight:700;text-shadow:0 2px 18px rgba(230,196,110,.35);animation:wlUp 1s .15s ease both}
+#lock.wl .wlNm{font-size:22px;line-height:1.8;color:#fff;animation:wlUp 1s .3s ease both}
+#lock.wl .wlEn{font-size:12px;letter-spacing:.5px;color:#d4af5a;opacity:.9;margin-top:-4px;animation:wlUp 1s .4s ease both}
+#lock.wl .wlSub{font-size:13px;opacity:.75;margin-top:2px;animation:wlUp 1s .45s ease both}
+#lock.wl .q{width:100%;margin:14px 0 4px;animation:wlUp 1s .55s ease both}
+#lock.wl #lkGo{min-height:48px;font-size:16px;border-radius:999px;margin-top:6px;box-shadow:0 8px 24px rgba(212,175,90,.3);animation:wlUp 1s .7s ease both}
+@keyframes wlUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (min-width:760px){#lock.wl .lkArt{width:260px!important}}
+#spl .spQ{font-size:14px;color:#f3ecdc;opacity:.9;margin-top:6px;animation:tipIn .8s .7s ease-out both}
+#lock.wl .lng{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;margin:0!important;z-index:3}
+#lock.wl .lk{position:static}
 </style>
 </head>
 <body>
-<div id="spl" aria-hidden="true"><div class="spTx"><div class="spT brand">مشکوٰۃِ حیات</div><div class="spS">صحت و عبادت کا روزنامچہ</div></div><img src="img/dome.webp" alt=""><div class="mkBy"><img src="img/mishkat-logo.webp" alt="Mishkat"></div></div>
-<div id="lock">
-  <img class="lkArt" src="img/dome.webp" alt="" aria-hidden="true">
+<div id="spl" aria-hidden="true"><div class="spTx"><div class="spT brand">مشکوٰۃِ حیات</div><div class="spS">صحت و عبادت کا روزنامچہ</div><div class="spQ">بیماری آنے سے پہلے صحت کی قدر کر لیں۔</div></div><img src="img/dome.webp" alt=""><div class="mkBy"><img src="img/mishkat-logo.webp" alt="Mishkat"></div></div>
+<div id="lock" class="wl">
   <form class="lk" id="lkForm" autocomplete="off">
     <div class="lng" data-notr><button type="button" data-lang="ur" lang="ur">اردو</button><button type="button" data-lang="en" lang="en">English</button></div>
-    <div class="pic" id="lkPic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
-    <h1 id="lkName">السلام علیکم</h1>
-    <div data-notr style="font-size:13px;color:#d4af5a"><span class="brand">مشکوٰۃِ حیات</span> · Mishkat-e-Hayat</div>
-    <div class="q" id="lkQ"></div>
-    <div id="lkNew" hidden>
-      <input id="lkNm" type="text" placeholder="آپ کا نام" aria-label="آپ کا نام">
-      <div style="display:flex;gap:8px"><input id="lkAge" type="number" inputmode="numeric" min="5" max="110" placeholder="عمر" aria-label="عمر" style="flex:0 0 34%"><input id="lkMob" type="tel" inputmode="tel" dir="ltr" placeholder="موبائل نمبر" aria-label="موبائل نمبر" style="flex:1"></div>
-    </div>
-    <input id="lkU" type="text" placeholder="یوزر نیم" aria-label="یوزر نیم" autocapitalize="none" spellcheck="false">
-    <input id="lkP" type="password" placeholder="پاس ورڈ" aria-label="پاس ورڈ">
-    <div class="le" id="lkE"></div>
-    <button type="submit" id="lkGo">کھولیں</button>
+    <img class="lkArt" src="img/dome.webp" alt="" aria-hidden="true">
+    <div class="wlHi" id="lkName">خوش آمدید</div>
+    <div class="wlNm" data-notr><span class="brand">مشکوٰۃِ حیات</span></div>
+    <div class="wlEn" data-notr>Mishkat-e-Hayat</div>
+    <div class="wlSub">صحت و عبادت کا روزنامچہ</div>
+    <div class="le" id="lkE" hidden></div>
   </form>
 </div>
 <div id="onb" hidden>
@@ -538,7 +546,7 @@ body.onHome #drdBar{display:none}
 <div class="wrap">
 <div class="top">
   <button type="button" class="mnBtn" id="mnBtn" aria-label="مینو"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
-  <div class="hdR"><div class="lng hd" data-notr><button type="button" data-lang="ur" lang="ur">اردو</button><button type="button" data-lang="en" lang="en">English</button></div><button type="button" class="hdOut" id="hdOut" title="لاگ آؤٹ" aria-label="لاگ آؤٹ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span>لاگ آؤٹ</span></button></div>
+  <div class="hdR"><div class="lng hd" data-notr><button type="button" data-lang="ur" lang="ur">اردو</button><button type="button" data-lang="en" lang="en">English</button></div></div>
   <h1><span class="brand">مشکوٰۃِ حیات</span> <small dir="ltr" style="font-size:12px;color:var(--mut);font-weight:400;font-family:system-ui,sans-serif">Mishkat-e-Hayat</small> <small style="font-size:13px;color:var(--mut);font-weight:400">صحت و عبادت کا روزنامچہ</small></h1>
   <div class="tabs nav5" hidden><button id="tHome" aria-pressed="false">ہوم</button><button id="tIbadat" aria-pressed="false">قرآن</button><button id="tDrd" class="cen" aria-label="درود پاک"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="10" r="2.2"/><circle cx="18" cy="10" r="2.2"/><circle cx="8" cy="17" r="2.2"/><circle cx="16" cy="17" r="2.2"/><path d="M12 19v3"/></svg></span>درود</button><button id="tToday" aria-pressed="true">صحت</button><button id="tHist" aria-pressed="false">میرا</button><button id="tEx" hidden></button><button id="tAvoid" hidden></button><button id="tHealth" hidden></button></div>
 </div>
@@ -794,19 +802,12 @@ body.onHome #drdBar{display:none}
     <div class="foot" id="bkLast"></div>
   </div>
   <div class="card">
-    <h2>لاگ ان اور تصویر</h2>
-    <div class="foot" style="text-align:start">ایپ کھلتے وقت یہ تصویر، صحت کا جملہ اور یوزر نیم اور پاس ورڈ آتا ہے۔ پاس ورڈ اپنا بنا لیں جو کسی کو معلوم نہ ہو۔</div>
+    <h2>آپ کی تصویر</h2>
+    <div class="foot" style="text-align:start">اپنی تصویر یہاں لگا سکتے ہیں۔</div>
     <div style="display:flex;gap:12px;align-items:center;margin-top:6px">
       <div class="pic" id="setPic" style="width:72px;height:72px;margin:0;border-width:3px"></div>
       <div style="flex:1"><label class="btn" for="picFile" style="display:flex;align-items:center;justify-content:center">تصویر لگائیں یا بدلیں</label><input type="file" id="picFile" accept="image/*" hidden></div>
     </div>
-    <div class="row2">
-      <div><label class="f" for="newU">نیا یوزر نیم</label><input id="newU" type="text" autocapitalize="none" spellcheck="false"></div>
-      <div><label class="f" for="newP">نیا پاس ورڈ</label><input id="newP" type="password"></div>
-    </div>
-    <div class="err" id="lgMsg"></div>
-    <button class="btn" id="lgSave" style="width:100%;margin-top:6px">یوزر نیم اور پاس ورڈ محفوظ کریں</button>
-    <button class="btn" id="lgOut" style="width:100%;margin-top:6px">لاگ آؤٹ</button>
   </div>
   <div class="card">
     <h2>زبان / Language</h2>
@@ -1886,40 +1887,20 @@ let picUrl=null;
 async function renderPic(){
   const b=await clipGet("__photo");if(picUrl){URL.revokeObjectURL(picUrl);picUrl=null}
   const ph='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
-  if(b){picUrl=URL.createObjectURL(b);$("lkPic").innerHTML=$("setPic").innerHTML='<img alt="تصویر">';$("lkPic").firstChild.src=picUrl;$("setPic").firstChild.src=picUrl}
-  else{$("lkPic").innerHTML=ph;$("setPic").innerHTML=ph}
+  if(b){picUrl=URL.createObjectURL(b);$("setPic").innerHTML='<img alt="تصویر">';$("setPic").firstChild.src=picUrl}
+  else{$("setPic").innerHTML=ph}
 }
+let wlT=0;
+function wlGo(ms){clearTimeout(wlT);wlT=setTimeout(()=>{if(!$("lock").hidden)$("lkForm").requestSubmit()},ms)}
 function showLock(){
-  locked=true;const q=QUOTES[new Date().getDate()%QUOTES.length];
-  $("lkName").textContent="السلام علیکم"+(S.settings.name?"، "+S.settings.name:"");
-  $("lkQ").innerHTML="";$("lkQ").append(q[0]);if(q[1]){const sm=document.createElement("small");sm.textContent=q[1];$("lkQ").append(sm)}
-  const fresh=!S.settings.passHash;
-  $("lkNew").hidden=!fresh;$("lkQ").hidden=fresh;$("lkGo").textContent=fresh?"بنائیں اور کھولیں":"کھولیں";
-  if(fresh){$("lkName").textContent="خوش آمدید"+(URL_NAME?"، "+URL_NAME:"");$("lkNm").value=URL_NAME||S.settings.name||"";$("lkP").autocomplete="new-password"}
-  $("lkU").value="";$("lkP").value="";$("lkE").textContent="";$("lock").hidden=false;
+  locked=true;$("lock").hidden=false;
   if(showing){$("sheet").hidden=true;queue.unshift(showing);showing=null}
+  wlGo(4600);
 }
+$("lock").addEventListener("click",e=>{if(e.target.closest(".lng"))wlGo(3000)});
 $("lkForm").onsubmit=async e=>{
   e.preventDefault();
-  const u=$("lkU").value.trim().toLowerCase();
-  if(!S.settings.passHash){
-    const n=$("lkNm").value.trim(), pw=$("lkP").value, w=0;
-    if(!n){$("lkE").textContent="اپنا نام لکھیں۔";return}
-    const age=Number($("lkAge").value), mob=$("lkMob").value.replace(/[^\d+]/g,"");
-    if(!(age>=5&&age<=110)){$("lkE").textContent="اپنی عمر لکھیں۔";return}
-    if(mob.replace(/\D/g,"").length<10){$("lkE").textContent="درست موبائل نمبر لکھیں۔";return}
-    if(!u){$("lkE").textContent="یوزر نیم بنائیں۔";return}
-    if(pw.length<4){$("lkE").textContent="پاس ورڈ کم از کم 4 حروف کا رکھیں۔";return}
-    S.settings.name=n;S.settings.user=u;S.settings.passHash=await sha(pw);S.settings.setup=true;S.settings.start=todayKey();
-    if(w>30){S.settings.startW=w;editDay(todayKey(),d=>{d.weight=String(w)})}
-    S.settings.age=age;S.settings.mobile=mob;
-    S.settings.adminPending={name:n,age,mobile:mob,user:u,lang:S.settings.lang||"ur",at:new Date().toISOString()};
-    persist();renderSetup();sendAdmin();
-  } else {
-    const okU=u===(S.settings.user||"").toLowerCase();
-    const okP=(await sha($("lkP").value))===S.settings.passHash;
-    if(!okU||!okP){$("lkE").textContent="یوزر نیم یا پاس ورڈ غلط ہے۔";$("lkP").value="";return}
-  }
+  if(!S.settings.setup){S.settings.setup=true;S.settings.start=todayKey();if(URL_NAME&&!S.settings.name)S.settings.name=URL_NAME;persist();renderSetup()}
   locked=false;$("lock").hidden=true;try{sessionStorage.setItem("sehat-sess","1");localStorage.removeItem("sehat-sess")}catch(e){}unlock();applyGoals();if(!S.settings.goals){openOnb()}else{location.hash="home";show("home")}
   if(queue.length)openPop(queue.shift());
   setTimeout(checkRems,600);setTimeout(drdAsk,1500);drdRender();
@@ -1939,14 +1920,6 @@ $("drdBox").addEventListener("click",e=>{if(e.target.closest("button"))return;dr
 $("drdDone").onclick=()=>{drdSet(DRD);$("drdBox").hidden=true};
 function drdAsk(){if(drdCount()>=DRD)return;const k="drdAsk"+todayKey();if(S.settings[k])return;S.settings[k]=1;persist();openPop({kind:"درود پاک",tone:"b",big:"آج 313 بار درود پاک پڑھنا ہے۔",why:"کیا آج آپ نے 313 بار درود پاک پڑھ لیا ہے؟",acts:[["ابھی پڑھیں",drdOpen],["بعد میں",null]]})}
 drdRender();
-function logOut(){try{sessionStorage.removeItem("sehat-sess");localStorage.removeItem("sehat-sess")}catch(e){}location.hash="";showLock()}
-$("hdOut").onclick=logOut;$("lgOut").onclick=logOut;
-$("lgSave").onclick=async()=>{
-  const u=$("newU").value.trim(), pw=$("newP").value;
-  if(!u||pw.length<4){$("lgMsg").textContent="یوزر نیم لکھیں اور پاس ورڈ کم از کم 4 حروف کا رکھیں۔";return}
-  S.settings.user=u;S.settings.passHash=await sha(pw);persist();$("newP").value="";
-  $("lgMsg").style.color="var(--tl)";$("lgMsg").textContent="محفوظ ہو گیا۔ اگلی بار یہی یوزر نیم اور پاس ورڈ ڈالیں۔ اسے یاد رکھیں!";
-};
 $("picFile").onchange=async e=>{
   const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
   try{const bm=await createImageBitmap(f);const sz=420,sc=Math.max(sz/bm.width,sz/bm.height);const c=document.createElement("canvas");c.width=c.height=sz;const g=c.getContext("2d");g.drawImage(bm,(sz-bm.width*sc)/2,(sz-bm.height*sc)/2,bm.width*sc,bm.height*sc);
@@ -1956,7 +1929,7 @@ $("picFile").onchange=async e=>{
 setTimeout(checkRems,1500);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){hiddenAt=Date.now()}else{checkRems()}});
 let sessOk=false;try{localStorage.removeItem("sehat-sess");sessOk=sessionStorage.getItem("sehat-sess")==="1"}catch(e){}
-if(S.settings.passHash&&sessOk){locked=false;$("lock").hidden=true;unlock();applyGoals();const h0=location.hash.slice(1);show(h0||"home");if(!h0)location.hash="home";if(!S.settings.goals)openOnb();setTimeout(checkRems,600);setTimeout(drdAsk,1500);drdRender()}else showLock();renderPic();
+if(S.settings.setup||S.settings.passHash){locked=false;$("lock").hidden=true;unlock();applyGoals();const h0=location.hash.slice(1);show(h0||"home");if(!h0)location.hash="home";if(!S.settings.goals)openOnb();setTimeout(checkRems,600);setTimeout(drdAsk,1500);drdRender()}else showLock();renderPic();
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
