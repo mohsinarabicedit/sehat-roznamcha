@@ -69,7 +69,7 @@ input:focus,textarea:focus{outline:2px solid var(--am)}
 <script>
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ADMIN_API="";
+const ADMIN_API="https://script.google.com/macros/s/AKfycbx806Y9b2HCdHRQPHsauds4mdozMnyDdI4XQeMSr1Ua4umjoMB7MTqr4xTHUFwuV3kp/exec";
 const MK_EDIT="https://docs.google.com/spreadsheets/d/1OxYraMyWAsXsxf7Vld-xSCscK_Bw2dCqa9KzKq1mIPk/edit";
 const SET_KEYS=[["announce","اعلان (سب کے ہوم صفحے پر)",1],["tip","ہوم کی سنہری پٹی میں پہلی بات",1],["tip_ref","اس بات کا حوالہ",0],["phone","فون نمبر",0],["whatsapp","واٹس ایپ نمبر (92 سے شروع، بغیر صفر)",0],["payment","ادائیگی کا طریقہ",0],["jazzcash","JazzCash / EasyPaisa نمبر",0],["address","پتا",0],["facebook","فیس بک لنک",0],["strip","نیچے کی چھوٹی پٹی کا جملہ (خالی = پروڈکٹس)",0]];
 let adData=null;
