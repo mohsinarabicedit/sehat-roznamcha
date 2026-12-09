@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1d">
+<title>مشکوٰۃِ حیات · ایڈمن</title>
+<link rel="icon" href="img/mishkat-logo.webp">
+<style>
+@font-face{font-family:"Noto Nastaliq Urdu";src:url(fonts/NotoNastaliqUrdu-Variable.ttf) format("truetype");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--bg:#0a0f1d;--card:#121a30;--ink:#f3ecdc;--ln:#263052;--am:#e6c46e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/2 "Noto Nastaliq Urdu",serif}
+.wrap{max-width:620px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px 0 4px}
+header img{height:30px}header b{color:var(--am);font-size:20px}
+h2{color:var(--am);font-size:18px;margin:4px 0}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:10px 14px;margin:10px 0}
+input,textarea{font:inherit;font-size:15px;width:100%;min-height:42px;padding:4px 10px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.06);color:#fff}
+input:focus,textarea:focus{outline:2px solid var(--am)}
+.mkWa{display:flex;align-items:center;justify-content:center;background:#fff;color:#1d1d1d!important;font:inherit;font-weight:600;text-decoration:none;border-radius:999px;padding:6px 14px;font-size:15px;width:100%;border:0;margin-top:10px;cursor:pointer}
+.mkWa:disabled{opacity:.6}
+.adTx{font-size:14px;line-height:1.9;opacity:.9;margin:8px 0}ul.adTx{padding-inline-start:20px}#x .mkWa{margin-top:10px;width:100%;border:0;font:inherit;cursor:pointer}
+.adLk{text-align:center;margin:18px 0 6px}.adLk button{background:none;border:0;color:inherit;opacity:.45;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+#adForm input{width:100%;margin:6px 0}.adErr{color:#f0a0a0}
+.adTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.adSm{background:rgba(255,255,255,.06);border:1px solid rgba(230,196,110,.35);color:inherit;border-radius:12px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;margin-top:8px}
+.adF{margin:10px 0}.adF label{display:block;font-size:13px;opacity:.8;margin-bottom:4px}.adF input,.adF textarea{width:100%}.adF textarea{min-height:64px}
+.adP{border:1px solid rgba(230,196,110,.22);border-radius:14px;padding:8px 10px;margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative}
+.adP input{width:100%;min-width:0;font-size:14px}.adP .adX{position:absolute;top:-10px;left:-6px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(230,196,110,.4);background:#1a1f2e;color:inherit;cursor:pointer}
+.adP .w2{grid-column:1/-1}
+.adBar{position:sticky;bottom:10px;z-index:5;background:rgba(10,14,26,.92);border-radius:16px;padding:8px 12px;margin:10px 0}
+.adGhost{background:transparent!important;color:inherit!important;border:1px solid rgba(255,255,255,.25)!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="img/mishkat-logo.webp" alt="Mishkat"><b>ایڈمن</b></header>
+  <div class="card" id="adLogin">
+    <h2>ایڈمن لاگ اِن</h2>
+    <p class="adTx">مشکوٰۃِ حیات ایپ کی سیٹنگ بدلنے کے لیے اپنا ایڈمن پاس ورڈ لکھیں۔</p>
+    <form id="adForm" autocomplete="off">
+      <input id="adPass" type="password" placeholder="ایڈمن پاس ورڈ" autocomplete="current-password">
+      <button type="submit" class="mkWa" id="adGo">لاگ اِن</button>
+    </form>
+    <p class="adTx adErr" id="adMsg"></p>
+  </div>
+  <div id="adPanel" hidden>
+    <div class="card">
+      <div class="adTop"><h2>ایپ کی سیٹنگ</h2><button type="button" class="adSm" id="adOut">لاگ آؤٹ</button></div>
+      <p class="adTx">یہاں جو بدلیں گے وہ «محفوظ کریں» دبانے کے بعد تقریباً 5 منٹ میں سب لوگوں کی ایپ میں آ جائے گا۔ خالی خانہ = وہ چیز نہیں دکھے گی۔</p>
+      <div id="adSet"></div>
+    </div>
+    <div class="card">
+      <h2>پروڈکٹس اور قیمتیں</h2>
+      <p class="adTx">ہر لائن ایک وزن ہے۔ ایک پروڈکٹ کے کئی وزن ہوں تو «کوڈ» ایک جیسا رکھیں۔ لائن ہٹانے کے لیے ✕ دبائیں۔</p>
+      <div id="adProd"></div>
+      <button type="button" class="adSm" id="adAdd">+ نئی لائن</button>
+    </div>
+    <div class="adBar"><button type="button" class="mkWa" id="adSave">محفوظ کریں</button><p class="adTx" id="adSt"></p></div>
+    <div class="card">
+      <a class="mkWa adGhost" id="adSheet" href="#" target="_blank" rel="noopener">Google Sheet میں کھولیں</a>
+      <a class="mkWa adGhost" href="https://docs.google.com/forms/u/0/" target="_blank" rel="noopener">نئے صارفین کی فہرست (Google Forms)</a>
+      <a class="mkWa adGhost" href="./" target="_blank" rel="noopener">ایپ کھولیں</a>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ADMIN_API="";
+const MK_EDIT="https://docs.google.com/spreadsheets/d/1OxYraMyWAsXsxf7Vld-xSCscK_Bw2dCqa9KzKq1mIPk/edit";
+const SET_KEYS=[["announce","اعلان (سب کے ہوم صفحے پر)",1],["tip","ہوم کی سنہری پٹی میں پہلی بات",1],["tip_ref","اس بات کا حوالہ",0],["phone","فون نمبر",0],["whatsapp","واٹس ایپ نمبر (92 سے شروع، بغیر صفر)",0],["payment","ادائیگی کا طریقہ",0],["jazzcash","JazzCash / EasyPaisa نمبر",0],["address","پتا",0],["facebook","فیس بک لنک",0],["strip","نیچے کی چھوٹی پٹی کا جملہ (خالی = پروڈکٹس)",0]];
+let adData=null;
+async function adCall(body){const r=await fetch(ADMIN_API,{method:"POST",body:JSON.stringify(body)});return r.json()}
+function adMsg(t){$("adMsg").textContent=t}
+const AD_ERR={wrong:"پاس ورڈ غلط ہے۔",locked:"بہت بار غلط پاس ورڈ لکھا گیا، 15 منٹ بعد کوشش کریں۔",nopass:"ابھی ایڈمن پاس ورڈ سیٹ نہیں ہوا (Apps Script › Script properties › ADMIN_PASS)۔"};
+function adRender(){$("adSheet").href=MK_EDIT;const ps=sessionStorage.getItem("mk-adm");
+  $("adLogin").hidden=!!(ps&&adData);$("adPanel").hidden=!(ps&&adData);
+  if(!ADMIN_API){adMsg("ایڈمن سیٹ اپ ابھی مکمل نہیں ہوا۔");return}
+  if(ps&&!adData){adMsg("…");adLoad(ps)}}
+async function adLoad(ps){try{const d=await adCall({pass:ps,action:"read"});if(!d.ok){sessionStorage.removeItem("mk-adm");adData=null;adMsg(AD_ERR[d.err]||"کچھ مسئلہ ہوا، دوبارہ کوشش کریں۔");$("adLogin").hidden=false;$("adPanel").hidden=true;return}
+  sessionStorage.setItem("mk-adm",ps);adData=d;adMsg("");adFill();$("adLogin").hidden=true;$("adPanel").hidden=false}catch(e){adMsg("انٹرنیٹ چیک کریں، پھر دوبارہ کوشش کریں۔")}}
+function adFill(){const st={};for(const c of adData.settings.slice(1))st[c[0]]=c[1];
+  $("adSet").innerHTML=SET_KEYS.map(([k,l,big])=>`<div class="adF"><label for="ad_${k}">${l}</label>${big?`<textarea id="ad_${k}" data-k="${k}">${esc(st[k]||"")}</textarea>`:`<input id="ad_${k}" data-k="${k}" value="${esc(st[k]||"")}"${["phone","whatsapp","jazzcash","facebook"].includes(k)?' dir="ltr"':""}>`}</div>`).join("");
+  $("adProd").innerHTML="";for(const c of adData.products.slice(1))adRow(c);$("adSt").textContent=""}
+function adRow(c){c=c||["","","","",""," "];const d=document.createElement("div");d.className="adP";
+  d.innerHTML=`<button type="button" class="adX" aria-label="ہٹائیں">✕</button><input class="w2" placeholder="نام (اردو)" value="${esc(c[1]||"")}"><input placeholder="English name" value="${esc(c[2]||"")}" dir="ltr"><input placeholder="کوڈ، جیسے beri" value="${esc(c[0]||"")}" dir="ltr"><input placeholder="وزن، جیسے ایک کلو" value="${esc(c[3]||"")}"><input placeholder="قیمت" inputmode="numeric" value="${esc(String(c[4]||"").trim())}" dir="ltr"><input class="w2" placeholder="تصویر کا لنک (اختیاری)" value="${esc((c[5]||"").trim())}" dir="ltr">`;
+  d.querySelector(".adX").onclick=()=>d.remove();$("adProd").appendChild(d)}
+$("adAdd").onclick=()=>{adRow();$("adProd").lastChild.querySelector("input").focus()};
+$("adForm").onsubmit=e=>{e.preventDefault();const ps=$("adPass").value;if(!ps)return;if(!ADMIN_API){adMsg("ایڈمن سیٹ اپ ابھی مکمل نہیں ہوا۔");return}$("adPass").value="";adMsg("…");adLoad(ps)};
+$("adOut").onclick=()=>{sessionStorage.removeItem("mk-adm");adData=null;adRender()};
+$("adSave").onclick=async()=>{const ps=sessionStorage.getItem("mk-adm");if(!ps)return adRender();
+  const settings={};for(const x of $("adSet").querySelectorAll("[data-k]"))settings[x.dataset.k]=x.value.trim();
+  const products=[];let bad=0;for(const d of $("adProd").children){const v=[...d.querySelectorAll("input")].map(i=>i.value.trim());const row=[v[2],v[0],v[1],v[3],parseInt(v[4].replace(/[^0-9]/g,""),10)||0,v[5]];
+    if(!row[0]&&!row[1])continue;if(!row[0]||!row[1]||!row[4]){bad++;continue}products.push(row)}
+  if(bad){$("adSt").textContent=bad+" لائن میں نام، کوڈ یا قیمت خالی ہے، پہلے پوری کریں۔";return}
+  if(!products.length){$("adSt").textContent="کم از کم ایک پروڈکٹ ضروری ہے۔";return}
+  $("adSt").textContent="محفوظ ہو رہا ہے…";$("adSave").disabled=true;
+  try{const d=await adCall({pass:ps,action:"save",settings,products});if(!d.ok){$("adSt").textContent=AD_ERR[d.err]||"محفوظ نہیں ہوا۔";if(d.err==="wrong"){sessionStorage.removeItem("mk-adm");adData=null;adRender()}return}
+    adData=d;    $("adSt").textContent="محفوظ ہو گیا ✓ تقریباً 5 منٹ میں سب لوگوں کی ایپ میں آ جائے گا۔"}catch(e){$("adSt").textContent="انٹرنیٹ چیک کریں، پھر دوبارہ «محفوظ کریں» دبائیں۔"}finally{$("adSave").disabled=false}};
+adRender();
+</script>
+</body>
+</html>
