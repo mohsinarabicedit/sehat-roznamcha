@@ -475,6 +475,17 @@ body.onHome #drdBar{display:none}
 .drdIn .msg{color:var(--mut)}
 .drdIn>div:last-child{width:100%;max-width:420px}
 .adTx{font-size:14px;line-height:1.9;opacity:.9;margin:8px 0}ul.adTx{padding-inline-start:20px}#vAd .mkWa{margin-top:10px;width:100%;border:0;font:inherit;cursor:pointer}
+.adLk{text-align:center;margin:18px 0 6px}.adLk button{background:none;border:0;color:inherit;opacity:.45;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+#adForm input{width:100%;margin:6px 0}.adErr{color:#f0a0a0}
+.adTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.adSm{background:rgba(255,255,255,.06);border:1px solid rgba(230,196,110,.35);color:inherit;border-radius:12px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;margin-top:8px}
+.adF{margin:10px 0}.adF label{display:block;font-size:13px;opacity:.8;margin-bottom:4px}.adF input,.adF textarea{width:100%}.adF textarea{min-height:64px}
+.adP{border:1px solid rgba(230,196,110,.22);border-radius:14px;padding:8px 10px;margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative}
+.adP input{width:100%;min-width:0;font-size:14px}.adP .adX{position:absolute;top:-10px;left:-6px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(230,196,110,.4);background:#1a1f2e;color:inherit;cursor:pointer}
+.adP .w2{grid-column:1/-1}
+.adBar{position:sticky;bottom:10px;z-index:5;background:rgba(10,14,26,.92);border-radius:16px;padding:8px 12px;margin:10px 0}
+.adGhost{background:transparent!important;color:inherit!important;border:1px solid rgba(255,255,255,.25)!important}
+.hmAn{border-color:rgba(230,196,110,.55)!important;background:rgba(230,196,110,.08)!important}
 </style>
 </head>
 <body>
@@ -724,29 +735,41 @@ body.onHome #drdBar{display:none}
   <div class="card mkCt">
     <b>رابطہ اور آرڈر</b>
     <a class="mkWa" id="mkWaAll" href="#" target="_blank" rel="noopener">واٹس ایپ پر آرڈر کریں</a>
-    <a class="mkRow" href="tel:+923422324068"><span>فون</span><b dir="ltr">0342 2324068</b></a>
-    <div class="mkRow"><span>ادائیگی</span><b>کیش آن ڈیلیوری</b></div>
-    <div class="mkRow"><span>JazzCash / EasyPaisa</span><b dir="ltr">0342 2324068</b></div>
-    <a class="mkRow" href="https://www.facebook.com/mishkat92/" target="_blank" rel="noopener"><span>فیس بک</span><b dir="ltr">Mishkat Store</b></a>
-    <div class="mkRow"><span>پتا</span><b>ایل بلاک، کراچی</b></div>
+    <a class="mkRow" id="mkPh" href="tel:+923422324068"><span>فون</span><b dir="ltr">0342 2324068</b></a>
+    <div class="mkRow"><span>ادائیگی</span><b id="mkPay">کیش آن ڈیلیوری</b></div>
+    <div class="mkRow"><span>JazzCash / EasyPaisa</span><b dir="ltr" id="mkJz">0342 2324068</b></div>
+    <a class="mkRow" id="mkFb" href="https://www.facebook.com/mishkat92/" target="_blank" rel="noopener"><span>فیس بک</span><b dir="ltr">Mishkat Store</b></a>
+    <div class="mkRow"><span>پتا</span><b id="mkAddr">ایل بلاک، کراچی</b></div>
   </div>
 </section>
 
 <section id="vAd" hidden data-notr>
-  <div class="card">
-    <h2>ایڈمن · مشکات اسٹور</h2>
-    <p class="adTx">پروڈکٹ یا قیمت بدلنی ہو تو نیچے والا بٹن دبائیں۔ آپ کی Google Sheet کھلے گی (صرف آپ کے Google اکاؤنٹ سے کھلتی ہے)۔</p>
-    <ul class="adTx">
-      <li><b>قیمت بدلنی ہو:</b> «قیمت» والے خانے میں نئی رقم لکھ دیں۔</li>
-      <li><b>نیا وزن:</b> اسی پروڈکٹ کی نئی لائن ڈالیں، پہلا خانہ (id) اور نام وہی رکھیں۔</li>
-      <li><b>نئی پروڈکٹ:</b> نئی لائن، نیا انگریزی id (جیسے <span dir="ltr">olive-oil</span>)۔ تصویر کا لنک چاہیں تو چھٹے خانے میں ڈال دیں۔</li>
-      <li><b>پروڈکٹ ہٹانی ہو:</b> اس کی پوری لائن مٹا دیں۔</li>
-    </ul>
-    <p class="adTx">محفوظ کرنے کی ضرورت نہیں، Sheet خود محفوظ ہوتی ہے۔ تقریباً 5 منٹ میں سب لوگوں کی ایپ میں نئی قیمتیں آ جائیں گی۔</p>
-    <a class="mkWa" id="adSheet" href="#" target="_blank" rel="noopener">قیمتیں اور پروڈکٹس بدلیں</a>
-    <a class="mkWa" href="https://docs.google.com/forms/u/0/" target="_blank" rel="noopener">نئے صارفین کی فہرست (Google Forms)</a>
-    <button type="button" class="mkWa" id="adRef">ابھی تازہ کریں</button>
-    <p class="adTx" id="adSt"></p>
+  <div class="card" id="adLogin">
+    <h2>ایڈمن لاگ اِن</h2>
+    <p class="adTx">یہ صفحہ صرف ایپ کے مالک کے لیے ہے۔ اپنا ایڈمن پاس ورڈ لکھیں۔</p>
+    <form id="adForm" autocomplete="off">
+      <input id="adPass" type="password" placeholder="ایڈمن پاس ورڈ" autocomplete="current-password">
+      <button type="submit" class="mkWa" id="adGo">لاگ اِن</button>
+    </form>
+    <p class="adTx adErr" id="adMsg"></p>
+  </div>
+  <div id="adPanel" hidden>
+    <div class="card">
+      <div class="adTop"><h2>ایڈمن · سیٹنگ</h2><button type="button" class="adSm" id="adOut">لاگ آؤٹ</button></div>
+      <p class="adTx">یہاں جو بدلیں گے وہ «محفوظ کریں» دبانے کے بعد تقریباً 5 منٹ میں سب لوگوں کی ایپ میں آ جائے گا۔ خالی خانہ = وہ چیز نہیں دکھے گی۔</p>
+      <div id="adSet"></div>
+    </div>
+    <div class="card">
+      <h2>پروڈکٹس اور قیمتیں</h2>
+      <p class="adTx">ہر لائن ایک وزن ہے۔ ایک پروڈکٹ کے کئی وزن ہوں تو «کوڈ» ایک جیسا رکھیں۔ لائن ہٹانے کے لیے ✕ دبائیں۔</p>
+      <div id="adProd"></div>
+      <button type="button" class="adSm" id="adAdd">+ نئی لائن</button>
+    </div>
+    <div class="adBar"><button type="button" class="mkWa" id="adSave">محفوظ کریں</button><p class="adTx" id="adSt"></p></div>
+    <div class="card">
+      <a class="mkWa adGhost" id="adSheet" href="#" target="_blank" rel="noopener">Google Sheet میں کھولیں</a>
+      <a class="mkWa adGhost" href="https://docs.google.com/forms/u/0/" target="_blank" rel="noopener">نئے صارفین کی فہرست (Google Forms)</a>
+    </div>
   </div>
 </section>
 
@@ -839,6 +862,7 @@ body.onHome #drdBar{display:none}
     </div>
   </div>
   <div class="foot">آواز والی یاد دہانی تب آتی ہے جب یہ ایپ کھلی ہو۔ ایپ بند ہو تب بھی موبائل بجے، اس کے لیے <a href="reminders.ics">کیلنڈر والی فائل</a> ایک بار موبائل کے کیلنڈر میں لگا لیں۔</div>
+  <p class="adLk"><button type="button" id="adOpen">ایڈمن لاگ اِن</button></p>
 </section>
 </div>
 
@@ -1704,7 +1728,7 @@ function prayTimes(dt){
 }
 function fmtT(m){m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return num((h%12)||12)+":"+(mm<10?num(0):"")+num(mm)}
 let tipI=-1,tipTm=0;
-function tipNext(){clearTimeout(tipTm);if($("vHome").hidden)return;let Q=[];try{Q=QUOTES}catch(e){}if(!Q.length)return;tipI=tipI<0?new Date().getDate()%Q.length:(tipI+1)%Q.length;const q=Q[tipI],t=$("hmTip");$("hmTipT").textContent=q[0];$("hmTipS").textContent=q[1]||"";t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop");tipTm=setTimeout(tipNext,8000)}
+function tipNext(){clearTimeout(tipTm);if($("vHome").hidden)return;let Q=[];try{Q=QUOTES}catch(e){}if(SET.tip)Q=[[SET.tip,SET.tip_ref||""]].concat(Q);if(!Q.length)return;tipI=tipI<0?(SET.tip?0:new Date().getDate()%Q.length):(tipI+1)%Q.length;const q=Q[tipI],t=$("hmTip");$("hmTipT").textContent=q[0];$("hmTipS").textContent=q[1]||"";t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop");tipTm=setTimeout(tipNext,8000)}
 $("hmTip").onclick=tipNext;
 $("hmGrid").onclick=$("hmGrid2").onclick=e=>{const b=e.target.closest("button[data-h]");if(b)goHome(b.dataset.h)};
 $("hmGoals").onclick=openOnb;
@@ -1785,8 +1809,9 @@ function hmNotes(){const T=todayKey(),out=[];
   if(nd>=3&&ago>=7&&S.settings.bkSnooze!==T&&!(S.settings.bkSnooze&&dDiff(S.settings.bkSnooze,T)<3))out.push(`<div class="hmN"><span>${lb?"آخری بیک اپ کو <b>"+num(ago)+" دن</b> ہو گئے":"ریکارڈ کا <b>بیک اپ</b> ابھی تک نہیں لیا"}۔ واٹس ایپ یا Drive پر محفوظ کر لیں۔</span><button class="btn pri" type="button" data-n="bk">بیک اپ لیں</button><button class="x" type="button" data-n="bkx" aria-label="بعد میں">✕</button></div>`);
   if(S.settings.fastHide!==T){const t=new Date(),tm=new Date();tm.setDate(tm.getDate()+1);const a=fastsOn(t),b=fastsOn(tm);
    if(a.length||b.length)out.push(`<div class="hmN"><span>${a.length?"آج: <b>"+a.join("، ")+"</b>":""}${a.length&&b.length?" · ":""}${b.length?"کل: <b>"+b.join("، ")+"</b> (سحری کی نیت کر لیں)":""}</span><button class="x" type="button" data-n="fx" aria-label="آج نہ دکھائیں">✕</button></div>`)}
+  const an=SET.announce||"";if(an&&S.settings.anHide!==an)out.unshift(`<div class="hmN hmAn"><span>${esc(an).replace(/\n/g,"<br>")}</span><button class="x" type="button" data-n="anx" aria-label="بند کریں">✕</button></div>`);
   $("hmNotes").innerHTML=out.join("")}
-$("hmNotes").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const n=b.dataset.n,T=todayKey();if(n==="bk"){$("bkSave").click();setTimeout(hmNotes,800)}else if(n==="bkx"){S.settings.bkSnooze=T;persist();hmNotes()}else if(n==="fx"){S.settings.fastHide=T;persist();hmNotes()}};
+$("hmNotes").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const n=b.dataset.n,T=todayKey();if(n==="bk"){$("bkSave").click();setTimeout(hmNotes,800)}else if(n==="bkx"){S.settings.bkSnooze=T;persist();hmNotes()}else if(n==="fx"){S.settings.fastHide=T;persist();hmNotes()}else if(n==="anx"){S.settings.anHide=SET.announce||"";persist();hmNotes()}};
 
 /* ===== Quran font size ===== */
 function qsApply(){const v=+S.settings.qs||27;document.documentElement.style.setProperty("--qs",v+"px")}
@@ -1815,7 +1840,7 @@ async function mkFetch(force){if(!navigator.onLine||(!force&&Date.now()-mkLast<6
   try{const r=await fetch(MK_CSV+"&t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const t=await r.text();
     if(mkApply(t)){localStorage.setItem("mk-sheet",t);localStorage.setItem("mk-sheet-at",String(Date.now()));if(!$("vMk").hidden)mkRender();if(!$("vAd").hidden)adRender();return true}}catch(e){}return false}
 setTimeout(()=>mkFetch(),2500);
-function mkLink(t){return "https://wa.me/"+MK_WA+"?text="+encodeURIComponent(t)}
+function mkLink(t){return "https://wa.me/"+waNum()+"?text="+encodeURIComponent(t)}
 function mkRender(){const en=S.settings.lang==="en";const sel=window._mkSel||(window._mkSel={});
   $("mkList").innerHTML=MK.map((p,i)=>{const k=sel[i]||0,z=p[3][k];const msg=(en?"Assalamu alaikum, I want to order: ":"السلام علیکم، مجھے آرڈر کرنا ہے: ")+(en?p[2]:p[1])+" - "+(en?z[1]:z[0])+" - Rs."+z[2]+(en?" (from Mishkat-e-Hayat app)":" (مشکوٰۃِ حیات ایپ سے)");
    return `<div class="mkP" data-notr><img src="${mkImg(p)}" alt="" loading="lazy"><div style="flex:1;min-width:0"><h3>${en?p[2]:p[1]}</h3><div class="mkSz">${p[3].map((x,j)=>`<button type="button" data-p="${i}" data-z="${j}" aria-pressed="${j===k}">${en?x[1]:x[0]} · Rs.${x[2]}</button>`).join("")}</div><a class="mkWa" href="${mkLink(msg)}" target="_blank" rel="noopener">${en?"Order on WhatsApp":"واٹس ایپ پر آرڈر"}</a></div></div>`}).join("");
@@ -1824,15 +1849,61 @@ const MK_AD_AT={home:"vHome",today:"vToday",health:"vHealth",ex:"vEx",avoid:"vAv
 function mkAdPut(v){const id=MK_AD_AT[v];let a=$("mkAd");if(!id){if(a)a.remove();return}
   const en=S.settings.lang==="en";const n=(window._mkAdN=((window._mkAdN??Math.floor(Math.random()*MK.length))+1)%MK.length),p=MK[n],z=p[3][0];
   if(!a){a=document.createElement("button");a.type="button";a.id="mkAd";a.className="mkAd";a.setAttribute("data-notr","");a.onclick=()=>{location.hash="mk";show("mk");window.scrollTo(0,0)}}
-  a.innerHTML=`<img src="${mkImg(p)}" alt=""><span><b>${en?p[2]:p[1]}</b> · Rs.${z[2]} ${en?"onwards":"سے"}</span><img class="mkAdL" src="img/mishkat-logo.webp" alt="Mishkat">`;
+  a.innerHTML=SET.strip?`<img class="mkAdL" src="img/mishkat-logo.webp" alt="Mishkat"><span>${esc(SET.strip)}</span>`:`<img src="${mkImg(p)}" alt=""><span><b>${en?p[2]:p[1]}</b> · Rs.${z[2]} ${en?"onwards":"سے"}</span><img class="mkAdL" src="img/mishkat-logo.webp" alt="Mishkat">`;
   $(id).appendChild(a)}
 document.addEventListener("click",e=>{const b=e.target.closest("#mkList .mkSz button");if(!b)return;window._mkSel[b.dataset.p]=+b.dataset.z;mkRender()});
-function adRender(){$("adSheet").href=MK_EDIT;const at=+localStorage.getItem("mk-sheet-at")||0;
-  const D=new Date(at),hh=D.getHours(),tm=(hh%12||12)+":"+String(D.getMinutes()).padStart(2,"0")+(hh<12?" صبح":" شام");$("adSt").innerHTML=(at?"آخری بار Sheet سے آیا: "+D.getDate()+"/"+(D.getMonth()+1)+" کو "+tm:"ابھی Sheet سے نہیں آیا، ایپ میں رکھی قیمتیں چل رہی ہیں")+"<br>ایپ میں "+MK.length+" پروڈکٹس ہیں"}
-$("adRef").onclick=async()=>{$("adSt").textContent="…";const ok=await mkFetch(true);adRender();if(!ok)$("adSt").textContent+=" (انٹرنیٹ چیک کریں)"};
+const ADMIN_API="";
+const SET_CSV=MK_CSV.replace("?output=csv","?gid=1795647932&single=true&output=csv");
+const SET_KEYS=[["announce","اعلان (سب کے ہوم صفحے پر)",1],["tip","ہوم کی سنہری پٹی میں پہلی بات",1],["tip_ref","اس بات کا حوالہ",0],["phone","فون نمبر",0],["whatsapp","واٹس ایپ نمبر (92 سے شروع، بغیر صفر)",0],["payment","ادائیگی کا طریقہ",0],["jazzcash","JazzCash / EasyPaisa نمبر",0],["address","پتا",0],["facebook","فیس بک لنک",0],["strip","نیچے کی چھوٹی پٹی کا جملہ (خالی = پروڈکٹس)",0]];
+let SET={};
+function setParse(t){const o={};for(const c of csvRows(t).slice(1)){const k=(c[0]||"").trim();if(k)o[k]=(c[1]||"").trim()}return o}
+function setApply(o){SET=o||{};const v=k=>SET[k]||"";
+  if(v("phone")){$("mkPh").href="tel:"+v("phone").replace(/[^0-9+]/g,"");$("mkPh").querySelector("b").textContent=v("phone")}
+  if(v("payment"))$("mkPay").textContent=v("payment");if(v("jazzcash"))$("mkJz").textContent=v("jazzcash");if(v("address"))$("mkAddr").textContent=v("address");
+  if(/^https:\/\//.test(v("facebook")))$("mkFb").href=v("facebook");
+  if(!$("vHome").hidden&&typeof hmNotes==="function")hmNotes()}
+try{const c=localStorage.getItem("mk-set");if(c)setApply(setParse(c))}catch(e){}
+let setLast=0;
+async function setFetch(force){if(!navigator.onLine||(!force&&Date.now()-setLast<6e5))return;setLast=Date.now();
+  try{const r=await fetch(SET_CSV+"&t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();if(!/^key,/.test(t))return;localStorage.setItem("mk-set",t);setApply(setParse(t))}catch(e){}}
+setTimeout(()=>setFetch(),3000);
+function waNum(){return (SET.whatsapp||"").replace(/[^0-9]/g,"")||MK_WA}
+
+/* ---------- admin login + editor ---------- */
+let adData=null;
+async function adCall(body){const r=await fetch(ADMIN_API,{method:"POST",body:JSON.stringify(body)});return r.json()}
+function adMsg(t){$("adMsg").textContent=t}
+const AD_ERR={wrong:"پاس ورڈ غلط ہے۔",locked:"بہت بار غلط پاس ورڈ لکھا گیا، 15 منٹ بعد کوشش کریں۔",nopass:"ابھی ایڈمن پاس ورڈ سیٹ نہیں ہوا (Apps Script › Script properties › ADMIN_PASS)۔"};
+function adRender(){$("adSheet").href=MK_EDIT;const ps=sessionStorage.getItem("mk-adm");
+  $("adLogin").hidden=!!(ps&&adData);$("adPanel").hidden=!(ps&&adData);
+  if(!ADMIN_API){adMsg("ایڈمن سیٹ اپ ابھی مکمل نہیں ہوا۔");return}
+  if(ps&&!adData){adMsg("…");adLoad(ps)}}
+async function adLoad(ps){try{const d=await adCall({pass:ps,action:"read"});if(!d.ok){sessionStorage.removeItem("mk-adm");adData=null;adMsg(AD_ERR[d.err]||"کچھ مسئلہ ہوا، دوبارہ کوشش کریں۔");$("adLogin").hidden=false;$("adPanel").hidden=true;return}
+  sessionStorage.setItem("mk-adm",ps);adData=d;adMsg("");adFill();$("adLogin").hidden=true;$("adPanel").hidden=false}catch(e){adMsg("انٹرنیٹ چیک کریں، پھر دوبارہ کوشش کریں۔")}}
+function adFill(){const st={};for(const c of adData.settings.slice(1))st[c[0]]=c[1];
+  $("adSet").innerHTML=SET_KEYS.map(([k,l,big])=>`<div class="adF"><label for="ad_${k}">${l}</label>${big?`<textarea id="ad_${k}" data-k="${k}">${esc(st[k]||"")}</textarea>`:`<input id="ad_${k}" data-k="${k}" value="${esc(st[k]||"")}"${["phone","whatsapp","jazzcash","facebook"].includes(k)?' dir="ltr"':""}>`}</div>`).join("");
+  $("adProd").innerHTML="";for(const c of adData.products.slice(1))adRow(c);$("adSt").textContent=""}
+function adRow(c){c=c||["","","","",""," "];const d=document.createElement("div");d.className="adP";
+  d.innerHTML=`<button type="button" class="adX" aria-label="ہٹائیں">✕</button><input class="w2" placeholder="نام (اردو)" value="${esc(c[1]||"")}"><input placeholder="English name" value="${esc(c[2]||"")}" dir="ltr"><input placeholder="کوڈ، جیسے beri" value="${esc(c[0]||"")}" dir="ltr"><input placeholder="وزن، جیسے ایک کلو" value="${esc(c[3]||"")}"><input placeholder="قیمت" inputmode="numeric" value="${esc(String(c[4]||"").trim())}" dir="ltr"><input class="w2" placeholder="تصویر کا لنک (اختیاری)" value="${esc((c[5]||"").trim())}" dir="ltr">`;
+  d.querySelector(".adX").onclick=()=>d.remove();$("adProd").appendChild(d)}
+$("adAdd").onclick=()=>{adRow();$("adProd").lastChild.querySelector("input").focus()};
+$("adForm").onsubmit=e=>{e.preventDefault();const ps=$("adPass").value;if(!ps)return;if(!ADMIN_API){adMsg("ایڈمن سیٹ اپ ابھی مکمل نہیں ہوا۔");return}$("adPass").value="";adMsg("…");adLoad(ps)};
+$("adOut").onclick=()=>{sessionStorage.removeItem("mk-adm");adData=null;adRender()};
+$("adSave").onclick=async()=>{const ps=sessionStorage.getItem("mk-adm");if(!ps)return adRender();
+  const settings={};for(const x of $("adSet").querySelectorAll("[data-k]"))settings[x.dataset.k]=x.value.trim();
+  const products=[];let bad=0;for(const d of $("adProd").children){const v=[...d.querySelectorAll("input")].map(i=>i.value.trim());const row=[v[2],v[0],v[1],v[3],parseInt(v[4].replace(/[^0-9]/g,""),10)||0,v[5]];
+    if(!row[0]&&!row[1])continue;if(!row[0]||!row[1]||!row[4]){bad++;continue}products.push(row)}
+  if(bad){$("adSt").textContent=bad+" لائن میں نام، کوڈ یا قیمت خالی ہے، پہلے پوری کریں۔";return}
+  if(!products.length){$("adSt").textContent="کم از کم ایک پروڈکٹ ضروری ہے۔";return}
+  $("adSt").textContent="محفوظ ہو رہا ہے…";$("adSave").disabled=true;
+  try{const d=await adCall({pass:ps,action:"save",settings,products});if(!d.ok){$("adSt").textContent=AD_ERR[d.err]||"محفوظ نہیں ہوا۔";if(d.err==="wrong"){sessionStorage.removeItem("mk-adm");adData=null;adRender()}return}
+    adData=d;const toCsv=a=>a.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");
+    const pc=toCsv(d.products),sc=toCsv(d.settings);if(mkApply(pc))localStorage.setItem("mk-sheet",pc);localStorage.setItem("mk-set",sc);setApply(setParse(sc));
+    $("adSt").textContent="محفوظ ہو گیا ✓ آپ کی ایپ میں ابھی، باقی سب کی ایپ میں تقریباً 5 منٹ میں۔"}catch(e){$("adSt").textContent="انٹرنیٹ چیک کریں، پھر دوبارہ «محفوظ کریں» دبائیں۔"}finally{$("adSave").disabled=false}};
+$("adOpen").onclick=()=>{location.hash="ad";show("ad");window.scrollTo(0,0)};
 {let n=0,t=0;document.querySelector(".mkHd img").addEventListener("click",()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;if(n>=5){n=0;location.hash="ad";show("ad");window.scrollTo(0,0)}})}
 function show(v){
-  v=["home","dua","hadith","ibadat","ex","avoid","health","record","cal","mk","ts","kh","qb","rep","ad"].includes(v)?v:"today";$("vTs").hidden=v!=="ts";$("vKh").hidden=v!=="kh";$("vQb").hidden=v!=="qb";$("vRep").hidden=v!=="rep";if(v==="ts")tsRender();if(v==="kh")khRender();if(v==="qb")qbInit();if(v==="rep")repRender();$("vCal").hidden=v!=="cal";$("vMk").hidden=v!=="mk";if(v==="mk"){mkRender();mkFetch()}$("vAd").hidden=v!=="ad";if(v==="ad")adRender();mkAdPut(v);if(v==="cal")calRender();if(v==="record"){azUI();dqUI()}
+  v=["home","dua","hadith","ibadat","ex","avoid","health","record","cal","mk","ts","kh","qb","rep","ad"].includes(v)?v:"today";$("vTs").hidden=v!=="ts";$("vKh").hidden=v!=="kh";$("vQb").hidden=v!=="qb";$("vRep").hidden=v!=="rep";if(v==="ts")tsRender();if(v==="kh")khRender();if(v==="qb")qbInit();if(v==="rep")repRender();$("vCal").hidden=v!=="cal";$("vMk").hidden=v!=="mk";if(v==="mk"){mkRender();mkFetch();setFetch()}$("vAd").hidden=v!=="ad";if(v==="ad")adRender();mkAdPut(v);if(v==="cal")calRender();if(v==="record"){azUI();dqUI()}
   $("vHome").hidden=v!=="home";$("vHadith").hidden=v!=="hadith";$("vDua").hidden=v!=="dua";if(v==="dua"){$("duaList").innerHTML=DUA.map(d=>`<div class="duaI"><p class="qt" lang="ar" dir="rtl">${esc(d[0])}</p><p>${esc(d[1])}</p><small>${esc(d[2])}</small></div>`).join("")}if(v==="hadith"){$("hdList").innerHTML=HADITH.map((h,i)=>`<div class="hdI"><b style="color:var(--am);font-weight:600">${i+1}.</b> ${esc(h[0])}<small>${esc(h[1])}</small></div>`).join("")}document.querySelector(".wrap").classList.toggle("wide",v==="home");$("tHome").setAttribute("aria-pressed",String(v==="home"));if(v==="home")renderHome();
   $("vToday").hidden=v!=="today";$("vIbadat").hidden=v!=="ibadat";$("vEx").hidden=v!=="ex";$("tEx").setAttribute("aria-pressed",String(v==="ex"));$("tIbadat").setAttribute("aria-pressed",String(v==="ibadat"));$("vAvoid").hidden=v!=="avoid";$("tAvoid").setAttribute("aria-pressed",String(v==="avoid"));$("vHealth").hidden=v!=="health";$("vHist").hidden=v!=="record";
   const HV=["today","health","ex","avoid"].includes(v);$("tToday").setAttribute("aria-pressed",String(HV));$("tIbadat").setAttribute("aria-pressed",String(["ibadat","dua","hadith"].includes(v)));$("tHome").setAttribute("aria-pressed",String(v==="home"));$("tHist").setAttribute("aria-pressed",String(v==="record"));
