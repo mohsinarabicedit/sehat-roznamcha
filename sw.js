@@ -1,5 +1,5 @@
-const CACHE="sehat-v49";
-const FILES=["./","index.html","quran.json","fonts/AlQalamQuranMajeed.ttf","fonts/UthmanTahaNaskh.ttf","fonts/Almarai-ExtraBold.ttf","manifest.webmanifest","icons/night-192.png","icons/night-512.png","fonts/NotoNastaliqUrdu-Variable.ttf","reminders.ics","img/dome.webp","img/mishkat-logo.webp","img/mk/beri.webp","img/mk/shilajit-honey.webp","img/mk/dryfruit.webp","img/mk/badi.webp","img/mk/ghee.webp","img/mk/shilajit.webp","img/ex/walk.jpg","img/ex/wind.jpg","img/ex/squat.jpg","img/ex/wallpush.jpg","img/ex/bridge.jpg","img/ex/plank.jpg","img/ex/deadbug.jpg","img/ex/birddog.jpg"];
+const CACHE="sehat-v50";
+const FILES=["./","index.html","quran.json","fonts/AlQalamQuranMajeed.ttf","fonts/UthmanTahaNaskh.ttf","fonts/Almarai-ExtraBold.ttf","manifest.webmanifest","icons/night-192.png","icons/night-512.png","fonts/NotoNastaliqUrdu-Variable.ttf","reminders.ics","img/dome.webp","img/mishkat-logo.webp","img/mk/beri.webp","img/mk/shilajit-honey.webp","img/mk/dryfruit.webp","img/mk/badi.webp","img/mk/ghee.webp","img/mk/shilajit.webp","img/t/quran.webp","img/t/hizb.webp","img/t/ibadat.webp","img/t/drd.webp","img/t/ts.webp","img/t/dua.webp","img/t/hadith.webp","img/t/qb.webp","img/t/cal.webp"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=="sehat-audio").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{

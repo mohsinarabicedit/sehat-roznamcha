@@ -510,6 +510,13 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .mkAd .mkAdN{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;color:#7ee2a8;font-family:system-ui,sans-serif;flex:none;opacity:.9}
 .mkAd .mkAdN svg{width:15px;height:15px}
 #favB.on{color:#2a1c05!important}
+#hmGrid button[data-pic]{padding:0;gap:0;overflow:hidden;min-height:0}
+#hmGrid .hp{display:block;width:100%;aspect-ratio:1/1;overflow:hidden;background:#0a0f1d}
+#hmGrid .hp img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+#hmGrid button[data-pic]:active .hp img{transform:scale(1.06)}
+#hmGrid button[data-pic] .ht{padding:6px 8px 8px;width:100%;text-align:center}
+#hmGrid button[data-pic] .ht b{font-size:15px}
+#hmGrid button[data-pic] .ht small{display:none}
 </style>
 </head>
 <body>
@@ -1664,7 +1671,8 @@ $("onbNext").onclick=()=>{
 };
 function applyGoals(){document.querySelector(".tabs").style.gridTemplateColumns="repeat(5,minmax(0,1fr))"}
 const HOME=[["quran","قرآن پاک","تلاوت اور تمام سورتیں"],["hadith","احادیث مبارکہ","فرامینِ مصطفیٰ ﷺ"],["hizb","حزب البحر و وظائف","حزب البحر، سیفی، چہل کاف، درود تاج"],["ibadat","نماز اور تلاوت","نماز اور سورتوں کی تلاوت"],["drd","درود پاک","آج 313 بار"],["today","آج کا پلان","کھانا، پانی اور آج کے کام"],["health","صحت","وزن اور صحت کی معلومات"],["ex","ورزش","پیٹ کم کرنے کی ورزشیں"],["avoid","پرہیز","کیا نہ کھائیں"],["record","سیٹنگ","نماز کے اوقات اور یاد دہانیاں"],["cal","کیلنڈر","اسلامی اور انگریزی تاریخ"],["dua","دعائیں","اپنے اور اہل خانہ کے لیے"],["ts","تسبیح","سبحان اللہ، استغفار، کلمہ"],["kh","ختمِ قرآن","روز کا حصہ"],["qb","قبلہ رخ","کمپاس سے سمت"],["rep","رپورٹ","ہفتہ وار جائزہ"],["mk","مشکات اسٹور","شہد، دیسی گھی، سلاجیت"]];
-const hRow=(x,c)=>`<button data-h="${x[0]}"${c?' class="top"':""}><span class="hi">${ico(x[0])}</span><span class="ht"><b>${x[1]}</b><small>${x[2]}</small></span></button>`;
+const TIMG=["quran","hizb","ibadat","drd","ts","dua","hadith","qb","cal"];
+const hRow=(x,c)=>`<button data-h="${x[0]}"${c?' class="top"':""}${TIMG.includes(x[0])?' data-pic':""}>${TIMG.includes(x[0])?`<span class="hp"><img src="img/t/${x[0]}.webp" alt="" loading="lazy"></span>`:`<span class="hi">${ico(x[0])}</span>`}<span class="ht"><b>${x[1]}</b><small>${x[2]}</small></span></button>`;
 function goHome(k){if(k==="hizb"){location.hash="ibadat";show("ibadat");ibTab("ibW");return}if(k==="drd"){drdOpen();return}if(k==="quran"){location.hash="ibadat";show("ibadat");openRead("q")}else{location.hash=k;show(k)}}
 function renderHome(){
   $("hmSal").textContent=EN_ON?"Assalamu alaikum":"السلام علیکم";$("hmHi").textContent=S.settings.name||"";
