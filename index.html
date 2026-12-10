@@ -548,6 +548,12 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .askDots{display:inline-flex;gap:4px}.askDots i{width:7px;height:7px;border-radius:50%;background:var(--am);animation:askD 1s infinite}.askDots i:nth-child(2){animation-delay:.15s}.askDots i:nth-child(3){animation-delay:.3s}
 @keyframes askD{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
 .instB{border:1px solid var(--am)!important;border-radius:14px;margin-top:8px}.instHelp{font-size:13.5px;line-height:2;padding:8px 12px;margin:6px 0;border-radius:12px;background:rgba(230,196,110,.08);color:var(--ink)}
+.ay{border-radius:10px;transition:background .3s,box-shadow .3s}
+.ay.cur{background:rgba(230,196,110,.18);box-shadow:0 0 0 4px rgba(230,196,110,.18)}
+.ay.done .an::after{content:"✓";display:inline-block;margin-inline-start:3px;color:#3ddc84;font-family:system-ui,sans-serif;font-size:.7em;font-weight:700;vertical-align:middle}
+.askMic{width:46px;height:46px;border-radius:50%;border:1px solid var(--am);background:transparent;color:var(--am);cursor:pointer;display:grid;place-items:center;flex:0 0 auto}.askMic svg{width:22px;height:22px}
+.askMic.on{background:#e0484d;border-color:#e0484d;color:#fff;animation:askPulse 1s infinite}
+@keyframes askPulse{0%{box-shadow:0 0 0 0 rgba(224,72,77,.6)}100%{box-shadow:0 0 0 14px rgba(224,72,77,0)}}
 </style>
 </head>
 <body>
@@ -591,7 +597,7 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
   <button data-m="rep" class="mnI"><i data-ic="rep"></i>ہفتہ وار رپورٹ <small>نماز، قرآن، وظائف، درود</small></button>
   <div class="mnG">میرا</div>
   <button data-m="record" class="mnI"><i data-ic="record"></i>نماز کے اوقات اور سیٹنگ</button>
-  <button type="button" class="mnI instB" id="instMn"><i data-ic="dl"></i>ایپ انسٹال کریں <small>فون پر ایپ، بغیر کسی وارننگ</small></button>
+  <button type="button" class="mnI instB" id="instMn" hidden><i data-ic="dl"></i>ایپ انسٹال کریں <small>فون پر ایپ، بغیر کسی وارننگ</small></button>
   <div class="instHelp" id="instHelp" hidden></div>
   </div>
   <div class="mkBy mnBy"><img src="img/mishkat-logo.webp" alt="Mishkat"></div>
@@ -730,7 +736,7 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
   <div class="card" data-hd="ask">
     <h2>حدیث یا مسئلہ پوچھیں</h2>
     <div class="askLog" id="askLog"><div class="askB bot">السلام علیکم! کوئی بھی حدیث کا موضوع یا شرعی مسئلہ لکھیں، جیسے «غصہ»، «ماں باپ کی خدمت»، «تیمم»، «نماز کا وقت»۔ میں مرآۃ المناجیح، بخاری، مسلم اور فتاویٰ رضویہ میں سے متعلقہ حصہ نکال دوں گا، اور دارالافتاء اہلسنت کے فتووں میں بھی تلاش کا راستہ دوں گا۔</div></div>
-    <form class="askF" id="askF"><input id="askQ" placeholder="اپنا سوال لکھیں…" autocomplete="off"><button aria-label="بھیجیں">➤</button></form>
+    <form class="askF" id="askF"><button type="button" class="askMic" id="askMic" aria-label="بول کر پوچھیں"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input id="askQ" placeholder="لکھیں یا مائیک دبا کر بولیں…" autocomplete="off"><button aria-label="بھیجیں">➤</button></form>
     <div class="askChips" id="askChips"></div>
     <p class="askNote">جواب کتابوں میں تلاش سے آتا ہے، اپنی طرف سے کوئی بات نہیں بنائی جاتی۔ شرعی مسئلہ پوچھنا ہو تو <a href="https://www.daruliftaahlesunnat.net/" target="_blank" rel="noopener">دارالافتاء اہلسنت</a> سے رجوع کریں۔</p>
   </div>
@@ -884,7 +890,7 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 </div>
 
 <div id="reader" hidden>
-  <div class="rdTop"><button class="btn" id="rdBack">واپس</button><b id="rdTitle"></b><button class="btn" id="rdMinus" aria-label="لکھائی چھوٹی کریں">−</button><button class="btn" id="rdPlus" aria-label="لکھائی بڑی کریں">+</button><button class="btn" id="rdAuto" aria-label="خود بخود اسکرول" title="خود بخود اسکرول">⇣</button></div>
+  <div class="rdTop"><button class="btn" id="rdBack">واپس</button><button class="btn" id="rdAm" title="دن بھر کے اعمال">اعمال</button><b id="rdTitle"></b><button class="btn" id="rdMinus" aria-label="لکھائی چھوٹی کریں">−</button><button class="btn" id="rdPlus" aria-label="لکھائی بڑی کریں">+</button><button class="btn" id="rdAuto" aria-label="خود بخود اسکرول" title="خود بخود اسکرول">⇣</button></div>
   <div class="rdBody" id="rdBody"></div>
   <div id="asBar" hidden><button class="btn" id="asSlow">آہستہ</button><span id="asSp"></span><button class="btn" id="asFast">تیز</button><button class="btn" id="asStop">روکیں</button></div>
 </div>
@@ -1207,7 +1213,7 @@ const AR_S=s=>s.length>2?s[0]+s.slice(1).replace(/[اوي]/g,""):s;
 function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 const simW=(a,b)=>{if(!a||!b)return 0;const s1=1-lev(a,b)/Math.max(a.length,b.length),A=AR_S(a),B=AR_S(b),s2=1-lev(A,B)/Math.max(A.length,B.length,1);return Math.max(s1,s2)};
 let TL=null;
-function tlBeep(){if(S.settings.tlSnd===false)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();const t=actx.currentTime;[[0,440],[.17,330],[.34,440],[.51,330]].forEach(([d,f])=>{const o=actx.createOscillator(),g=actx.createGain();o.type="square";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.09,t+d+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+.15);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.16)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([180,80,180])}catch(e){}}
+function tlBeep(){if(S.settings.tlSnd===false)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();const t=actx.currentTime;[[0,880],[.17,660],[.34,880],[.51,660]].forEach(([d,f])=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sawtooth";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.85,t+d+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+.16);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.17)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([250,80,250])}catch(e){}}
 function tlDing(){if(S.settings.tlSnd===false)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.55)}catch(e){}}
 function tlSt(t,c){const e=$("tlSt");e.textContent=tr(t);e.className=c||""}
 async function tlOpen(n){
@@ -1254,7 +1260,8 @@ function tlTry(tok,next){const W=TL.W;const cands=[];for(let k=0;k<4&&TL.p+k<W.l
 function tlFeed(text,final,ri){if(!TL)return;const toks=text.split(/\s+/).map(AR_N).filter(Boolean);let u=TL.used[ri]||0;let bad=0,good=0;
   const lim=final?toks.length:toks.length-1;
   while(u<lim&&TL.p<TL.W.length){const m=tlTry(toks[u],toks[u+1]);if(m){u+=m;good++;continue}
-    if(!final)break;
+    if(!final){const k=ri+"@"+TL.p;if(toks[u].length>=3&&u+1<toks.length&&!(TL.iErr||(TL.iErr={}))[k]){const m2=tlTry(toks[u+1],toks[u+2]);if(m2){u+=1+m2;good++;continue}TL.iErr[k]=1;tlErr()}break}
+    if(TL.iErr&&TL.iErr[ri+"@"+TL.p]){u++;continue}
     if(toks[u].length>=2)bad++;u++}
   TL.used[ri]=u;
   if(final&&bad&&(bad>=2||!good))tlErr()}
@@ -1322,6 +1329,7 @@ let azAudio=null;
 function azStop(){try{if(azAudio){azAudio.pause();azAudio=null}}catch(e){}stopVoice()}
 async function azPlay(name){azStop();unlock();const b=await clipGet("__adhan");
   if(b){azAudio=new Audio(URL.createObjectURL(b));azAudio.play().catch(()=>chime());return}
+  azAudio=new Audio(name==="فجر"?"audio/azan-fajr.webm":"audio/azan.webm");try{await azAudio.play();return}catch(e){azAudio=null}
   try{const t=actx.currentTime;[[0,587],[.5,784],[1,880],[1.6,784],[2.1,587]].forEach(([d,f])=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.22,t+d+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d+.9);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.95)})}catch(e){}
   setTimeout(()=>speak(name+" کی اذان کا وقت ہو گیا ہے۔ آئیے نماز کی طرف۔"),2600)}
 function endTimes(pt){return {fajr:pt.sunrise,zuhr:pt.asr,asr:pt.maghrib,maghrib:pt.isha}}
@@ -1335,7 +1343,7 @@ function prCheck(){if(locked||!S.settings.setup)return;const k=todayKey(),now=ne
 setInterval(()=>{try{prCheck()}catch(e){}},20000);setTimeout(()=>{try{prCheck()}catch(e){}},4000);
 async function azUI(){const on=S.settings.adhan!==false,pe=S.settings.prEnd!==false;$("azOn").textContent=on?"✓ آن":"بند";$("azOn").classList.toggle("pri",on);$("peOn").textContent=pe?"✓ آن":"بند";$("peOn").classList.toggle("pri",pe);
   $("peList").innerHTML=P5N.map(([id,n])=>`<button type="button" data-p="${id}" class="${peSet().includes(id)?"on":""}">${n}</button>`).join("");
-  const b=await clipGet("__adhan");$("azName").textContent=b?(S.settings.azName||"آپ کی چنی ہوئی فائل"):"عام گھنٹی + اعلان (اپنی اذان کی فائل چن لیں)";$("azDel").hidden=!b;trTree($("vHist"))}
+  const b=await clipGet("__adhan");$("azName").textContent=b?(S.settings.azName||"آپ کی چنی ہوئی فائل"):"ایپ کی اذان (فجر میں فجر والی)";$("azDel").hidden=!b;trTree($("vHist"))}
 $("azOn").onclick=()=>{S.settings.adhan=S.settings.adhan===false;persist();azUI()};
 $("peOn").onclick=()=>{S.settings.prEnd=S.settings.prEnd===false;persist();azUI()};
 $("peList").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const L=new Set(peSet());L.has(b.dataset.p)?L.delete(b.dataset.p):L.add(b.dataset.p);S.settings.peList=[...L];persist();azUI()};
@@ -1437,9 +1445,24 @@ $("rdAuto").onclick=()=>asOn?asStop():asStart();
 $("asStop").onclick=asStop;
 $("asSlow").onclick=()=>{S.settings.asl=Math.max(0,asLvl()-1);persist();asShow()};
 $("asFast").onclick=()=>{S.settings.asl=Math.min(5,asLvl()+1);persist();asShow()};
-$("rdBack").onclick=()=>{asStop();const a=$("rdBody").querySelector("audio");if(a)a.pause();rdStack.pop();if(rdStack.length)openRead(rdStack.pop());else if(history.state&&history.state.rd)history.back();else $("reader").hidden=true};
-addEventListener("popstate",()=>{if(window._tlPop){window._tlPop=0;return}if(!$("reader").hidden){asStop();const a=$("rdBody").querySelector("audio");if(a)a.pause();rdStack=[];$("reader").hidden=true}});
+function rdGoBack(){asStop();const a=$("rdBody").querySelector("audio");if(a)a.pause();const cur=rdStack.pop()||"";if(rdStack.length){openRead(rdStack.pop());return true}if(/^[sl]:/.test(cur)){openRead("q");return true}return false}
+function rdClose(){asStop();const a=$("rdBody").querySelector("audio");if(a)a.pause();rdStack=[];$("reader").hidden=true;qpSleep()}
+$("rdBack").onclick=()=>{if(rdGoBack())return;if(history.state&&history.state.rd){window._rdX=1;history.back()}rdClose()};
+$("rdAm").onclick=()=>{if(history.state&&history.state.rd){window._rdX=1;history.back()}rdClose();location.hash="ibadat";show("ibadat");scrollTo(0,0)};
+addEventListener("popstate",()=>{if(window._tlPop){window._tlPop=0;return}if(window._rdX){window._rdX=0;return}if(!$("reader").hidden){if(rdGoBack()){try{history.pushState({rd:1},"")}catch(e){}}else rdClose()}});
 
+
+/* ===== follow-along: highlight + tick the ayah being recited (mp3quran ayah timings) ===== */
+const ayW=(i,h)=>`<span class="ay" data-a="${i+1}">${h} <span class="an">﴿${arNum(i+1)}﴾</span></span> `;
+const QF_READ={alafasy:123,basit:53,husr:118,minsh:112,sds:54};
+let QF={T:null,cur:0,done:new Set(),hold:0};
+function qfMark(){const el=$("qtx");if(!el)return;el.querySelectorAll(".ay").forEach(x=>{const a=+x.dataset.a;x.classList.toggle("done",QF.done.has(a));x.classList.toggle("cur",a===QF.cur)})}
+async function qfInit(n,qari,a){QF={T:null,cur:0,done:new Set(),hold:0};qfMark();if(!a)return;const id=QF_READ[qari];if(!id)return;
+ const my=QF;try{const r=await fetch(`https://www.mp3quran.net/api/v3/ayat_timing?surah=${n}&read=${id}`);const j=await r.json();if(QF!==my)return;my.T=j.filter(x=>x.ayah>0).map(x=>[x.ayah,x.start_time,x.end_time])}catch(e){return}
+ $("rdBody").addEventListener("touchstart",()=>{QF.hold=Date.now()},{passive:true});
+ const tick=()=>{if(QF!==my||!my.T)return;const ms=a.currentTime*1000;let c=0;for(const [ay,st,en] of my.T){if(ms>=st&&ms<en){c=ay;break}if(ms>=en)my.done.add(ay)}
+  if(c!==my.cur){my.cur=c;qfMark();if(c&&Date.now()-my.hold>4000){const x=$("qtx")&&$("qtx").querySelector(`.ay[data-a="${c}"]`);if(x){const b=$("rdBody"),r=x.getBoundingClientRect(),br=b.getBoundingClientRect();b.scrollTo({top:b.scrollTop+r.top-br.top-b.clientHeight*.3,behavior:"smooth"})}}}else qfMark()};
+ a.addEventListener("timeupdate",tick);a.addEventListener("seeked",()=>{my.done=new Set();tick()})}
 /* ===== Quran player: big button, screen stays on while playing, lock-screen controls ===== */
 const QP_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>';
 const QP_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/></svg>';
@@ -1488,18 +1511,18 @@ async function openRead(key){
     const n=Number(key.slice(2));$("rdTitle").textContent="سورہ "+(n===36?"یاسین شریف":n===18?"کہف":n===67?"ملک":n===73?"مزمل":"");body.innerHTML='<div class="foot">لوڈ ہو رہا ہے…</div>';
     const q=await quran();if(!$("rdTitle").textContent.trim().split(" ")[1])$("rdTitle").textContent="سورہ "+q.n[n-1];
     const fix=n===36||n===55,qi=fix?1:Math.max(0,QARI.findIndex(x=>x[0]===S.settings.qari)),au=QARI[qi][2](n);
-    body.innerHTML=`${qpHtml(au)}<div class="rdBar">${fix?`<span class="foot">قاری عبدالباسط عبدالصمد</span>`:`<select id="qSel" aria-label="قاری">${QARI.map((x,i)=>`<option value="${x[0]}"${i===qi?" selected":""}>قاری ${x[1]}</option>`).join("")}</select>`}</div><div class="rdBar"><button class="btn" id="auSv">⤓ ایپ میں محفوظ کریں</button><button class="btn" id="favB"></button></div><div class="rdBar"><button class="btn" id="tlGo">🎙 تلاوت کی مشق</button><button class="btn" id="tjB">🎨 رنگین تجوید</button><button class="btn" id="qsM" aria-label="لکھائی چھوٹی">A−</button><button class="btn" id="qsP" aria-label="لکھائی بڑی">A+</button><button class="btn" id="tjL">رنگوں کا مطلب</button></div><div id="tjLeg"></div>${n!==1&&n!==9?`<div class="qb">${esc(q.bis)}</div>`:""}<p class="qt" id="qtx">${q.a[n-1].map((a,i)=>esc(a)+` <span class="an">﴿${arNum(i+1)}﴾</span> `).join("")}</p>`;
-    {const tjB=$("tjB"),tjDraw=async()=>{const on=S.settings.tj!==false;tjB.classList.toggle("on",on);const el=$("qtx");if(!el)return;if(on){const t=await tjGet(n);if(t&&$("qtx")===el)el.innerHTML=t.map((a,i)=>tjHtml(a)+` <span class="an">﴿${arNum(i+1)}﴾</span> `).join("")}else el.innerHTML=q.a[n-1].map((a,i)=>esc(a)+` <span class="an">﴿${arNum(i+1)}﴾</span> `).join("")};tjDraw();
+    body.innerHTML=`${qpHtml(au)}<div class="rdBar">${fix?`<span class="foot">قاری عبدالباسط عبدالصمد</span>`:`<select id="qSel" aria-label="قاری">${QARI.map((x,i)=>`<option value="${x[0]}"${i===qi?" selected":""}>قاری ${x[1]}</option>`).join("")}</select>`}</div><div class="rdBar"><button class="btn" id="auSv">⤓ ایپ میں محفوظ کریں</button><button class="btn" id="favB"></button></div><div class="rdBar"><button class="btn" id="tlGo">🎙 تلاوت کی مشق</button><button class="btn" id="tjB">🎨 رنگین تجوید</button><button class="btn" id="qsM" aria-label="لکھائی چھوٹی">A−</button><button class="btn" id="qsP" aria-label="لکھائی بڑی">A+</button><button class="btn" id="tjL">رنگوں کا مطلب</button></div><div id="tjLeg"></div>${n!==1&&n!==9?`<div class="qb">${esc(q.bis)}</div>`:""}<p class="qt" id="qtx">${q.a[n-1].map((a,i)=>ayW(i,esc(a))).join("")}</p>`;
+    {const tjB=$("tjB"),tjDraw=async()=>{const on=S.settings.tj!==false;tjB.classList.toggle("on",on);const el=$("qtx");if(!el)return;if(on){const t=await tjGet(n);if(t&&$("qtx")===el)el.innerHTML=t.map((a,i)=>ayW(i,tjHtml(a))).join("")}else el.innerHTML=q.a[n-1].map((a,i)=>ayW(i,esc(a))).join("");qfMark()};tjDraw();
     tjB.onclick=()=>{S.settings.tj=S.settings.tj===false;persist();tjDraw()};
     $("tjL").onclick=()=>{const L=$("tjLeg");L.innerHTML=L.innerHTML?"":tjLegend()};
     $("tlGo").onclick=()=>tlOpen(n)}
-    body.onclick=null;qpWire(body.querySelector(".qp"),$("rdTitle").textContent,fix?"قاری عبدالباسط عبدالصمد":"قاری "+QARI[qi][1]);
+    body.onclick=null;qpWire(body.querySelector(".qp"),$("rdTitle").textContent,fix?"قاری عبدالباسط عبدالصمد":"قاری "+QARI[qi][1]);qfInit(n,fix?"basit":QARI[qi][0],body.querySelector(".qp audio"));
     {const ls=S.settings.lastS;if(ls&&ls.n===n&&ls.p)setTimeout(()=>{body.scrollTop=ls.p*(body.scrollHeight-body.clientHeight)},80);S.settings.lastS={n,t:$("rdTitle").textContent,p:ls&&ls.n===n?ls.p||0:0};persist();
     body.onscroll=()=>{clearTimeout(window._lsT);window._lsT=setTimeout(()=>{S.settings.lastS={n,t:$("rdTitle").textContent,p:body.scrollTop/Math.max(1,body.scrollHeight-body.clientHeight)};persist()},500)}}
     const favB=$("favB"),favSet=()=>{const on=(S.settings.fav||[]).includes(n);favB.textContent=on?"★ پسندیدہ":"☆ پسندیدہ میں ڈالیں";favB.classList.toggle("on",on)};favSet();
     favB.onclick=()=>{const f=S.settings.fav||[];S.settings.fav=f.includes(n)?f.filter(x=>x!==n):[...f,n];persist();favSet()};
     const auMark=async u=>{const b=$("auSv");if(!b)return;const h=await auHas(u);b.disabled=h;b.textContent=h?"✓ ایپ میں محفوظ":"⤓ ایپ میں محفوظ کریں";b.onclick=()=>auSave(u,b)};auMark(au);
-    if($("qSel"))$("qSel").onchange=e=>{S.settings.qari=e.target.value;persist();const a=body.querySelector("audio"),p=!a.paused,qq=QARI.find(x=>x[0]===e.target.value);a.src=qq[2](n);qpMeta($("rdTitle").textContent,"قاری "+qq[1]);auMark(a.src);if(p)a.play().catch(()=>{})};
+    if($("qSel"))$("qSel").onchange=e=>{S.settings.qari=e.target.value;persist();const a=body.querySelector("audio"),p=!a.paused,qq=QARI.find(x=>x[0]===e.target.value);a.src=qq[2](n);qfInit(n,qq[0],a);qpMeta($("rdTitle").textContent,"قاری "+qq[1]);auMark(a.src);if(p)a.play().catch(()=>{})};
     if(key[0]==="l"){const a=body.querySelector("audio");a.play().catch(()=>{})}
     return;
   }
@@ -1723,7 +1746,8 @@ const HOME=[["quran","قرآن پاک","تلاوت اور تمام سورتیں"
 let instEv=null;const isStd=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;instUI()});
 addEventListener("appinstalled",()=>{instEv=null;instUI()});
-function instUI(){const m=$("instMn");if(m)m.hidden=isStd()}
+const isTwa=()=>document.referrer.startsWith("android-app://")||sessionStorage.getItem("twa")==="1";if(document.referrer.startsWith("android-app://"))try{sessionStorage.setItem("twa","1")}catch(e){}
+function instUI(){const m=$("instMn"),ios=/iphone|ipad|ipod/i.test(navigator.userAgent);if(m)m.hidden=isStd()||isTwa()||!(instEv||ios);if(m&&m.hidden)$("instHelp").hidden=true}
 async function instGo(){const h=$("instHelp");if(instEv){instEv.prompt();const c=await instEv.userChoice;instEv=null;if(c.outcome==="accepted"){h.hidden=true}return}
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);h.innerHTML=ios?"آئی فون پر: سفاری میں نیچے <b>شیئر</b> کا نشان دبائیں، پھر <b>Add to Home Screen</b> دبائیں۔":"کروم میں اوپر <b>⋮</b> دبائیں، پھر <b>ایپ انسٹال کریں</b> یا <b>Add to Home screen</b> دبائیں۔ یہ ایپ گوگل کروم خود بناتا ہے، اس لیے کوئی وارننگ نہیں آتی۔";h.hidden=!h.hidden}
 document.addEventListener("DOMContentLoaded",()=>{const m=$("instMn");if(m){m.onclick=instGo;instUI()}});
@@ -1733,7 +1757,7 @@ const HD_CDN="https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
 const DI="https://www.dawateislami.net/hadees/ur/books/";
 async function hdData(){if(HD)return HD;const r=await fetch("data/hd.json");HD=await r.json();return HD}
 function hdSet(t){hdTab=t;document.querySelectorAll("#hdTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));document.querySelectorAll("#vHadith [data-hd]").forEach(c=>c.hidden=c.dataset.hd!==t);if(t==="mir")mirRender();if(t==="fr")frRender();if(t==="bk"||t==="mu")bkRender(t)}
-function hdInit(){const T=$("hdTabs");if(!T.dataset.w){T.dataset.w=1;T.onclick=e=>{const b=e.target.closest("button");if(b)hdSet(b.dataset.t)};$("askF").onsubmit=e=>{e.preventDefault();const q=$("askQ").value.trim();if(q){askRun(q);$("askQ").value=""}};
+function hdInit(){const T=$("hdTabs");if(!T.dataset.w){T.dataset.w=1;T.onclick=e=>{const b=e.target.closest("button");if(b)hdSet(b.dataset.t)};$("askMic").onclick=askMicGo;$("askF").onsubmit=e=>{e.preventDefault();const q=$("askQ").value.trim();if(q){askRun(q);$("askQ").value=""}};
  $("askChips").innerHTML=["غصہ","ماں باپ","تیمم","نماز کا وقت","روزہ","زکوٰۃ","پڑوسی","توبہ"].map(x=>`<button type="button">${x}</button>`).join("");$("askChips").onclick=e=>{const b=e.target.closest("button");if(b)askRun(b.textContent)}}
  hdSet(hdTab)}
 
@@ -1760,6 +1784,13 @@ function askSearch(q){const d=HD,toks=AQN(q).split(/[\s،,.؟?!]+/).filter(w=>w&
  d.fr.forEach(v=>v[4].forEach(h=>{const x=sc(h[1])*2;if(x>0)R.push({v:x+1,k:"fr",t:h[1],s:"فتاویٰ رضویہ · "+v[1]+" · صفحہ "+h[0],u:FRB+v[0]+"/page-"+h[0]})}));
  HADITH.forEach(h=>{const v=sc(h[0]+" "+h[1]);if(v>0)R.push({v,k:"sel",t:h[0],s:h[1]})});
  return R.sort((a,b)=>b.v-a.v).slice(0,8)}
+
+function askMicGo(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=$("askMic");if(!SR){$("askQ").placeholder="اس فون میں بول کر تلاش نہیں ہو سکتی، لکھ کر پوچھیں";return}
+ if(b._rec){try{b._rec.stop()}catch(e){}return}const rec=new SR();rec.lang="ur-PK";rec.interimResults=true;rec.maxAlternatives=1;b._rec=rec;b.classList.add("on");$("askQ").placeholder="بولیں… میں سن رہا ہوں";let txt="";
+ rec.onresult=e=>{txt="";for(let i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript;$("askQ").value=txt};
+ rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")$("askQ").placeholder="مائیک کی اجازت دیں";else if(e.error==="network")$("askQ").placeholder="انٹرنیٹ ضروری ہے"};
+ rec.onend=()=>{b._rec=null;b.classList.remove("on");$("askQ").placeholder="لکھیں یا مائیک دبا کر بولیں…";const q=txt.trim();if(q){askRun(q);$("askQ").value=""}};
+ try{rec.start()}catch(e){b._rec=null;b.classList.remove("on")}}
 async function askRun(q){const L=$("askLog");L.insertAdjacentHTML("beforeend",`<div class="askB me">${esc(q)}</div>`);const w=document.createElement("div");w.className="askB bot";w.innerHTML='<span class="askDots"><i></i><i></i><i></i></span>';L.appendChild(w);w.scrollIntoView({block:"nearest",behavior:"smooth"});
  try{await hdData()}catch(e){w.textContent="انٹرنیٹ چیک کریں۔";return}
  await new Promise(r=>setTimeout(r,450));const R=askSearch(q),fz="https://www.dawateislami.net/hadees/ur/search?q="+encodeURIComponent(q);
