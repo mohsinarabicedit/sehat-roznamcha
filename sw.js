@@ -1,4 +1,4 @@
-const CACHE="sehat-v56";
+const CACHE="sehat-v57";
 const FILES=["./","index.html","quran.json","fonts/AlQalamQuranMajeed.ttf","fonts/UthmanTahaNaskh.ttf","fonts/Almarai-ExtraBold.ttf","manifest.webmanifest","icons/night-192.png","icons/night-512.png","fonts/JameelNooriNastaleeq.woff2","reminders.ics","img/dome.webp","img/mishkat-logo.webp","img/mk/beri.webp","img/mk/shilajit-honey.webp","img/mk/dryfruit.webp","img/mk/badi.webp","img/mk/ghee.webp","img/mk/shilajit.webp","data/hd.json","img/t/quran.webp","img/t/hizb.webp","img/t/ibadat.webp","img/t/drd.webp","img/t/ts.webp","img/t/dua.webp","img/t/hadith.webp","img/t/qb.webp","img/t/cal.webp","audio/azan.webm","audio/azan-fajr.webm"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=="sehat-audio").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
