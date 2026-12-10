@@ -554,6 +554,8 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .askMic{width:46px;height:46px;border-radius:50%;border:1px solid var(--am);background:transparent;color:var(--am);cursor:pointer;display:grid;place-items:center;flex:0 0 auto}.askMic svg{width:22px;height:22px}
 .askMic.on{background:#e0484d;border-color:#e0484d;color:#fff;animation:askPulse 1s infinite}
 @keyframes askPulse{0%{box-shadow:0 0 0 0 rgba(224,72,77,.6)}100%{box-shadow:0 0 0 14px rgba(224,72,77,0)}}
+#azBar{position:fixed;top:calc(env(safe-area-inset-top) + 8px);inset-inline:10px;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 14px;border-radius:14px;background:#1d2740;border:1px solid var(--am);box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:15px}
+#azBar[hidden]{display:none}#azX{border:0;border-radius:10px;background:#e0484d;color:#fff;font:inherit;padding:6px 14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1326,10 +1328,13 @@ $("hmDate").onclick=()=>{location.hash="cal";show("cal")};
 const P5N=[["fajr","فجر"],["zuhr","ظہر"],["asr","عصر"],["maghrib","مغرب"],["isha","عشاء"]];
 const peSet=()=>S.settings.peList||["fajr","zuhr","asr","maghrib"];
 let azAudio=null;
-function azStop(){try{if(azAudio){azAudio.pause();azAudio=null}}catch(e){}stopVoice()}
+function azStop(){try{if(azAudio){azAudio.pause();azAudio=null}}catch(e){}stopVoice();const b=$("azBar");if(b)b.hidden=true}
+function azShow(a){let b=$("azBar");if(!b){b=document.createElement("div");b.id="azBar";b.innerHTML='<span>🕌 اذان چل رہی ہے</span><button type="button" id="azX">■ اذان بند کریں</button>';document.body.appendChild(b);$("azX").onclick=azStop}b.hidden=false;
+ a.addEventListener("ended",()=>{b.hidden=true});
+ try{if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:"اذان",artist:"مشکوٰۃِ حیات"});navigator.mediaSession.setActionHandler("pause",azStop);navigator.mediaSession.setActionHandler("stop",azStop)}}catch(e){}}
 async function azPlay(name){azStop();unlock();const b=await clipGet("__adhan");
-  if(b){azAudio=new Audio(URL.createObjectURL(b));azAudio.play().catch(()=>chime());return}
-  azAudio=new Audio(name==="فجر"?"audio/azan-fajr.webm":"audio/azan.webm");try{await azAudio.play();return}catch(e){azAudio=null}
+  if(b){azAudio=new Audio(URL.createObjectURL(b));azAudio.play().then(()=>azShow(azAudio)).catch(()=>chime());return}
+  azAudio=new Audio(name==="فجر"?"audio/azan-fajr.webm":"audio/azan.webm");try{await azAudio.play();azShow(azAudio);return}catch(e){azAudio=null}
   try{const t=actx.currentTime;[[0,587],[.5,784],[1,880],[1.6,784],[2.1,587]].forEach(([d,f])=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.22,t+d+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d+.9);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.95)})}catch(e){}
   setTimeout(()=>speak(name+" کی اذان کا وقت ہو گیا ہے۔ آئیے نماز کی طرف۔"),2600)}
 function endTimes(pt){return {fajr:pt.sunrise,zuhr:pt.asr,asr:pt.maghrib,maghrib:pt.isha}}
