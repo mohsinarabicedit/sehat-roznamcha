@@ -604,6 +604,41 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .hmJ{border-color:var(--gr)!important}
 #upBar{position:fixed;left:10px;right:10px;bottom:14px;z-index:60;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:#1d3a2c;border:1px solid var(--gr);box-shadow:0 10px 30px rgba(0,0,0,.5);color:var(--ink)}
 #upBar[hidden]{display:none}
+/* ---- v64: calm home, picture sidebar, motion ---- */
+#vHome .nRings,#hmNow,#hmTip{display:none!important}
+.mkBy{display:none!important}
+.hmAll{display:block;width:100%;font:inherit;font-size:13px;line-height:1.8;color:var(--tl);background:linear-gradient(90deg,rgba(230,196,110,.08),rgba(230,196,110,.16),rgba(230,196,110,.08));border:1px dashed rgba(230,196,110,.45);border-radius:14px;padding:9px 12px;margin:4px 0 16px;cursor:pointer}
+#vHome .hmGrid.g3 button[data-pic]{min-height:150px}
+.mnI i.mpic{width:44px;height:44px;border-radius:12px;overflow:hidden;border:1px solid rgba(230,196,110,.55);padding:0;box-shadow:0 3px 10px rgba(0,0,0,.35)}.mnI i.mpic img{width:100%;height:100%;object-fit:cover;display:block}
+.mnI small{margin-inline-start:56px!important}
+body.mnOn #mn .mnI,body.mnOn #mn .mnG{animation:mnIn .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*28ms + 80ms)}
+@keyframes mnIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+#vHome.anim>*{animation:hmUp .7s cubic-bezier(.2,.8,.2,1) both}
+#vHome.anim>*:nth-child(2){animation-delay:.08s}#vHome.anim>*:nth-child(3){animation-delay:.14s}#vHome.anim>*:nth-child(4){animation-delay:.2s}#vHome.anim>*:nth-child(5){animation-delay:.26s}#vHome.anim>*:nth-child(6){animation-delay:.32s}#vHome.anim>*:nth-child(7){animation-delay:.38s}#vHome.anim>*:nth-child(8){animation-delay:.44s}#vHome.anim>*:nth-child(9){animation-delay:.5s}#vHome.anim>*:nth-child(n+10){animation-delay:.56s}
+@keyframes hmUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+#vHome.anim .hmGrid button{animation:tilePop .6s cubic-bezier(.2,1.3,.4,1) both}
+#vHome.anim .hmGrid button:nth-child(1){animation-delay:.45s}#vHome.anim .hmGrid button:nth-child(2){animation-delay:.53s}#vHome.anim .hmGrid button:nth-child(3){animation-delay:.61s}#vHome.anim .hmGrid button:nth-child(4){animation-delay:.69s}#vHome.anim .hmGrid button:nth-child(5){animation-delay:.77s}#vHome.anim .hmGrid button:nth-child(6){animation-delay:.85s}
+@keyframes tilePop{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
+.hmGrid button[data-pic]{position:relative;overflow:hidden}
+.hmGrid button[data-pic]::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,236,180,.28),transparent);transform:skewX(-18deg);animation:shine 6s ease-in-out infinite;pointer-events:none}
+.hmGrid button[data-pic]:nth-child(2)::after{animation-delay:1s}.hmGrid button[data-pic]:nth-child(3)::after{animation-delay:2s}.hmGrid button[data-pic]:nth-child(4)::after{animation-delay:3s}.hmGrid button[data-pic]:nth-child(5)::after{animation-delay:4s}.hmGrid button[data-pic]:nth-child(6)::after{animation-delay:5s}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.hmGrid .hp img{transition:transform .5s}.hmGrid button[data-pic]:active .hp img{transform:scale(1.08)}
+.nhDome{animation:archIn 1s ease-out both,domeFloat 6s 1s ease-in-out infinite!important}
+@keyframes domeFloat{0%,100%{transform:translateY(0);filter:drop-shadow(0 0 18px rgba(60,207,142,.4))}50%{transform:translateY(-5px);filter:drop-shadow(0 0 30px rgba(60,207,142,.7))}}
+.nhMoon{animation:moonGlow 4s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(230,196,110,.6))}
+@keyframes moonGlow{50%{filter:drop-shadow(0 0 16px rgba(230,196,110,.95));transform:rotate(-8deg)}}
+.nhPr{animation:prGlow 3s ease-in-out infinite}
+@keyframes prGlow{50%{box-shadow:0 0 0 1px rgba(230,196,110,.5),0 0 22px rgba(230,196,110,.25)}}
+.nhTimes span.on{animation:prGlow 3s ease-in-out infinite}
+.spk{position:absolute;inset:0;pointer-events:none;z-index:0}
+.spk i{position:absolute;bottom:-8px;width:4px;height:4px;border-radius:50%;background:#f3d98a;box-shadow:0 0 8px 2px rgba(243,217,138,.7);opacity:0;animation:spkUp 7s linear infinite}
+.spk i:nth-child(1){left:8%;animation-delay:0s}.spk i:nth-child(2){left:22%;animation-delay:1.6s;animation-duration:8s}.spk i:nth-child(3){left:37%;animation-delay:3.1s}.spk i:nth-child(4){left:51%;animation-delay:.8s;animation-duration:9s}.spk i:nth-child(5){left:64%;animation-delay:2.4s}.spk i:nth-child(6){left:76%;animation-delay:4.2s;animation-duration:8.5s}.spk i:nth-child(7){left:88%;animation-delay:5.3s}.spk i:nth-child(8){left:45%;animation-delay:6.1s;animation-duration:10s}
+@keyframes spkUp{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.9}80%{opacity:.5}100%{opacity:0;transform:translateY(-230px) translateX(14px) scale(1.1)}}
+.hmAy{animation-duration:.8s}
+.hmAy::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(120deg,transparent 30%,rgba(255,230,160,.9) 50%,transparent 70%) 0 0/250% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:border 5s linear infinite;pointer-events:none}
+@keyframes border{to{background-position:-250% 0}}
+@media (prefers-reduced-motion:reduce){#vHome *,#mn *,.spk i{animation:none!important}}
 .hmPref[hidden]{display:none}
 .hmAy{position:relative;overflow:hidden;border:1px solid rgba(230,196,110,.45);background:radial-gradient(120% 90% at 100% 0%,rgba(230,196,110,.13),transparent 60%),linear-gradient(160deg,#16213f,#0f1629)}
 .hmAy::after{content:"";position:absolute;inset:auto -40px -60px auto;width:170px;height:170px;border-radius:50%;border:1px solid rgba(230,196,110,.12);box-shadow:0 0 0 18px rgba(230,196,110,.04),0 0 0 36px rgba(230,196,110,.025);pointer-events:none}
@@ -658,7 +693,7 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
   <button data-m="ts" class="mnI"><i data-ic="ts"></i>تسبیح <small>سبحان اللہ، استغفار، کلمہ</small></button>
   <button data-m="kh" class="mnI"><i data-ic="kh"></i>ختمِ قرآن کا منصوبہ <small>روز کتنے صفحے</small></button>
   <button data-m="qb" class="mnI"><i data-ic="qb"></i>قبلہ رخ <small>کمپاس سے سمت</small></button>
-  <button data-m="ib2" class="mnI"><i data-ic="ts"></i>مزید عبادات <small>صبح و شام، قضا نمازیں، روزے، زکوٰۃ</small></button>
+  <button data-m="ib2" class="mnI"><i data-ic="ib2"></i>مزید عبادات <small>صبح و شام، قضا نمازیں، روزے، زکوٰۃ</small></button>
   <button data-m="rep" class="mnI"><i data-ic="rep"></i>رپورٹ اور لگاتار دن <small>نماز، قرآن، وظائف، درود</small></button>
   <div class="mnG">میرا</div>
   <button data-m="record" class="mnI"><i data-ic="record"></i>نماز کے اوقات اور سیٹنگ</button>
@@ -679,7 +714,7 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 <div class="seg" id="hSeg" hidden><button data-v="today">آج کا پلان</button><button data-v="health">صحت</button><button data-v="ex">ورزش</button><button data-v="avoid">پرہیز</button></div>
 <div class="drd" id="drdBar"><span class="dt" id="drdT"></span><button type="button" id="drdGo">پڑھیں</button></div>
 <section id="vHome" hidden>
-  <div class="nh" id="hmHero"><svg class="nhMoon" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 4a16 16 0 1 0 10 28A13 13 0 1 1 26 4z" fill="#e6c46e"/></svg><img class="nhDome" src="img/dome.webp" alt="" aria-hidden="true">
+  <div class="nh" id="hmHero"><span class="spk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="nhMoon" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 4a16 16 0 1 0 10 28A13 13 0 1 1 26 4z" fill="#e6c46e"/></svg><img class="nhDome" src="img/dome.webp" alt="" aria-hidden="true">
     <div class="nhTx"><small id="hmSal">السلام علیکم</small><b id="hmHi"></b><div class="hDate" id="hmDate"></div>
     <button type="button" class="nhPr" id="hmPr"></button></div>
     <div class="nhTimes" id="hmTimes"></div>
@@ -690,9 +725,9 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
   <div id="hmCont"></div>
   <div id="hmNotes"></div>
   <div class="tip nTip" id="hmTip" aria-live="polite"><span id="hmTipT"></span><small id="hmTipS"></small></div>
-  <div class="hmSec">سب کچھ</div>
+  <div class="hmSec">اہم عبادات</div>
   <div class="hmGrid g3" id="hmGrid"></div>
-  <div class="hmQk" id="hmQk"></div>
+  <button type="button" class="hmAll" id="hmAll">☰ باقی سب چیزیں: تسبیح، قبلہ، کیلنڈر، ختمِ قرآن، رپورٹ…</button>
   <div id="hmGrid2" hidden></div><div id="hmMore" hidden></div>
   <div class="hmPref" hidden><select id="hmFirst"></select><button id="hmGoals" type="button"></button></div>
 </section>
@@ -1575,7 +1610,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=63;
+const APP_VER=64;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -1648,7 +1683,7 @@ async function upDo(){$("upGo").textContent="اپڈیٹ ہو رہا ہے…";$("
   try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=="sehat-audio").map(k=>caches.delete(k)))}catch(e){}
   location.reload()}
 function upNews(){try{const seen=+localStorage.getItem("sehat-ver")||0;localStorage.setItem("sehat-ver",String(APP_VER));if(seen>=APP_VER||(!seen&&!localStorage.getItem(KEY)))return;
-  $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: ہوم پر «آج کی آیت»، ساری سورتوں کی تفسیر صراط الجنان، قرآن پاک میں ترجمہ کنز الایمان اور آیت پھر ترجمہ کی آواز، تفسیر صراط الجنان، لگاتار دن، اور «مزید عبادات» (صبح و شام، قضا، روزے، زکوٰۃ)";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
+  $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: صاف ستھرا ہوم، تصویروں والا مینو، ہوم پر «آج کی آیت»، ساری سورتوں کی تفسیر صراط الجنان، قرآن پاک میں ترجمہ کنز الایمان اور آیت پھر ترجمہ کی آواز، تفسیر صراط الجنان، لگاتار دن، اور «مزید عبادات» (صبح و شام، قضا، روزے، زکوٰۃ)";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
 let upLast=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-upLast>15*60e3){upLast=Date.now();upCheck()}});
 setTimeout(()=>{upNews();upLast=Date.now();upCheck()},2500);
 {const b=$("updMn");if(b){$("updVer").textContent="آپ کا ورژن: "+APP_VER;b.onclick=()=>{mnClose();upCheck(true)}}}
@@ -1971,10 +2006,10 @@ async function askRun(q){const L=$("askLog");L.insertAdjacentHTML("beforeend",`<
  w.innerHTML=(R.length?`<p>«${esc(q)}» کے بارے میں یہ ملا:</p>`+R.map((x,i)=>x.u?`<a class="askR" href="${x.u}" target="_blank" rel="noopener"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></a>`:x.sec!=null?`<button class="askR" data-k="${x.k}" data-s="${x.sec}"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></button>`:`<div class="askR"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></div>`).join(""):`<p>«${esc(q)}» کا باب کتابوں کی فہرست میں نہیں ملا۔ نیچے دبا کر دعوتِ اسلامی کی سائٹ پر پوری احادیث میں تلاش کریں۔</p>`)+`<a class="askFz" href="${fz}" target="_blank" rel="noopener">فیضانِ حدیث میں «${esc(q)}» کی تمام احادیث، ترجمہ اور شرح ‹</a><a class="askFz" href="https://www.google.com/search?q=${encodeURIComponent("site:daruliftaahlesunnat.net "+q)}" target="_blank" rel="noopener">دارالافتاء اہلسنت کے فتووں میں «${esc(q)}» کا مسئلہ ‹</a><a class="askFz" href="https://www.google.com/search?q=${encodeURIComponent("site:dawateislami.net/bookslibrary فتاوی رضویہ "+q)}" target="_blank" rel="noopener">فتاویٰ رضویہ میں «${esc(q)}» ‹</a>`;
  w.querySelectorAll("button.askR").forEach(b=>b.onclick=async()=>{const t=b.dataset.k,s=+b.dataset.s;hdSet(t);await bkRender(t);const dt=$(t+"List").querySelector(`details[data-s="${s}"]`);if(dt){dt.open=true;dt.scrollIntoView({behavior:"smooth"})}});w.scrollIntoView({block:"nearest",behavior:"smooth"})}
 
-const TIMG=["quran","hizb","ibadat","drd","ts","dua","hadith","qb","cal"];
+const TIMG=["quran","hizb","ibadat","drd","ts","dua","hadith","qb","cal","kh","rep","record","ib2"];
 const hRow=(x,c)=>`<button data-h="${x[0]}"${c?' class="top"':""}${TIMG.includes(x[0])?' data-pic':""}>${TIMG.includes(x[0])?`<span class="hp"><img src="img/t/${x[0]}.webp" alt="" loading="lazy"></span>`:`<span class="hi">${ico(x[0])}</span>`}<span class="ht"><b>${x[1]}</b><small>${x[2]}</small></span></button>`;
 function goHome(k){if(k==="hizb"){location.hash="ibadat";show("ibadat");ibTab("ibW");return}if(k==="drd"){drdOpen();return}if(k==="quran"){location.hash="ibadat";show("ibadat");openRead("q")}else{location.hash=k;show(k)}}
-$("hmQk").onclick=e=>{const b=e.target.closest("[data-h]");if(b)goHome(b.dataset.h)};
+$("hmAll").onclick=()=>{$("mnBtn").click()};
 const AYD=[[2,152],[2,153],[2,186],[2,201],[2,286],[3,8],[3,139],[3,159],[13,28],[14,7],[16,97],[17,82],[20,114],[25,63],[29,69],[33,41],[39,53],[40,60],[49,13],[57,4],[64,11],[65,3],[67,2],[73,8],[93,5],[94,5],[2,45],[3,200],[8,46],[11,115]];
 async function hmAyah(){const el=$("hmAy");try{const d=new Date(),k=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%AYD.length,[n,a]=AYD[k];
   const q=await quran(),kz=await kzGet(n),t=kz&&kz[trV()][a-1];if(!t){el.hidden=true;return}
@@ -1984,9 +2019,8 @@ function renderHome(){
   $("hmSal").textContent=EN_ON?"Assalamu alaikum":"السلام علیکم";$("hmHi").textContent=S.settings.name||"";
   try{const d=new Date(),g=d.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"}),h=hijTxt(d);$("hmDate").textContent=g+" · "+h}catch(e){}
   setTimeout(tipNext,0);
-  const G=["quran","hizb","ibadat","drd","ts","dua","hadith","qb","cal"],hf=k=>HOME.find(x=>x[0]===k);
+  const G=["quran","drd","hadith","hizb","ibadat","dua"],hf=k=>HOME.find(x=>x[0]===k);
   $("hmGrid").innerHTML=G.map(k=>hRow(hf(k),0)).join("");
-  $("hmQk").innerHTML=["ib2","kh","rep","record"].map(k=>{const x=hf(k);return `<button type="button" data-h="${k}"><span class="hi">${ico(ICO[k]?k:"ts")}</span><b>${x[1]}</b></button>`}).join("");
   homeLive();hmNotes();hmAyah();
 }
 function homeLive(){
@@ -2047,7 +2081,8 @@ $("tHome").onclick=()=>{location.hash="home";show("home")};
 $("tDrd").onclick=()=>drdOpen();
 /* ---------- side menu ---------- */
 ICO.out='<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/>';
-document.querySelectorAll("#mn i[data-ic]").forEach(x=>x.innerHTML=ico(x.dataset.ic));
+document.querySelectorAll("#mn i[data-ic]").forEach((x,k)=>{const c=x.dataset.ic;if(TIMG.includes(c)){x.className="mpic";x.innerHTML=`<img src="img/t/${c}.webp" alt="" loading="lazy">`}else x.innerHTML=ico(ICO[c]?c:"ts")});
+document.querySelectorAll("#mn .mnI,#mn .mnG").forEach((x,k)=>x.style.setProperty("--i",k));
 function mnOpen(){$("mnName").textContent=S.settings.name||"";$("mnBg").hidden=false;document.body.classList.add("mnOn");$("mn").setAttribute("aria-hidden","false");try{history.pushState({mn:1},"")}catch(e){}}
 function mnClose(back){if(!document.body.classList.contains("mnOn"))return;document.body.classList.remove("mnOn");$("mn").setAttribute("aria-hidden","true");setTimeout(()=>{$("mnBg").hidden=true},250);if(back!==false&&history.state&&history.state.mn)history.back()}
 $("mnBtn").onclick=mnOpen;$("mnX").onclick=()=>mnClose();$("mnBg").onclick=()=>mnClose();
@@ -2205,7 +2240,7 @@ setTimeout(()=>setFetch(),3000);
 function show(v){
   if(["today","health","ex","avoid","mk"].includes(v))v="home";
   v=["home","dua","hadith","ibadat","ex","avoid","health","record","cal","ts","kh","qb","rep","ib2"].includes(v)?v:"home";$("vIb2").hidden=v!=="ib2";if(v==="ib2")ib2Render();$("vTs").hidden=v!=="ts";$("vKh").hidden=v!=="kh";$("vQb").hidden=v!=="qb";$("vRep").hidden=v!=="rep";if(v==="ts")tsRender();if(v==="kh")khRender();if(v==="qb")qbInit();if(v==="rep")repRender();$("vCal").hidden=v!=="cal";mkAdPut(v);if(v==="cal")calRender();if(v==="record"){azUI();dqUI()}
-  $("vHome").hidden=v!=="home";$("vHadith").hidden=v!=="hadith";$("vDua").hidden=v!=="dua";if(v==="dua"){$("duaList").innerHTML=DUA.map(d=>`<div class="duaI"><p class="qt" lang="ar" dir="rtl">${esc(d[0])}</p><p>${esc(d[1])}</p><small>${esc(d[2])}</small></div>`).join("")}if(v==="hadith"){hdInit();$("hdList").innerHTML=HADITH.map((h,i)=>`<div class="hdI"><b style="color:var(--am);font-weight:600">${i+1}.</b> ${esc(h[0])}<small>${esc(h[1])}</small></div>`).join("")}document.querySelector(".wrap").classList.toggle("wide",v==="home");$("tHome").setAttribute("aria-pressed",String(v==="home"));if(v==="home")renderHome();
+  $("vHome").hidden=v!=="home";if(v==="home"){const h=$("vHome");h.classList.remove("anim");void h.offsetWidth;h.classList.add("anim")}$("vHadith").hidden=v!=="hadith";$("vDua").hidden=v!=="dua";if(v==="dua"){$("duaList").innerHTML=DUA.map(d=>`<div class="duaI"><p class="qt" lang="ar" dir="rtl">${esc(d[0])}</p><p>${esc(d[1])}</p><small>${esc(d[2])}</small></div>`).join("")}if(v==="hadith"){hdInit();$("hdList").innerHTML=HADITH.map((h,i)=>`<div class="hdI"><b style="color:var(--am);font-weight:600">${i+1}.</b> ${esc(h[0])}<small>${esc(h[1])}</small></div>`).join("")}document.querySelector(".wrap").classList.toggle("wide",v==="home");$("tHome").setAttribute("aria-pressed",String(v==="home"));if(v==="home")renderHome();
   $("vToday").hidden=v!=="today";$("vIbadat").hidden=v!=="ibadat";$("vEx").hidden=v!=="ex";$("tEx").setAttribute("aria-pressed",String(v==="ex"));$("tIbadat").setAttribute("aria-pressed",String(v==="ibadat"));$("vAvoid").hidden=v!=="avoid";$("tAvoid").setAttribute("aria-pressed",String(v==="avoid"));$("vHealth").hidden=v!=="health";$("vHist").hidden=v!=="record";
   const HV=["today","health","ex","avoid"].includes(v);$("tToday").setAttribute("aria-pressed",String(HV));$("tIbadat").setAttribute("aria-pressed",String(["ibadat","dua","hadith"].includes(v)));$("tHome").setAttribute("aria-pressed",String(v==="home"));$("tHist").setAttribute("aria-pressed",String(v==="record"));
   document.body.classList.toggle("onHome",v==="home");  $("hSeg").hidden=!HV;for(const x of $("hSeg").children)x.setAttribute("aria-pressed",String(x.dataset.v===v));
