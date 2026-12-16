@@ -611,8 +611,10 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .tlwBtn button{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:8px 18px;border:0;background:transparent;color:#3ccf8e;font:inherit;font-size:15.5px;font-weight:700;text-shadow:0 0 10px rgba(60,207,142,.55);box-shadow:0 0 16px rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.35);isolation:isolate;animation:tlwG 3s ease-in-out infinite}
 .tlwBtn button::before{content:"";position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(from 0deg,#fff,rgba(255,255,255,.85) 10%,rgba(255,255,255,.08) 35%,rgba(255,255,255,.04) 65%,rgba(255,255,255,.6) 90%,#fff);animation:tlwSpin 4s linear infinite;z-index:-2}
 .tlwBtn button::after{content:"";position:absolute;inset:2px;border-radius:999px;background:linear-gradient(160deg,#16243f,#0d1628);z-index:-1}
-@keyframes tlwSpin{to{rotate:360deg}}@keyframes tlwG{50%{box-shadow:0 0 26px rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.35)}}
-.tlwBtn i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#7ff0bd,#2a9e6a);color:#06261a;font-style:normal;font-size:15px;box-shadow:0 0 12px rgba(60,207,142,.7)}
+@keyframes tlwSpin{to{rotate:360deg}}
+.tlwT{background:linear-gradient(90deg,#e6c46e,#3ccf8e,#e6c46e,#3ccf8e) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 6px rgba(150,210,120,.45));animation:tlwTx 4s linear infinite;padding:2px 0}
+@keyframes tlwTx{to{background-position:-200% 0}}@keyframes tlwG{50%{box-shadow:0 0 26px rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.35)}}
+.tlwBtn i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e6c46e,#3ccf8e);color:#06261a;font-style:normal;font-size:15px;box-shadow:0 0 12px rgba(60,207,142,.7)}
 .hmHd .hdRef,.hmHd .btn{position:relative;z-index:1}
 .hdHd{position:relative;z-index:1;align-items:center}
 .hdT{font-size:17px!important;font-weight:700;background:linear-gradient(90deg,#c9a24f,#fff1c2,#e6c46e,#c9a24f) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:hdShine 4s linear infinite}
@@ -845,7 +847,7 @@ body.mnOn #mn .mnI,body.mnOn #mn .mnG{animation:mnIn .45s cubic-bezier(.2,.8,.2,
   <div class="card prC" id="prC"></div>
   <div class="card rmC" id="rmC"></div>
   <div class="card evC" id="evC"></div>
-  <div class="tlwBtn"><button type="button" id="tlwGo"><i>🎧</i>قرآن پاک کی تلاوت</button></div>
+  <div class="tlwBtn"><button type="button" id="tlwGo"><i>🎧</i><span class="tlwT">قرآن پاک کی تلاوت</span></button></div>
   <div class="card nRings"><svg viewBox="0 0 120 120" class="rg" id="hmRings"></svg><div class="rl" id="hmRL"></div></div>
   <div class="card nNow" id="hmNow"></div>
   <div class="card hmAy" id="hmAy" hidden></div>
@@ -1771,7 +1773,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=77;
+const APP_VER=78;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
