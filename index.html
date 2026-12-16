@@ -605,6 +605,10 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 #upBar{position:fixed;left:10px;right:10px;bottom:14px;z-index:60;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:#1d3a2c;border:1px solid var(--gr);box-shadow:0 10px 30px rgba(0,0,0,.5);color:var(--ink)}
 #upBar[hidden]{display:none}
 .hmHd .tr{font-size:19px!important;position:relative;z-index:1}
+#hmAy .ar,#hmAy .tr,#hmAy .hmAyB,#hmAy .ayRf{position:relative;z-index:1}#hmAy .ayRf{text-align:center;color:var(--mut);font-size:12.5px;margin:-4px 0 10px}
+.ayGl{animation:ayGl 4s ease-in-out infinite}@keyframes ayGl{50%{text-shadow:0 0 14px rgba(255,220,130,.55)}}
+.tlwBtn{display:flex;justify-content:center;margin:2px 0 12px}.tlwBtn button{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 18px 8px 10px;border:1px solid rgba(230,196,110,.55);background:linear-gradient(160deg,#1c2a4a,#111a30);color:var(--tl);font:inherit;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:hdTagP 3s ease-in-out infinite}
+.tlwBtn i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#f3d58a,#c9a24f);color:#1a1306;font-style:normal;font-size:15px}
 .hmHd .hdRef,.hmHd .btn{position:relative;z-index:1}
 .hdHd{position:relative;z-index:1;align-items:center}
 .hdT{font-size:17px!important;font-weight:700;background:linear-gradient(90deg,#c9a24f,#fff1c2,#e6c46e,#c9a24f) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:hdShine 4s linear infinite}
@@ -634,7 +638,7 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .prInfo{flex:1;min-width:0}.prInfo h3{margin:0 0 2px;font-size:15px;color:var(--ink)}
 .prNow{font-size:13px;color:var(--mut);line-height:1.8}.prNow b{color:var(--tl)}
 .prBar{height:6px;border-radius:6px;background:rgba(255,255,255,.07);margin:8px 0 4px;overflow:hidden}.prBar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#e6c46e,#3ccf8e)}
-.prLoc{font-size:11px;color:var(--mut)}
+.prLoc{font-size:11px;color:var(--mut);cursor:pointer;text-decoration:underline dotted}
 .prList{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
 .prList div{position:relative;text-align:center;border-radius:14px;padding:8px 2px 7px;background:rgba(255,255,255,.04);border:1px solid transparent;font-size:12px;color:var(--mut);line-height:1.6}
 .prList svg{width:20px;height:20px;display:block;margin:0 auto 2px;stroke:currentColor;fill:none;stroke-width:1.7}
@@ -837,6 +841,7 @@ body.mnOn #mn .mnI,body.mnOn #mn .mnG{animation:mnIn .45s cubic-bezier(.2,.8,.2,
   <div class="card prC" id="prC"></div>
   <div class="card rmC" id="rmC"></div>
   <div class="card evC" id="evC"></div>
+  <div class="tlwBtn"><button type="button" id="tlwGo"><i>🎧</i>قرآن پاک کی تلاوت</button></div>
   <div class="card nRings"><svg viewBox="0 0 120 120" class="rg" id="hmRings"></svg><div class="rl" id="hmRL"></div></div>
   <div class="card nNow" id="hmNow"></div>
   <div class="card hmAy" id="hmAy" hidden></div>
@@ -1762,7 +1767,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=73;
+const APP_VER=74;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -1925,7 +1930,7 @@ async function upDo(){$("upGo").textContent="اپڈیٹ ہو رہا ہے…";$("
   try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=="sehat-audio").map(k=>caches.delete(k)))}catch(e){}
   location.reload()}
 function upNews(){try{const seen=+localStorage.getItem("sehat-ver")||0;localStorage.setItem("sehat-ver",String(APP_VER));if(seen>=APP_VER||(!seen&&!localStorage.getItem(KEY)))return;
-  $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: حج و عمرہ کی مکمل کتاب (📖 بٹن)، قرآن پاک میں 15 اور 16 سطر والا مصحف، پوری ایپ آف لائن";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
+  $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: نماز کے اوقات اب آپ کی لوکیشن کے حساب سے، «قرآن پاک کی تلاوت» کا بٹن، آج کی آیت پر اینیمیشن، حج و عمرہ کی مکمل کتاب";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
 let upLast=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-upLast>15*60e3){upLast=Date.now();upCheck()}});
 setTimeout(()=>{upNews();upLast=Date.now();upCheck()},2500);
 {const b=$("updMn");if(b){$("updVer").textContent="آپ کا ورژن: "+APP_VER;b.onclick=()=>{mnClose();upCheck(true)}}}
@@ -2295,7 +2300,7 @@ function rmCard(){const el=$("rmC");if(!el)return;const t0=new Date();t0.setHour
 async function hmHadith(){rmCard();const L=await dhGet(),d0=new Date(),dn=Math.floor((d0-new Date(2026,0,1))/864e5),h=L[((dn%L.length)+L.length)%L.length],el=$("hmHd");el.innerHTML=`<span class="hdSpk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="hdCo hdC1" aria-hidden="true"></i><i class="hdCo hdC2" aria-hidden="true"></i><div class="hmAyH hdHd"><span class="hdT">فرمانِ آخری نبی ﷺ</span><small class="hdTag">✦ آج کی حدیث</small></div><div class="hdOrn" aria-hidden="true"><i></i><b>✦</b><i></i></div><p class="tr"><span class="hdQ">❝</span>${esc(h[0])}<span class="hdQ">❞</span></p><div class="hdOrn" aria-hidden="true"><i></i><b>❀</b><i></i></div><p class="hdRef">${esc(h[1])}</p><button type="button" class="btn psHm" id="hmHdPs">📤 خوبصورت پوسٹ بنا کر شیئر کریں</button>`;$("hmHdPs").onclick=()=>psHd(h)}
 async function hmAyah(){hmHadith();const el=$("hmAy");try{const k=dayIx()%AYD.length,[n,a]=AYD[k];
   const q=await quran(),kz=await kzGet(n),t=kz&&kz[trV()][a-1];if(!t){el.hidden=true;return}
-  el.dataset.n=n;el.dataset.a=a;el.innerHTML=`<div class="hmAyH"><span>✦ آج کی آیت</span><small>${esc(q.n[n-1])} · آیت ${a}</small></div><p class="ar" lang="ar" dir="rtl">${esc(q.a[n-1][a-1])}</p><p class="tr">${esc(t)}</p><div class="hmAyB"><button type="button" class="btn" data-y="pl">🎧 آیت اور ترجمہ سنیں</button><button type="button" class="btn" data-y="tf">📖 تفسیر</button></div><button type="button" class="btn psHm" data-y="ps">📤 خوبصورت پوسٹ بنا کر شیئر کریں</button>`;el.hidden=false}catch(e){el.hidden=true}}
+  el.dataset.n=n;el.dataset.a=a;el.innerHTML=`<span class="hdSpk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="hdCo hdC1" aria-hidden="true"></i><i class="hdCo hdC2" aria-hidden="true"></i><div class="hmAyH hdHd"><span class="hdT">فرمانِ باری تعالیٰ</span><small class="hdTag">✦ آج کی آیت</small></div><div class="hdOrn" aria-hidden="true"><i></i><b>✦</b><i></i></div><p class="ar ayGl" lang="ar" dir="rtl">${esc(q.a[n-1][a-1])}</p><div class="hdOrn" aria-hidden="true"><i></i><b>❀</b><i></i></div><p class="tr">${esc(t)}</p><p class="hdRef ayRf">${esc(q.n[n-1])} · آیت ${a}</p><div class="hmAyB"><button type="button" class="btn" data-y="pl">🎧 آیت اور ترجمہ سنیں</button><button type="button" class="btn" data-y="tf">📖 تفسیر</button></div><button type="button" class="btn psHm" data-y="ps">📤 خوبصورت پوسٹ بنا کر شیئر کریں</button>`;el.hidden=false}catch(e){el.hidden=true}}
 $("hmAy").onclick=e=>{const b=e.target.closest("[data-y]");if(!b)return;const n=+$("hmAy").dataset.n,a=+$("hmAy").dataset.a;if(b.dataset.y==="tf")tfOpen(n,a);else if(b.dataset.y==="ps")psOpen(n,a);else ayOpenPlay(n,a)};
 function renderHome(){
   $("hmSal").textContent=EN_ON?"Assalamu alaikum":"السلام علیکم";$("hmHi").textContent=S.settings.name||"";
@@ -2344,15 +2349,22 @@ function prCard(){const el=$("prC");if(!el||$("vHome").hidden)return;const now=n
  if(!el.dataset.ok){el.dataset.ok=1;el.innerHTML=`<div class="prTop"><div class="prRing"><svg viewBox="0 0 132 132"><defs><linearGradient id="prG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ccf8e"/><stop offset="1" stop-color="#e6c46e"/></linearGradient></defs><circle class="bg" cx="66" cy="66" r="56" fill="none" stroke-width="10"/><circle class="fg" id="prFg" cx="66" cy="66" r="56" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}"/></svg><div class="prMid"><small id="prL1"></small><b id="prL2"></b><span class="prCd" id="prCd"></span><small>باقی</small></div></div><div class="prInfo"><h3>🕌 نماز کے اوقات</h3><div class="prNow" id="prNow"></div><div class="prBar"><i id="prBar"></i></div><div class="prLoc" id="prLoc"></div></div></div><div class="prList" id="prList"></div>`}
  $("prFg").style.strokeDashoffset=(C*(1-frac)).toFixed(1);$("prL1").textContent="اگلی نماز";$("prL2").textContent=nx[1];$("prCd").textContent=`${hh}:${z(mm)}:${z(ss)}`;$("prBar").style.width=(frac*100).toFixed(1)+"%";
  const cn=P5.find(p=>p[0]===cur);$("prNow").innerHTML=(cn?`ابھی <b>${cn[1]}</b> کا وقت ہے${ib[cur]?" ✓ ادا ہو گئی":""}<br>`:`ابھی کسی نماز کا وقت نہیں (مکروہ / درمیانی وقت)<br>`)+`<b>${nx[1]}</b> ${fmtT(tNx%1440)} پر، ${hh?num(hh)+" گھنٹے ":""}${num(mm)} منٹ بعد`;
- try{const L=myLoc();$("prLoc").textContent="📍 "+(L.name||L.city||"آپ کا مقام")}catch(e){$("prLoc").textContent=""}
+ try{const L=myLoc();$("prLoc").textContent="📍 "+(L.name||L.city||"آپ کا مقام")+(S.settings.loc&&S.settings.loc.lat?" (لوکیشن سے) ↻":" · لوکیشن لگائیں ↻")}catch(e){$("prLoc").textContent=""}
  const key=cur+nx[0]+P5.map(p=>ib[p[0]]?1:0).join("")+Math.floor(mins);if($("prList").dataset.k!==key){$("prList").dataset.k=key;
   $("prList").innerHTML=P.map(p=>{const t=pt[p[0]],c=[p[0]===nx[0]?"nx":"",p[0]===cur?"cur":"",t<mins&&p[0]!==cur&&ni>=0?"past":"",ib[p[0]]?"ok":""].join(" ");return `<div class="${c}"><svg viewBox="0 0 24 24">${PIC[p[0]]}</svg>${p[1]}<b>${fmtT(t)}</b></div>`}).join("")}}
 setInterval(()=>{try{prCard();rmTick()}catch(e){}},1000);
+$("tlwGo").onclick=()=>{const ls=S.settings.lastRead;openRead("q")};
 $("hmPr").onclick=()=>$("prC").scrollIntoView({behavior:"smooth",block:"center"});
 setInterval(()=>{try{homeLive()}catch(e){}},30000);
 function ptUI(){const c=S.settings.loc&&S.settings.loc.lat?"gps":(S.settings.city||"karachi");$("ptCity").innerHTML=Object.entries(CITIES).map(([k,v])=>`<option value="${k}"${k===c?" selected":""}>${v[0]}</option>`).join("")+(c==="gps"?`<option value="gps" selected>میرا مقام</option>`:"");const p=prayTimes(new Date());$("ptNow").textContent="آج: فجر "+fmtT(p.fajr)+" · ظہر "+fmtT(p.zuhr)+" · عصر "+fmtT(p.asr)+" · مغرب "+fmtT(p.maghrib)+" · عشاء "+fmtT(p.isha)}
 $("ptCity").onchange=e=>{if(e.target.value==="gps")return;S.settings.city=e.target.value;delete S.settings.loc;persist();ptUI();homeLive()};
-$("ptGps").onclick=()=>{if(!navigator.geolocation)return;$("ptNow").textContent="مقام معلوم ہو رہا ہے…";navigator.geolocation.getCurrentPosition(p=>{S.settings.loc={lat:+p.coords.latitude.toFixed(3),lng:+p.coords.longitude.toFixed(3),name:"میرا مقام"};persist();ptUI();homeLive()},()=>{ptUI()},{timeout:15000})};
+function locName(la,ln){let b=null,bd=1e9;for(const v of Object.values(CITIES)){const d=Math.hypot(la-v[1],(ln-v[2])*Math.cos(la*Math.PI/180))*111;if(d<bd){bd=d;b=v[0]}}return bd<45?b:"آپ کی لوکیشن"}
+function locAuto(force){if(!navigator.geolocation||(!force&&S.settings.locOff))return;if(force)try{$("prLoc").textContent="📍 لوکیشن معلوم ہو رہی ہے…"}catch(e){}
+ navigator.geolocation.getCurrentPosition(p=>{const la=+p.coords.latitude.toFixed(3),ln=+p.coords.longitude.toFixed(3);S.settings.loc={lat:la,lng:ln,name:locName(la,ln),t:Date.now()};delete S.settings.locOff;persist();try{ptUI()}catch(e){}try{homeLive();prCard()}catch(e){}},
+  e=>{if(e&&e.code===1&&!force){S.settings.locOff=1;persist()}try{prCard()}catch(x){}},{timeout:20000,maximumAge:3*3600e3,enableHighAccuracy:false})}
+setTimeout(()=>locAuto(false),1500);
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="prLoc")locAuto(true)});
+$("ptGps").onclick=()=>{$("ptNow").textContent="مقام معلوم ہو رہا ہے…";locAuto(true)};
 /* ---------- prayer times (Karachi method, Hanafi Asr), offline ---------- */
 const CITIES={karachi:["کراچی",24.8607,67.0011],lahore:["لاہور",31.5204,74.3587],islamabad:["اسلام آباد",33.6844,73.0479],rawalpindi:["راولپنڈی",33.5651,73.0169],faisalabad:["فیصل آباد",31.4504,73.1350],multan:["ملتان",30.1575,71.5249],hyderabad:["حیدرآباد",25.3960,68.3578],peshawar:["پشاور",34.0151,71.5249],quetta:["کوئٹہ",30.1798,66.9750],sialkot:["سیالکوٹ",32.4945,74.5229],gujranwala:["گوجرانوالہ",32.1877,74.1945],madina:["مدینہ منورہ",24.4672,39.6111],makkah:["مکہ مکرمہ",21.4225,39.8262]};
 function myLoc(){const c=S.settings.loc;if(c&&c.lat)return c;const k=CITIES[S.settings.city||"karachi"]||CITIES.karachi;return {lat:k[1],lng:k[2],name:k[0]}}
