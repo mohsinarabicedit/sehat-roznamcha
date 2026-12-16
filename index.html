@@ -706,6 +706,13 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .offC{border:1px dashed rgba(60,207,142,.45)}.offT b{display:block;color:#7fe0b0;font-size:15px}.offT small{display:block;color:var(--mut);font-size:12px;line-height:1.8}
 .offBar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin:8px 0;overflow:hidden}.offBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ccf8e,#e6c46e);transition:width .3s}.offC .btn{width:100%}
 .hzPg{display:flex;flex-direction:column;gap:10px}.hzPg img{width:100%;height:auto;border-radius:10px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.btn,.btn *{animation:none!important}
+.btn::before{display:none!important}.btn{box-shadow:0 0 0 1.5px rgba(255,255,255,.75),0 3px 10px rgba(0,0,0,.3)!important}.btn::after{inset:1.5px}
+.btT{background-size:100% 100%!important}
+#tlwGo,#tlwGo *{animation:revert!important}
+#tlwGo::before{display:block!important}#tlwGo{box-shadow:0 0 16px rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.35)!important;animation:none!important}
+.hdSpk,.hdCo,.spk,.hmGrid button[data-pic]::after{display:none!important}
+.hdT,.hdTag,.hdOrn b,.hdQ,.ayGl,.rmC .rmL,.huK,.nCont,.prPulse{animation:none!important}
 .msInfo{color:var(--mut);font-size:13px;margin:4px 0 10px;text-align:center}.msCont{width:100%;margin-bottom:8px}
 .jzG{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jzG button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:8px;align-items:center;text-align:start;padding:8px 10px;border-radius:14px;border:1px solid rgba(230,196,110,.3);background:linear-gradient(160deg,#16243f,#0d1628);color:var(--ink);font:inherit;cursor:pointer}
 .jzG i{grid-row:1/4;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#f3d58a,#c9a24f);color:#1a1306;font-weight:700}
@@ -1784,7 +1791,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=82;
+const APP_VER=83;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -1965,7 +1972,7 @@ async function msParas(L){const body=$("rdBody");$("rdTitle").textContent=L+" س
  body.onclick=e=>{const b=e.target.closest("[data-pg]");if(b)openRead("m:"+L+":"+b.dataset.pg)}}
 async function msShow(L,pg){const body=$("rdBody");$("rdTitle").textContent=L+" سطر والا قرآن پاک";$("rdAuto").hidden=true;
  let ix,ch,q;try{ix=await msGet(L,"idx");pg=Math.max(1,Math.min(ix.n,pg||1));[ch,q]=await Promise.all([msGet(L,"c"+Math.floor((pg-1)/20)),quran()])}catch(e){body.innerHTML='<p class="msg">صفحہ لوڈ نہیں ہو سکا۔ انٹرنیٹ چیک کریں، یا ہوم پر «📥 پوری ایپ آف لائن» سے محفوظ کر لیں۔</p>';return}
- S.settings.msp=S.settings.msp||{};S.settings.msp[L]=pg;persist();
+ S.settings.msp=S.settings.msp||{};S.settings.msp[L]=pg;S.settings.lastKey="m:"+L+":"+pg;persist();
  const rows=ch[pg]||[],sn=ix.ps[pg-1],bis="بِسۡمِ اللّٰهِ الرَّحۡمٰنِ الرَّحِيۡمِ";
  const line=r=>{if(r==="b")return `<div class="msL msB"><span>${bis}</span></div>`;if(r&&r.h)return `<div class="msL msH"><span>سُوۡرَةُ ${esc(q.n[r.h-1])}</span></div>`;if(!r||!r.length)return `<div class="msL"></div>`;
    return `<div class="msL">${r.map(w=>w[0]==="|"?`<span class="msE">${esc(w.slice(1))}</span>`:`<span>${esc(w)}</span>`).join("")}</div>`};
@@ -2016,7 +2023,7 @@ async function openRead(key){
     $("qtx").onclick=e=>{const t=e.target.closest(".tfB");if(t){if(t.classList.contains("psB"))psOpen(n,+t.dataset.a);else tfOpen(n,+t.dataset.a);return}const y=e.target.closest("[data-a]");if(y&&AYP.n)ayGo(n,+y.dataset.a)}}
     body.onclick=null;qpWire(body.querySelector(".qp"),$("rdTitle").textContent,qName(QA[qi]));qfInit(n,QA[qi][0],body.querySelector(".qp audio"));
     body.querySelector(".qp audio").addEventListener("play",()=>{if(AYP.au&&!AYP.au.paused)AYP.au.pause()});
-    {const ls=S.settings.lastS;if(ls&&ls.n===n&&ls.p)setTimeout(()=>{body.scrollTop=ls.p*(body.scrollHeight-body.clientHeight)},80);S.settings.lastS={n,t:$("rdTitle").textContent,p:ls&&ls.n===n?ls.p||0:0};persist();
+    {S.settings.lastKey="s:"+n;const ls=S.settings.lastS;if(ls&&ls.n===n&&ls.p)setTimeout(()=>{body.scrollTop=ls.p*(body.scrollHeight-body.clientHeight)},80);S.settings.lastS={n,t:$("rdTitle").textContent,p:ls&&ls.n===n?ls.p||0:0};persist();
     body.onscroll=()=>{clearTimeout(window._lsT);window._lsT=setTimeout(()=>{S.settings.lastS={n,t:$("rdTitle").textContent,p:body.scrollTop/Math.max(1,body.scrollHeight-body.clientHeight)};persist()},500)}}
     const favB=$("favB"),favSet=()=>{const on=(S.settings.fav||[]).includes(n);favB.textContent=on?"★ پسندیدہ":"☆ پسندیدہ میں ڈالیں";favB.classList.toggle("on",on)};favSet();
     favB.onclick=()=>{const f=S.settings.fav||[];S.settings.fav=f.includes(n)?f.filter(x=>x!==n):[...f,n];persist();favSet()};
@@ -2361,7 +2368,7 @@ function homeLive(){
   let h="";if(due)h+=row(due[0],due[1]+" کی نماز",fmtT(pt[due[0]]));if(wz)h+=row(wz[0],wz[1],"پڑھنے کے لیے دبائیں",wz[2]);
   $("hmNow").innerHTML=h?`<div class="nwH">ابھی کا کام</div>${h}`:`<div class="nwH">الحمد للہ</div><div class="msg">آج کی نمازیں اور وظائف پورے ہو گئے۔ اللہ قبول فرمائے۔</div>`;
   const ls=S.settings.lastS;
-  $("hmCont").innerHTML=ls?`<button type="button" class="card nCont" data-read="s:${ls.n}"><span class="ci">${ico("quran")}</span><span class="ct"><b>${esc(ls.t||"")}</b><small>جہاں چھوڑا تھا وہیں سے پڑھیں</small><i><em style="width:${Math.round((ls.p||0)*100)}%"></em></i></span></button>`:`<button type="button" class="card nCont" data-read="q"><span class="ci">${ico("quran")}</span><span class="ct"><b>قرآن پاک</b><small>تلاوت شروع کریں</small></span></button>`;
+  $("hmCont").innerHTML="";if(0)$("hmCont").innerHTML=ls?`<button type="button" class="card nCont" data-read="s:${ls.n}"><span class="ci">${ico("quran")}</span><span class="ct"><b>${esc(ls.t||"")}</b><small>جہاں چھوڑا تھا وہیں سے پڑھیں</small><i><em style="width:${Math.round((ls.p||0)*100)}%"></em></i></span></button>`:`<button type="button" class="card nCont" data-read="q"><span class="ci">${ico("quran")}</span><span class="ct"><b>قرآن پاک</b><small>تلاوت شروع کریں</small></span></button>`;
 }
 $("hmNow").onclick=e=>{const rd=e.target.closest("[data-read]");if(rd){openRead(rd.dataset.read);return}const b=e.target.closest("[data-ib]");if(!b)return;const id=b.dataset.ib;editDay(todayKey(),d=>{d.ib=d.ib||{};d.ib[id]=!d.ib[id]});homeLive()};
 $("hmCont").onclick=e=>{const b=e.target.closest("[data-read]");if(b)openRead(b.dataset.read)};
@@ -2383,7 +2390,7 @@ setInterval(()=>{try{prCard();rmTick()}catch(e){}},1000);
 function btWrap(b){if(b.childNodes.length===1&&b.firstChild.className==="btT")return;if(!b.textContent.trim())return;const sp=document.createElement("span");sp.className="btT";while(b.firstChild)sp.appendChild(b.firstChild);b.appendChild(sp)}
 document.querySelectorAll(".btn").forEach(btWrap);
 new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(t.nodeType===1&&t.classList.contains("btn")){btWrap(t);continue}for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.classList.contains("btn"))btWrap(n);else if(n.firstElementChild)n.querySelectorAll(".btn").forEach(btWrap)}}}).observe(document.body,{childList:true,subtree:true});
-$("tlwGo").onclick=()=>{const ls=S.settings.lastRead;openRead("q")};
+$("tlwGo").onclick=()=>{const k=S.settings.lastKey,ls=S.settings.lastS;openRead(k||(ls&&ls.n?"s:"+ls.n:"q"))};
 $("hmPr").onclick=()=>$("prC").scrollIntoView({behavior:"smooth",block:"center"});
 setInterval(()=>{try{homeLive()}catch(e){}},30000);
 function ptUI(){const c=S.settings.loc&&S.settings.loc.lat?"gps":(S.settings.city||"karachi");$("ptCity").innerHTML=Object.entries(CITIES).map(([k,v])=>`<option value="${k}"${k===c?" selected":""}>${v[0]}</option>`).join("")+(c==="gps"?`<option value="gps" selected>میرا مقام</option>`:"");const p=prayTimes(new Date());$("ptNow").textContent="آج: فجر "+fmtT(p.fajr)+" · ظہر "+fmtT(p.zuhr)+" · عصر "+fmtT(p.asr)+" · مغرب "+fmtT(p.maghrib)+" · عشاء "+fmtT(p.isha)}
@@ -2395,10 +2402,6 @@ function locAuto(force){if(!navigator.geolocation||(!force&&S.settings.locOff))r
 setTimeout(()=>locAuto(false),1500);
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="prLoc")locAuto(true)});
 $("ptGps").onclick=()=>{$("ptNow").textContent="مقام معلوم ہو رہا ہے…";locAuto(true)};
-{const st=document.createElement("style");st.textContent=".anOff,.anOff *,.anOff *::before,.anOff *::after,html.scl *,html.scl *::before,html.scl *::after{animation-play-state:paused!important}";document.head.appendChild(st);
- const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("anOff",!e.isIntersecting)),{rootMargin:"80px"});
- const watch=()=>document.querySelectorAll(".card,.hero,.nh,.tlwBtn,section > header").forEach(el=>{if(!el.__io){el.__io=1;io.observe(el)}});watch();setTimeout(watch,3000);
- let sT=0;addEventListener("scroll",()=>{document.documentElement.classList.add("scl");clearTimeout(sT);sT=setTimeout(()=>document.documentElement.classList.remove("scl"),180)},{passive:true,capture:true})}
 /* ---------- prayer times (Karachi method, Hanafi Asr), offline ---------- */
 const CITIES={karachi:["کراچی",24.8607,67.0011],lahore:["لاہور",31.5204,74.3587],islamabad:["اسلام آباد",33.6844,73.0479],rawalpindi:["راولپنڈی",33.5651,73.0169],faisalabad:["فیصل آباد",31.4504,73.1350],multan:["ملتان",30.1575,71.5249],hyderabad:["حیدرآباد",25.3960,68.3578],peshawar:["پشاور",34.0151,71.5249],quetta:["کوئٹہ",30.1798,66.9750],sialkot:["سیالکوٹ",32.4945,74.5229],gujranwala:["گوجرانوالہ",32.1877,74.1945],madina:["مدینہ منورہ",24.4672,39.6111],makkah:["مکہ مکرمہ",21.4225,39.8262]};
 function myLoc(){const c=S.settings.loc;if(c&&c.lat)return c;const k=CITIES[S.settings.city||"karachi"]||CITIES.karachi;return {lat:k[1],lng:k[2],name:k[0]}}
