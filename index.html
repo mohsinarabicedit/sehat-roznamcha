@@ -33,7 +33,13 @@ html[lang=en] .tabs button{font-size:11.5px!important}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;background:var(--card);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 .tabs button{padding:0 1px!important;font-size:13px!important}
 .tabs button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer}
-.tabs button[aria-pressed=true],.btn.pri{background:var(--tl);color:var(--card);border-color:var(--tl)}
+.tabs button[aria-pressed=true]{background:var(--tl);color:var(--card);border-color:var(--tl)}
+.btn{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:999px;font-weight:700;background:transparent;color:#cfe9a8;box-shadow:0 0 12px rgba(255,255,255,.14),0 3px 10px rgba(0,0,0,.3);animation:tlwG 3s ease-in-out infinite}
+.btT{background:linear-gradient(90deg,#e6c46e,#3ccf8e,#e6c46e,#3ccf8e) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:tlwTx 4s linear infinite;padding:2px 0}
+.btn::before{content:"";position:absolute;left:50%;top:50%;width:max(140%,120px);aspect-ratio:1;translate:-50% -50%;background:conic-gradient(from 0deg,#fff,rgba(255,255,255,.85) 10%,rgba(255,255,255,.08) 35%,rgba(255,255,255,.04) 65%,rgba(255,255,255,.6) 90%,#fff);animation:tlwSpin 4s linear infinite;z-index:-2;pointer-events:none}
+.btn::after{content:"";position:absolute;inset:1.5px;border-radius:999px;background:linear-gradient(160deg,#16243f,#0d1628);z-index:-1;pointer-events:none}
+.btn.pri::after,.btn.on::after{background:linear-gradient(160deg,#1d3a3a,#12253a)}.btn.pri{box-shadow:0 0 20px rgba(255,255,255,.25),0 3px 10px rgba(0,0,0,.3)}
+.btn:disabled{opacity:.5}
 .tabs{box-shadow:0 -4px 16px rgba(60,20,28,.07)}
 .tabs button{border:0!important;background:transparent!important;color:var(--mut)!important;min-height:46px!important;border-radius:12px!important;font-size:12.5px!important}
 .tabs button[aria-pressed=true]{background:var(--tlbg)!important;color:var(--tl)!important;font-weight:600}
@@ -274,7 +280,7 @@ textarea{min-height:70px;resize:vertical}
 .tj-f{color:#a5d65a}.tj-c{color:#d08cf2}.tj-w{color:#b49cff}.tj-u,.tj-d,.tj-b{color:#9aa3b5}
 .tjLeg{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12.5px;margin:0 0 10px;padding:10px 12px;border-radius:14px;background:var(--tlbg);border:1px solid var(--ln)}
 .tjLeg span{display:flex;align-items:center;gap:6px}.tjLeg i{width:12px;height:12px;border-radius:4px;flex:0 0 auto}
-.rdBar .btn.on{background:var(--tl);color:#0a0f1d;border-color:var(--tl)}
+
 /* ---- recitation practice ---- */
 #tlw{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 0%,rgba(230,196,110,.12),transparent 55%),linear-gradient(180deg,#0e1a3a,#0a0f1d)}
 #tlw[hidden]{display:none}
@@ -568,7 +574,7 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .diBox{border:1px solid var(--ln);border-radius:14px;padding:10px;margin:4px 0 10px;background:var(--card)}
 .diBox h4{margin:0 0 8px;font-size:15px;color:var(--am)}
 .diBox .rdBar{margin-bottom:6px}
-.btn.on{border-color:var(--am);color:var(--am)}
+
 #ayP{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:6px;padding:8px;margin:8px -4px 0;background:var(--tlbg);border:1px solid var(--ln);border-radius:14px;box-shadow:0 -6px 18px rgba(0,0,0,.35)}
 #ayP[hidden]{display:none}
 #ayP .btn{min-height:42px;padding:0 12px;flex:0 0 auto}
@@ -777,7 +783,7 @@ body.mnOn #mn .mnI,body.mnOn #mn .mnG{animation:mnIn .45s cubic-bezier(.2,.8,.2,
 .hmQk .hi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--tl);border:1.5px solid rgba(230,196,110,.55);background:radial-gradient(circle at 50% 30%,#24305a,#121a30)}.hmQk .hi svg{width:21px;height:21px}
 .hmQk b{font-size:12.5px;font-weight:600;color:var(--tl);line-height:1.5;text-align:center}
 #upBar span{flex:1;line-height:1.6;font-size:14.5px}
-#upBar .btn{flex:0 0 auto;background:var(--gr);color:#06170f;border:0;font-weight:700}
+#upBar .btn{flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -1773,7 +1779,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=78;
+const APP_VER=79;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2359,6 +2365,9 @@ function prCard(){const el=$("prC");if(!el||$("vHome").hidden)return;const now=n
  const key=cur+nx[0]+P5.map(p=>ib[p[0]]?1:0).join("")+Math.floor(mins);if($("prList").dataset.k!==key){$("prList").dataset.k=key;
   $("prList").innerHTML=P.map(p=>{const t=pt[p[0]],c=[p[0]===nx[0]?"nx":"",p[0]===cur?"cur":"",t<mins&&p[0]!==cur&&ni>=0?"past":"",ib[p[0]]?"ok":""].join(" ");return `<div class="${c}"><svg viewBox="0 0 24 24">${PIC[p[0]]}</svg>${p[1]}<b>${fmtT(t)}</b></div>`}).join("")}}
 setInterval(()=>{try{prCard();rmTick()}catch(e){}},1000);
+function btWrap(b){if(b.childNodes.length===1&&b.firstChild.className==="btT")return;if(!b.textContent.trim())return;const sp=document.createElement("span");sp.className="btT";while(b.firstChild)sp.appendChild(b.firstChild);b.appendChild(sp)}
+document.querySelectorAll(".btn").forEach(btWrap);
+new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(t.nodeType!==1)continue;if(t.classList.contains("btn"))btWrap(t);else if(t.querySelectorAll)t.querySelectorAll(".btn").forEach(btWrap)}}).observe(document.body,{childList:true,subtree:true});
 $("tlwGo").onclick=()=>{const ls=S.settings.lastRead;openRead("q")};
 $("hmPr").onclick=()=>$("prC").scrollIntoView({behavior:"smooth",block:"center"});
 setInterval(()=>{try{homeLive()}catch(e){}},30000);
