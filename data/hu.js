@@ -54,8 +54,21 @@ function draw(){const L=HUD[M],st=L[I];const stg=G("huStage");stg.innerHTML=scen
 function setPl(p){PL=p;G("huPlay").textContent=p?"⏸":"▶";const s=G("huStage").querySelector("svg");if(s){try{p?s.unpauseAnimations():s.pauseAnimations()}catch(e){}}}
 function tick(){if(G("vHu").hidden){return}if(!PL)return;const L=HUD[M],d=L[I].d;T+=.1;const b=G("huBars").children[I];if(b)b.firstChild.style.width=Math.min(100,T/d*100)+"%";if(T>=d){if(I<L.length-1){I++;draw()}else setPl(false)}}
 function go(i){const L=HUD[M];I=Math.max(0,Math.min(L.length-1,i));PL=true;draw()}
-window.huOpen=function(m){M=m==="h"?"h":"u";I=0;PL=true;for(const b of G("huSeg").children)b.setAttribute("aria-pressed",String(b.dataset.m===M));draw();if(!tm)tm=setInterval(tick,100)};
+window.huOpen=function(m){M=m==="h"?"h":"u";I=0;PL=VW==="v";for(const b of G("huSeg").children)b.setAttribute("aria-pressed",String(b.dataset.m===M));draw();if(VW==="b"){setPl(false);book()}if(!tm)tm=setInterval(tick,100)};
 window.huMode=()=>M;
+let VW="v",BK=null;
+async function book(){const el=G("huBook");if(!BK){el.innerHTML='<p class="huSrc">کتاب کھل رہی ہے…</p>';try{BK=await (await fetch("data/hu-book.json")).json()}catch(e){el.innerHTML='<p class="huSrc">کتاب لوڈ نہیں ہو سکی۔ انٹرنیٹ چیک کریں یا ہوم پر «📥 پوری ایپ آف لائن» سے محفوظ کر لیں۔</p>';return}}
+ const C=BK[M],cls={h:"h4",p:"p",a:"p",t:"p"};
+ el.innerHTML=`<div class="hbTop"><b>📖 ${M==="h"?"حج":"عمرہ"} کا مکمل طریقہ</b><span><button type="button" class="btn" data-hbz="-1" aria-label="لکھائی چھوٹی">−</button> <button type="button" class="btn" data-hbz="1" aria-label="لکھائی بڑی">+</button></span></div>
+ <div class="hbToc">${C.map((c,i)=>`<button type="button" data-hbc="${i}"><i>${i+1}</i>${E(c.t)}</button>`).join("")}</div>
+ ${C.map((c,i)=>`<section class="hbCh" id="hbc${i}"><h3><i>${i+1}</i>${E(c.t)}</h3>${c.b.map(([t,x])=>t==="h"?`<h4>${E(x)}</h4>`:`<p${t==="a"?' class="ar" lang="ar" dir="rtl"':t==="t"?' class="tr"':""}>${E(x)}</p>`).join("")}</section>`).join("")}
+ <p class="huSrc">ماخوذ: رفیق الحرمین۔ مزید تفصیل کے لیے کتاب کا مطالعہ کریں۔</p><button type="button" class="btn hbUp" data-hbup="1">⬆ فہرست پر واپس</button>`;
+ const z=+(localStorage.getItem("hbz")||15.5);el.style.setProperty("--hbs",z+"px")}
+function setVw(v){VW=v;for(const b of G("huVw").children)b.setAttribute("aria-pressed",String(b.dataset.vw===v));G("huVid").hidden=v!=="v";G("huBook").hidden=v!=="b";if(v==="b"){setPl(false);book()}else setPl(true)}
+window.huView=setVw;
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#vHu [data-vw],#vHu [data-hbc],#vHu [data-hbz],#vHu [data-hbup]");if(!t)return;
+ if(t.dataset.vw)setVw(t.dataset.vw);else if(t.dataset.hbc)G("hbc"+t.dataset.hbc).scrollIntoView({behavior:"smooth"});else if(t.dataset.hbup)G("huVw").scrollIntoView({behavior:"smooth"});
+ else{let z=+(localStorage.getItem("hbz")||15.5)+(+t.dataset.hbz);z=Math.max(12,Math.min(24,z));localStorage.setItem("hbz",z);G("huBook").style.setProperty("--hbs",z+"px")}});
 window.huStop=()=>{setPl(false)};
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#vHu [data-i],#vHu [data-m],#huPlay,#huPrev,#huNext");if(!t)return;
  if(t.id==="huPlay")setPl(!PL);else if(t.id==="huNext")go(I+1);else if(t.id==="huPrev")go(I-1);else if(t.dataset.m){if(window.huSwitch)window.huSwitch(t.dataset.m);huOpen(t.dataset.m)}else go(+t.dataset.i)});

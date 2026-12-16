@@ -698,6 +698,17 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .msSp{padding:30px 22px;background:radial-gradient(circle at 50% 50%,#fffaf0,#f3e6c2)}.msSp .msL{justify-content:center;gap:.35em}
 .msH{justify-content:center;border:1.5px solid #b8913f;border-radius:6px;background:linear-gradient(90deg,#efe0b5,#fbf3dc,#efe0b5);margin:2px 0;color:#5b3c06}.msB{justify-content:center}
 .msFt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;color:var(--mut);font-size:13px}.msFt input{width:110px}
+.huVw{margin-top:8px}.huVw button{font-size:14px}
+.hbTop{display:flex;gap:6px;justify-content:space-between;align-items:center;margin:10px 0 6px}.hbTop b{color:var(--tl);font-size:15px}.hbTop .btn{min-width:44px}
+.hbToc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}.hbToc button{text-align:start;border-radius:10px;padding:6px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--ink);font:inherit;font-size:12.5px;line-height:1.6}
+.hbToc button i{font-style:normal;color:var(--tl);margin-inline-end:4px}
+.hbCh{border-top:1px solid rgba(230,196,110,.3);padding-top:10px;margin-top:14px;scroll-margin-top:70px}
+.hbCh h3{color:var(--tl);font-size:19px;margin:0 0 8px;display:flex;gap:8px;align-items:center}.hbCh h3 i{font-style:normal;background:rgba(230,196,110,.18);border-radius:50%;min-width:30px;height:30px;display:inline-grid;place-items:center;font-size:13px}
+.hbCh h4{color:#ffd36b;font-size:var(--hbs,15.5px);margin:12px 0 4px}
+.hbCh p{font-family:"Noori","Noto Nastaliq Urdu",serif;font-size:var(--hbs,15.5px);line-height:2.3;color:var(--ink);margin:0 0 8px;text-align:justify}
+.hbCh p.ar{font-family:"Arabic Naskh",serif;font-size:calc(var(--hbs,15.5px) + 5px);line-height:2.2;color:var(--tl);text-align:center;background:rgba(230,196,110,.07);border-radius:10px;padding:6px 10px;border-inline-start:3px solid var(--tl)}
+.hbCh p.tr{color:var(--mut);font-size:calc(var(--hbs,15.5px) - 1.5px);text-align:center}
+.hbUp{display:block;margin:16px auto 0}
 #bkT{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:rgba(20,26,40,.95);color:#fff;font-size:13px;padding:9px 18px;border-radius:22px;opacity:0;pointer-events:none;transition:.25s;z-index:99999;border:1px solid rgba(230,196,110,.4)}#bkT.on{opacity:1;transform:translate(-50%,0)}
 #psSh{position:fixed;inset:0;z-index:45;background:rgba(5,8,16,.8);display:flex;align-items:flex-end;justify-content:center}#psSh[hidden]{display:none}
 #psSh .sh{width:min(520px,100%);max-height:96vh;overflow:auto;background:var(--bg);border:1px solid var(--ln);border-radius:20px 20px 0 0;padding:12px 14px 22px;animation:hmUp .35s ease-out both}
@@ -1013,6 +1024,8 @@ body.mnOn #mn .mnI,body.mnOn #mn .mnG{animation:mnIn .45s cubic-bezier(.2,.8,.2,
 <section id="vHu" hidden>
   <div class="card huC"><h2 class="tsH">🕋 حج و عمرہ کا طریقہ</h2>
   <div class="seg" id="huSeg"><button type="button" data-m="u" aria-pressed="true">عمرہ</button><button type="button" data-m="h" aria-pressed="false">حج</button></div>
+  <div class="seg huVw" id="huVw"><button type="button" data-vw="v" aria-pressed="true">🎬 ویڈیو</button><button type="button" data-vw="b" aria-pressed="false">📖 مکمل کتاب</button></div>
+  <div id="huVid">
   <div class="huStage" id="huStage"></div>
   <div class="huBars" id="huBars"></div>
   <div class="huCtl"><button type="button" class="btn" id="huNext" aria-label="اگلا">⏭</button><button type="button" class="btn huPl" id="huPlay" aria-label="چلائیں یا روکیں">⏸</button><button type="button" class="btn" id="huPrev" aria-label="پچھلا">⏮</button></div>
@@ -1020,6 +1033,8 @@ body.mnOn #mn .mnI,body.mnOn #mn .mnG{animation:mnIn .45s cubic-bezier(.2,.8,.2,
   <ul class="huPts" id="huPts"></ul>
   <div class="huDua" id="huDua" hidden></div>
   <div class="huList" id="huList"></div>
+  </div>
+  <div id="huBook" hidden></div>
   <p class="huSrc">ماخوذ: رفیق الحرمین (حنفی طریقہ)۔ تفصیل کے لیے کتاب کا مطالعہ کریں اور مسئلہ پوچھ لیں۔</p></div>
 </section>
 <section id="vIb2" hidden>
@@ -1424,7 +1439,7 @@ function navTab(v,old,g){if(!NAVR&&CURV===v&&old&&old!==g&&Date.now()-SHOWT>400)
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hu]");if(!b)return;navH("hu");show("hu");scrollTo(0,0);huOpen(b.dataset.hu)});
 window.huSwitch=m=>navTab("hu",window.huMode&&huMode(),m);
 const OFFL=["img/bg/cloud1.webp", "img/bg/cloud2.webp", "img/bg/desert1.webp", "img/bg/desert2.webp", "img/bg/earth1.webp", "img/bg/earth2.webp", "img/bg/earth3.webp", "img/bg/flower1.webp", "img/bg/gold1.webp", "img/bg/jannah1.webp", "img/bg/jannah2.webp", "img/bg/kaaba1.webp", "img/bg/kaaba2.webp", "img/bg/light1.webp", "img/bg/light2.webp", "img/bg/light3.webp", "img/bg/madina1.webp", "img/bg/madina2.webp", "img/bg/p_dates.webp", "img/bg/p_dunes.webp", "img/bg/p_garden.webp", "img/bg/p_lake.webp", "img/bg/p_lantern.webp", "img/bg/p_masjid.webp", "img/bg/p_rays.webp", "img/bg/p_rehal.webp", "img/bg/p_rug.webp", "img/bg/p_tasbih.webp", "img/bg/sea1.webp", "img/bg/sea2.webp", "img/bg/sky1.webp", "img/bg/sky2.webp", "img/bg/sky3.webp", "img/dome.png", "img/dome.webp", "img/ex/birddog.jpg", "img/ex/bridge.jpg", "img/ex/deadbug.jpg", "img/ex/plank.jpg", "img/ex/squat.jpg", "img/ex/walk.jpg", "img/ex/wallpush.jpg", "img/ex/wind.jpg", "img/hero.jpg", "img/madina.jpg", "img/mishkat-logo.webp", "img/mk/badi.webp", "img/mk/beri.webp", "img/mk/dryfruit.webp", "img/mk/ghee.webp", "img/mk/shilajit-honey.webp", "img/mk/shilajit.webp", "img/pt/p1.webp", "img/pt/p2.webp", "img/pt/p3.webp", "img/pt/p4.webp", "img/pt/p5.webp", "img/pt/p6.webp", "img/pt/p7.webp", "img/pt/p8.webp", "img/pt/p9.webp", "img/splash.jpg", "img/t/cal.webp", "img/t/drd.webp", "img/t/dua.webp", "img/t/hadith.webp", "img/t/hizb.webp", "img/t/ib2.webp", "img/t/ibadat.webp", "img/t/kh.webp", "img/t/qb.webp", "img/t/quran.webp", "img/t/record.webp", "img/t/rep.webp", "img/t/ts.webp", "data/dh.json", "data/di-audio.json", "data/hd.json", "data/hu-data.js", "data/hu.js", "quran.json", "index.html", "./"];
-async function offRun(){const b=$("offB"),P=$("offP"),S2=$("offS");b.disabled=true;const all=OFFL.slice();for(let n=1;n<=114;n++)all.push("tf/"+n+".json","kz/"+n+".json","tj/"+n+".json");all.push("mushaf/15/idx.json","mushaf/16/idx.json");for(let c=0;c<31;c++)all.push("mushaf/15/c"+c+".json");for(let c=0;c<28;c++)all.push("mushaf/16/c"+c+".json");
+async function offRun(){const b=$("offB"),P=$("offP"),S2=$("offS");b.disabled=true;const all=OFFL.slice();for(let n=1;n<=114;n++)all.push("tf/"+n+".json","kz/"+n+".json","tj/"+n+".json");all.push("data/hu-book.json","mushaf/15/idx.json","mushaf/16/idx.json");for(let c=0;c<31;c++)all.push("mushaf/15/c"+c+".json");for(let c=0;c<28;c++)all.push("mushaf/16/c"+c+".json");
  const c=await caches.open("sehat-offline");let done=0,bad=0;const q=all.slice();
  async function w(){while(q.length){const u=q.shift();try{const r=await fetch(u,{cache:"no-cache"});if(r.ok)await c.put(u,r);else bad++}catch(e){bad++}done++;P.style.width=Math.round(done/all.length*100)+"%";b.textContent=`محفوظ ہو رہا ہے… ${Math.round(done/all.length*100)}%`}}
  await Promise.all([w(),w(),w(),w(),w(),w()]);
@@ -1747,7 +1762,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=72;
+const APP_VER=73;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -1910,7 +1925,7 @@ async function upDo(){$("upGo").textContent="اپڈیٹ ہو رہا ہے…";$("
   try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=="sehat-audio").map(k=>caches.delete(k)))}catch(e){}
   location.reload()}
 function upNews(){try{const seen=+localStorage.getItem("sehat-ver")||0;localStorage.setItem("sehat-ver",String(APP_VER));if(seen>=APP_VER||(!seen&&!localStorage.getItem(KEY)))return;
-  $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: قرآن پاک میں 15 سطر اور 16 سطر والا مصحف، حج و عمرہ کا مکمل طریقہ (ہوم پر نیچے)، پوری ایپ آف لائن محفوظ کرنے کا بٹن";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
+  $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: حج و عمرہ کی مکمل کتاب (📖 بٹن)، قرآن پاک میں 15 اور 16 سطر والا مصحف، پوری ایپ آف لائن";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
 let upLast=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-upLast>15*60e3){upLast=Date.now();upCheck()}});
 setTimeout(()=>{upNews();upLast=Date.now();upCheck()},2500);
 {const b=$("updMn");if(b){$("updVer").textContent="آپ کا ورژن: "+APP_VER;b.onclick=()=>{mnClose();upCheck(true)}}}
