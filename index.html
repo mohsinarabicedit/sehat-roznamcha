@@ -607,8 +607,12 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .hmHd .tr{font-size:19px!important;position:relative;z-index:1}
 #hmAy .ar,#hmAy .tr,#hmAy .hmAyB,#hmAy .ayRf{position:relative;z-index:1}#hmAy .ayRf{text-align:center;color:var(--mut);font-size:12.5px;margin:-4px 0 10px}
 .ayGl{animation:ayGl 4s ease-in-out infinite}@keyframes ayGl{50%{text-shadow:0 0 14px rgba(255,220,130,.55)}}
-.tlwBtn{display:flex;justify-content:center;margin:2px 0 12px}.tlwBtn button{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 18px 8px 10px;border:1px solid rgba(230,196,110,.55);background:linear-gradient(160deg,#1c2a4a,#111a30);color:var(--tl);font:inherit;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:hdTagP 3s ease-in-out infinite}
-.tlwBtn i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#f3d58a,#c9a24f);color:#1a1306;font-style:normal;font-size:15px}
+.tlwBtn{margin:2px 0 12px}
+.tlwBtn button{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:8px 18px;border:0;background:transparent;color:#3ccf8e;font:inherit;font-size:15.5px;font-weight:700;text-shadow:0 0 10px rgba(60,207,142,.55);box-shadow:0 0 18px rgba(60,207,142,.28),0 4px 14px rgba(0,0,0,.35);isolation:isolate;animation:tlwG 3s ease-in-out infinite}
+.tlwBtn button::before{content:"";position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(from 0deg,#e6c46e,#3ccf8e,rgba(60,207,142,.1) 40%,rgba(230,196,110,.1) 60%,#e6c46e);animation:tlwSpin 4s linear infinite;z-index:-2}
+.tlwBtn button::after{content:"";position:absolute;inset:2px;border-radius:999px;background:linear-gradient(160deg,#16243f,#0d1628);z-index:-1}
+@keyframes tlwSpin{to{rotate:360deg}}@keyframes tlwG{50%{box-shadow:0 0 30px rgba(60,207,142,.5),0 4px 14px rgba(0,0,0,.35)}}
+.tlwBtn i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#7ff0bd,#2a9e6a);color:#06261a;font-style:normal;font-size:15px;box-shadow:0 0 12px rgba(60,207,142,.7)}
 .hmHd .hdRef,.hmHd .btn{position:relative;z-index:1}
 .hdHd{position:relative;z-index:1;align-items:center}
 .hdT{font-size:17px!important;font-weight:700;background:linear-gradient(90deg,#c9a24f,#fff1c2,#e6c46e,#c9a24f) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:hdShine 4s linear infinite}
@@ -1767,7 +1771,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=74;
+const APP_VER=75;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
