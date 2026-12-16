@@ -604,6 +604,8 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .hmJ{border-color:var(--gr)!important}
 #upBar{position:fixed;left:10px;right:10px;bottom:14px;z-index:60;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:#1d3a2c;border:1px solid var(--gr);box-shadow:0 10px 30px rgba(0,0,0,.5);color:var(--ink)}
 #upBar[hidden]{display:none}
+.hmHd .tr{font-size:19px!important}.hdRef{text-align:center;color:var(--mut);font-size:12.5px;margin:-6px 0 4px}
+.psWrap{aspect-ratio:4/5!important;width:min(340px,80vw)!important}
 #psSh{position:fixed;inset:0;z-index:45;background:rgba(5,8,16,.8);display:flex;align-items:flex-end;justify-content:center}#psSh[hidden]{display:none}
 #psSh .sh{width:min(520px,100%);max-height:96vh;overflow:auto;background:var(--bg);border:1px solid var(--ln);border-radius:20px 20px 0 0;padding:12px 14px 22px;animation:hmUp .35s ease-out both}
 #psSh .shTop{display:flex;gap:8px;align-items:center;margin-bottom:8px}#psSh .shTop b{flex:1;color:var(--am)}
@@ -731,6 +733,7 @@ body.mnOn #mn .mnI,body.mnOn #mn .mnG{animation:mnIn .45s cubic-bezier(.2,.8,.2,
   <div class="card nRings"><svg viewBox="0 0 120 120" class="rg" id="hmRings"></svg><div class="rl" id="hmRL"></div></div>
   <div class="card nNow" id="hmNow"></div>
   <div class="card hmAy" id="hmAy" hidden></div>
+  <div class="card hmAy hmHd" id="hmHd"></div>
   <div id="hmCont"></div>
   <div id="hmNotes"></div>
   <div class="tip nTip" id="hmTip" aria-live="polite"><span id="hmTipT"></span><small id="hmTipS"></small></div>
@@ -999,7 +1002,7 @@ body.mnOn #mn .mnI,body.mnOn #mn .mnG{animation:mnIn .45s cubic-bezier(.2,.8,.2,
   <div class="rdBody" id="rdBody"></div>
   <div id="asBar" hidden><button class="btn" id="asSlow">آہستہ</button><span id="asSp"></span><button class="btn" id="asFast">تیز</button><button class="btn" id="asStop">روکیں</button></div>
 </div>
-<div id="psSh" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="آیت کی پوسٹ"><div class="shTop"><b>📤 آیت کی پوسٹ</b><button class="btn" id="psX" aria-label="بند کریں">✕</button></div><div class="psWrap"><img id="psImg" alt="آیت کی پوسٹ"><div class="psLd" id="psLd">پوسٹ بن رہی ہے…</div></div><div class="psBtns"><button class="btn pri" id="psGo">📤 شیئر کریں (واٹس ایپ اسٹیٹس)</button><button class="btn" id="psNext">🎨 دوسرا پس منظر</button><button class="btn" id="psSave">⬇ تصویر محفوظ کریں</button></div></div></div>
+<div id="psSh" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="آیت کی پوسٹ"><div class="shTop"><b>📤 خوبصورت پوسٹ</b><button class="btn" id="psX" aria-label="بند کریں">✕</button></div><div class="psWrap"><img id="psImg" alt="آیت کی پوسٹ"><div class="psLd" id="psLd">پوسٹ بن رہی ہے…</div></div><div class="psBtns"><button class="btn pri" id="psGo">📤 شیئر کریں (واٹس ایپ اسٹیٹس)</button><button class="btn" id="psNext">🎨 دوسرا پس منظر</button><button class="btn" id="psSave">⬇ تصویر محفوظ کریں</button></div></div></div>
 <div id="tfSh" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="tfShT"><div class="shTop"><b id="tfShT"></b><button class="btn" id="tfShPlay">▶ یہاں سے سنیں</button><button class="btn" id="tfShPs">📤</button><button class="btn" id="tfShX" aria-label="بند کریں">✕</button></div><div id="tfShB"></div></div></div>
 <div id="upBar" hidden role="status"><span id="upTx">نیا اپڈیٹ آ گیا ہے</span><button class="btn" id="upGo">ابھی اپڈیٹ کریں</button><button class="btn" id="upNo" style="background:transparent;color:var(--mut);border:1px solid var(--ln);font-weight:400" aria-label="بعد میں">بعد میں</button></div>
 <div id="tlw" hidden>
@@ -1572,7 +1575,7 @@ addEventListener("popstate",()=>{if(window._tlPop){window._tlPop=0;return}if(win
 
 
 /* ===== follow-along: highlight + tick the ayah being recited (mp3quran ayah timings) ===== */
-const ayW=(i,h)=>`<span class="ay" data-a="${i+1}">${h} <span class="an">﴿${arNum(i+1)}﴾</span></span> `+(TRX&&TRX[i]!=null?`<span class="trl" data-a="${i+1}">${esc(TRX[i]||"")} <button type="button" class="tfB" data-a="${i+1}">تفسیر</button> <button type="button" class="tfB psB" data-a="${i+1}">📤 شیئر</button></span>`:"");
+const ayW=(i,h)=>`<span class="ay" data-a="${i+1}">${h} <span class="an">﴿${arNum(i+1)}﴾</span></span> `+(TRX&&TRX[i]!=null?`<span class="trl" data-a="${i+1}">${esc(TRX[i]||"")} <button type="button" class="tfB" data-a="${i+1}">تفسیر</button> ${(TRX[i]||"").length<=190?`<button type="button" class="tfB psB" data-a="${i+1}">📤 شیئر</button>`:""}</span>`:"");
 const QF_READ={alafasy:123,basit:53,husr:118,minsh:112,sds:54};
 let QF={T:null,cur:0,done:new Set(),hold:0};
 function qfMark(){const el=$("qtx");if(!el)return;el.querySelectorAll(".ay").forEach(x=>{const a=+x.dataset.a;x.classList.toggle("done",QF.done.has(a));x.classList.toggle("cur",a===QF.cur)})}
@@ -1620,7 +1623,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=65;
+const APP_VER=66;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -1689,35 +1692,62 @@ const PBG=[[/آسمان|ستار|کہکشاں|برج|سورج اور چاند/,[
  [/زمین|پہاڑ/,["earth1","earth2","earth3"]],[/صبر|مصیبت|آزما|تنگی|سختی|خوف|غم/,["desert2","desert1","light2"]],[/رسول|نبی|درود/,["madina1","madina2"]],
  [/کعبہ|حرم|حج|قبلہ|مسجد|نماز|سجد/,["kaaba1","kaaba2"]],[/رحمت|بخش|توبہ|معاف|مغفرت/,["light2","gold1","light3"]]];
 const PDEF=["gold1","light3","light2","earth3","jannah1","sky3"],APP_URL="https://mohsinarabicedit.github.io/sehat-roznamcha/";
-const PS={n:0,a:0,bgs:[],i:0,blob:null,txt:""};
+const PS={kind:"ay",n:0,a:0,hd:null,nsh:"",bgs:[],i:0,blob:null,txt:""};
 function psBgs(t){const L=[];for(const [r,b] of PBG)if(r.test(t))L.push(...b);return [...new Set([...L,...PDEF])]}
 function psLoad(src){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src})}
 function psWrap(c,t,w){const W=t.split(/\s+/),L=[];let l="";for(const x of W){const y=l?l+" "+x:x;if(c.measureText(y).width>w&&l){L.push(l);l=x}else l=y}if(l)L.push(l);return L}
-async function psDraw(){const {n,a}=PS,q=await quran(),kz=await kzGet(n),ar=q.a[n-1][a-1],tr=(kz&&kz[trV()][a-1])||"",nm=q.n[n-1];
-  try{await Promise.all(['60px "Arabic Naskh"','40px "Noori"','30px "Almarai"'].map(f=>document.fonts.load(f)))}catch(e){}
-  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
-  const bg=await psLoad("img/bg/"+PS.bgs[PS.i%PS.bgs.length]+".webp");x.drawImage(bg,0,0,W,H);
-  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(5,8,20,.55)");g.addColorStop(.3,"rgba(5,8,20,.35)");g.addColorStop(.7,"rgba(5,8,20,.45)");g.addColorStop(1,"rgba(5,8,20,.85)");x.fillStyle=g;x.fillRect(0,0,W,H);
+const HD2=[["اعمال کا دارومدار نیتوں پر ہے۔","صحیح بخاری، حدیث 1"],["تم میں سب سے بہتر وہ ہے جو قرآن سیکھے اور سکھائے۔","صحیح بخاری، حدیث 5027"],["جو مجھ پر ایک بار درود بھیجتا ہے، اللہ اس پر دس رحمتیں نازل فرماتا ہے۔","صحیح مسلم، حدیث 408"],["طاقتور وہ نہیں جو پچھاڑ دے، طاقتور وہ ہے جو غصے کے وقت خود پر قابو رکھے۔","صحیح بخاری، حدیث 6114"],["پاکیزگی آدھا ایمان ہے۔","صحیح مسلم، حدیث 223"],["اللہ کو سب سے پسندیدہ عمل وہ ہے جو ہمیشہ کیا جائے، چاہے تھوڑا ہو۔","صحیح بخاری، حدیث 6464"],["جو اللہ اور آخرت کے دن پر ایمان رکھتا ہے، وہ اچھی بات کہے یا خاموش رہے۔","صحیح بخاری، حدیث 6018"],["تم میں سے کوئی کامل مومن نہیں ہو سکتا جب تک اپنے بھائی کے لیے وہی پسند نہ کرے جو اپنے لیے پسند کرتا ہے۔","صحیح بخاری، حدیث 13"],["مسلمان وہ ہے جس کی زبان اور ہاتھ سے دوسرے مسلمان محفوظ رہیں۔","صحیح بخاری، حدیث 10"],["صدقہ مال میں کمی نہیں کرتا۔","صحیح مسلم، حدیث 2588"],["اپنے بھائی کے سامنے مسکرانا بھی صدقہ ہے۔","جامع ترمذی، حدیث 1956"],["حیا ایمان کا حصہ ہے۔","صحیح بخاری، حدیث 24"],["دین خیر خواہی کا نام ہے۔","صحیح مسلم، حدیث 55"],["آسانی پیدا کرو، مشکل میں نہ ڈالو، خوشخبری دو، نفرت نہ دلاؤ۔","صحیح بخاری، حدیث 69"],["دو نعمتیں ایسی ہیں جن کے بارے میں بہت سے لوگ دھوکے میں ہیں: صحت اور فراغت۔","صحیح بخاری، حدیث 6412"],["جو لوگوں کا شکر ادا نہیں کرتا، وہ اللہ کا شکر ادا نہیں کرتا۔","سنن ابو داود، حدیث 4811"],["اللہ تمہاری صورتوں اور مالوں کو نہیں دیکھتا، بلکہ تمہارے دلوں اور عملوں کو دیکھتا ہے۔","صحیح مسلم، حدیث 2564"],["دنیا میں ایسے رہو گویا تم مسافر ہو یا راستہ چلنے والے۔","صحیح بخاری، حدیث 6416"],["جس نے کسی نیکی کی طرف رہنمائی کی، اسے بھی اس پر عمل کرنے والے جتنا ثواب ملے گا۔","صحیح مسلم، حدیث 1893"],["کامل ایمان والا وہ ہے جس کے اخلاق سب سے اچھے ہوں۔","جامع ترمذی، حدیث 1162"],["جو رحم نہیں کرتا، اس پر رحم نہیں کیا جاتا۔","صحیح بخاری، حدیث 5997"],["اللہ کے نزدیک سب سے پسندیدہ کلمات چار ہیں: سبحان اللہ، الحمد للہ، لا الہ الا اللہ اور اللہ اکبر۔","صحیح مسلم، حدیث 2137"],["روزہ ڈھال ہے۔","صحیح بخاری، حدیث 1894"],["بندہ اپنے رب کے سب سے زیادہ قریب سجدے کی حالت میں ہوتا ہے، تو سجدے میں خوب دعا کرو۔","صحیح مسلم، حدیث 482"],["دعا عبادت ہے۔","جامع ترمذی، حدیث 3372"],["جو علم کی تلاش میں کسی راستے پر چلتا ہے، اللہ اس کے لیے جنت کا راستہ آسان فرما دیتا ہے۔","صحیح مسلم، حدیث 2699"],["غصہ نہ کرو۔","صحیح بخاری، حدیث 6116"],["جس نے فجر کی نماز پڑھی، وہ اللہ کی حفاظت میں ہے۔","صحیح مسلم، حدیث 657"],["ہر نیکی صدقہ ہے۔","صحیح بخاری، حدیث 6021"],["سچائی نیکی کی طرف لے جاتی ہے اور نیکی جنت کی طرف لے جاتی ہے۔","صحیح بخاری، حدیث 6094"]];
+const NSH=["نماز کو کبھی قضا نہ ہونے دیں، یہی کامیابی کی کنجی ہے۔","زبان کی حفاظت کیجیے، اکثر گناہ زبان ہی سے ہوتے ہیں۔","ہر کام سے پہلے اچھی نیت کر لیں، عادت بھی عبادت بن جائے گی۔","روزانہ تھوڑی سی تلاوت ضرور کریں، چاہے ایک صفحہ ہی ہو۔","کسی کا دل نہ دکھائیں، کسی کو تکلیف سے بچانا بھی نیکی ہے۔","والدین کی خدمت کو اپنی سعادت سمجھیں۔","سونے سے پہلے فکرِ مدینہ کیجیے: دن بھر کے اعمال کا جائزہ لیجیے۔","غصہ آئے تو خاموش ہو جائیں اور وضو کر لیں۔","درود پاک کی کثرت کیجیے، اس سے دل کو سکون ملتا ہے۔","وقت بہت قیمتی ہے، اسے فضول باتوں میں ضائع نہ کریں۔","سچ بولیں، چاہے بظاہر نقصان ہوتا نظر آئے۔","جو ملا ہے اس پر شکر کریں، شکر سے نعمت بڑھتی ہے۔","ہر حال میں اللہ پاک پر بھروسا رکھیں۔","نیکی چھوٹی ہو یا بڑی، کبھی نہ چھوڑیں۔","دوسروں کے عیب چھپائیں، اللہ پاک آپ کے عیب چھپائے گا۔","مسکرا کر ملنا بھی صدقہ ہے، آج کسی کو مسکرا کر ملیں۔","موت کو یاد رکھیں، یہ گناہوں سے بچاتی ہے۔","بُری صحبت سے بچیں اور نیک لوگوں کی صحبت اختیار کریں۔","کم بولیں، زیادہ سنیں، اور جب بولیں تو اچھا بولیں۔","علمِ دین سیکھنا ہر مسلمان کی ضرورت ہے۔","حلال روزی کمائیں، اسی میں برکت ہے۔","توبہ کا دروازہ کھلا ہے، آج ہی سچی توبہ کر لیں۔","فضول خرچی سے بچیں اور میانہ روی اختیار کریں۔","گھر والوں کے ساتھ نرمی اور محبت سے پیش آئیں۔","ہر کام بسم اللہ سے شروع کریں۔","نماز باجماعت کی پابندی کریں۔","دوسروں کو معاف کرنا سیکھیں، اللہ پاک معاف کرنے والوں کو پسند فرماتا ہے۔","پڑوسی کا خیال رکھیں۔","نیکی کا کام کل پر نہ ٹالیں، آج ہی کر لیں۔","دعا میں دوسروں کو بھی یاد رکھیں۔"];
+const dayIx=()=>{const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)};
+async function psDraw(){const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  let ar="",tr="",ref="",badge;
+  if(PS.kind==="hd"){[tr,ref]=PS.hd;badge="فرمانِ آخری نبی ﷺ"}
+  else{const q=await quran(),kz=await kzGet(PS.n);ar=q.a[PS.n-1][PS.a-1];tr=(kz&&kz[trV()][PS.a-1])||"";ref=`سورۃ ${q.n[PS.n-1]}، آیت ${PS.a} · ترجمہ ${DITR[trV()][0]}`;badge="فرمانِ باری تعالیٰ"}
+  try{await Promise.all(['60px "Arabic Naskh"','40px "Noori"','800 60px "Almarai"'].map(f=>document.fonts.load(f)))}catch(e){}
+  const BR="#5b4636",DK="#3a2c22",CR="#f6f0e6";
+  /* background: the topic picture, soft and pale on top, clear at the bottom (like the reference) */
+  const bg=await psLoad("img/bg/"+PS.bgs[PS.i%PS.bgs.length]+".webp");const s=Math.max(W/bg.width,H/bg.height),bw=bg.width*s,bh=bg.height*s;
+  x.filter="blur(3px) saturate(.8)";x.drawImage(bg,(W-bw)/2,H-bh,bw,bh);x.filter="none";
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(240,233,222,.96)");g.addColorStop(.55,"rgba(240,233,222,.82)");g.addColorStop(.8,"rgba(240,233,222,.45)");g.addColorStop(1,"rgba(240,233,222,.12)");x.fillStyle=g;x.fillRect(0,0,W,H);
   x.direction="rtl";x.textAlign="center";x.textBaseline="middle";
-  /* fit: shrink until the ayah + translation fit the panel */
-  const PW=900,top=420,maxH=1080;let as,us,AL,UL,ah,uh,tr2=tr;
-  const fit=()=>{as=84;us=54;for(;;){x.font=`${as}px "Arabic Naskh"`;AL=psWrap(x,ar,PW-60);x.font=`${us}px "Noori"`;UL=tr2?psWrap(x,tr2,PW-60):[];ah=AL.length*as*1.75;uh=UL.length*us*2.05;if(ah+uh+(tr2?150:90)<=maxH)return true;if(as<=34)return false;as-=2;us=Math.max(26,us-1.5)}};
-  if(!fit()){tr2="";fit()}const trShort=tr&&!tr2;
-  const ph=Math.min(maxH,ah+uh+(tr2?150:90)),py=top+(maxH-ph)/2;
-  x.save();x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=40;x.fillStyle="rgba(8,12,28,.55)";x.beginPath();x.roundRect((W-PW)/2,py,PW,ph,42);x.fill();x.restore();
-  x.strokeStyle="rgba(230,196,110,.85)";x.lineWidth=3;x.beginPath();x.roundRect((W-PW)/2,py,PW,ph,42);x.stroke();
-  x.strokeStyle="rgba(230,196,110,.35)";x.lineWidth=1.5;x.beginPath();x.roundRect((W-PW)/2+14,py+14,PW-28,ph-28,32);x.stroke();
-  let y=py+45+as*.85;x.fillStyle="#f6dc8e";x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=12;x.font=`${as}px "Arabic Naskh"`;for(const l of AL){x.fillText(l,W/2,y);y+=as*1.75}
-  if(tr2){y+=10-as*.85;x.shadowBlur=0;x.fillStyle="rgba(230,196,110,.9)";x.font='34px "Ayah Num"';x.fillText("۞",W/2,y+20);y+=70+us*.4;x.fillStyle="#ffffff";x.shadowBlur=10;x.font=`${us}px "Noori"`;for(const l of UL){x.fillText(l,W/2,y);y+=us*2.05}}
-  x.shadowBlur=14;x.fillStyle="#f6dc8e";x.font='46px "Noori"';x.fillText(`سورۃ ${nm} · آیت ${a}`,W/2,300);
-  x.fillStyle="rgba(255,255,255,.8)";x.font='30px "Noori"';x.fillText(trShort?"ترجمہ اور تفسیر «مشکوٰۃِ حیات» ایپ میں پڑھیں":`ترجمہ: ${DITR[trV()][0]}`,W/2,360);
-  /* app intro, above the WhatsApp bottom bar */
-  x.shadowBlur=0;x.fillStyle="rgba(8,12,28,.6)";x.beginPath();x.roundRect(W/2-330,1560,660,150,75);x.fill();x.strokeStyle="rgba(230,196,110,.7)";x.lineWidth=2;x.stroke();
-  x.fillStyle="#f6dc8e";x.font='52px "Noori"';x.fillText("مشکوٰۃِ حیات",W/2,1612);x.fillStyle="rgba(255,255,255,.85)";x.font='27px "Noori"';x.fillText("قرآن پاک ترجمہ، تفسیر اور آواز کے ساتھ · ایپ",W/2,1668);
-  PS.txt=`${tr}\n(سورۃ ${nm}، آیت ${a} · ${DITR[trV()][0]})\n\nمشکوٰۃِ حیات ایپ: قرآن پاک ترجمہ، تفسیر اور آواز کے ساتھ، نماز کے اوقات، درود اور وظائف\n${APP_URL}`;
-  PS.blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.9));$("psImg").src=URL.createObjectURL(PS.blob);$("psLd").hidden=true}
-async function psOpen(n,a){tfClose();const kz=await kzGet(n);Object.assign(PS,{n,a,i:0,blob:null,bgs:psBgs((kz&&kz[trV()][a-1])||"")});$("psImg").removeAttribute("src");$("psLd").hidden=false;$("psSh").hidden=false;try{await psDraw()}catch(e){$("psLd").textContent="پوسٹ نہیں بن سکی، انٹرنیٹ چیک کر کے دوبارہ کوشش کریں"}}
-window.psOpen=psOpen;function psClose(){$("psSh").hidden=true}
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect(X,Y,w,h,r)};
+  /* logo + name */
+  try{const lg=await psLoad("icons/night-192.png");x.save();x.shadowColor="rgba(60,40,20,.35)";x.shadowBlur=14;x.beginPath();x.arc(W/2+150,72,40,0,7);x.fillStyle="#fff";x.fill();x.restore();x.save();x.beginPath();x.arc(W/2+150,72,37,0,7);x.clip();x.drawImage(lg,W/2+113,35,74,74);x.restore()}catch(e){}
+  x.fillStyle=BR;x.font='56px "Noori"';x.fillText("مشکوٰۃِ حیات",W/2-40,78);
+  /* two date tiles */
+  const d=new Date(),h=hij(d),mon=d.toLocaleDateString("ur-PK",{month:"long"}),wd=d.toLocaleDateString("ur-PK",{weekday:"long"});
+  const tile=(cx,cy,rot,fill,ink,big,l1,l2)=>{x.save();x.translate(cx,cy);x.rotate(rot);x.shadowColor="rgba(50,30,15,.45)";x.shadowBlur=50;x.shadowOffsetY=26;
+    const gr=x.createLinearGradient(-170,-170,170,170);gr.addColorStop(0,fill[0]);gr.addColorStop(1,fill[1]);x.fillStyle=gr;rr(-170,-165,340,330,70);x.fill();x.shadowColor="transparent";
+    x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=3;rr(-166,-161,332,322,66);x.stroke();
+    x.fillStyle=ink;x.direction="ltr";x.font='800 150px "Almarai"';x.fillText(big,0,-38);x.direction="rtl";x.font='46px "Noori"';x.fillText(l1,0,62);x.font='30px "Noori"';x.globalAlpha=.85;x.fillText(l2,0,118);x.restore()};
+  tile(W/2-195,330,-.07,["#7a6552","#4e3c2f"],"#fff",String(d.getDate()).padStart(2,"0"),mon,`${wd} ${d.getFullYear()}`);
+  tile(W/2+195,322,.06,["#fbf7f0","#e6dccb"],BR,String(h.d).padStart(2,"0"),HMN()[h.m-1],`${h.y} ھ`);
+  /* main card */
+  const CX=70,CW=W-140,CT=590;let as=70,us=ar?54:70,AL=[],UL=[];const maxH=410;
+  for(;;){x.font=`${as}px "Arabic Naskh"`;AL=ar?psWrap(x,ar,CW-90):[];x.font=`${us}px "Noori"`;UL=psWrap(x,tr,CW-90);const hh=AL.length*as*1.7+UL.length*us*1.95;if(hh<=maxH||us<=32)break;as-=3;us-=2}
+  const body=AL.length*as*1.7+UL.length*us*1.95,CH=Math.max(330,body+150);
+  x.save();x.shadowColor="rgba(60,40,20,.28)";x.shadowBlur=40;x.shadowOffsetY=14;x.fillStyle="rgba(250,246,238,.97)";rr(CX,CT,CW,CH,60);x.fill();x.restore();
+  x.strokeStyle="rgba(91,70,54,.18)";x.lineWidth=2;rr(CX+12,CT+12,CW-24,CH-24,50);x.stroke();
+  x.font='38px "Noori"';const bwid=x.measureText(badge).width+80;x.save();x.shadowColor="rgba(60,40,20,.35)";x.shadowBlur=14;x.fillStyle=BR;rr(W/2-bwid/2,CT-34,bwid,70,35);x.fill();x.restore();
+  x.strokeStyle="rgba(255,255,255,.5)";x.lineWidth=2;rr(W/2-bwid/2+5,CT-29,bwid-10,60,30);x.stroke();x.fillStyle="#fff";x.fillText(badge,W/2,CT+2);
+  let y=CT+75+(CH-150-body)/2;
+  if(AL.length){x.fillStyle="#6b4f2e";x.font=`${as}px "Arabic Naskh"`;for(const l of AL){y+=as*.85;x.fillText(l,W/2,y);y+=as*.85}y+=6}
+  x.fillStyle=DK;x.font=`${us}px "Noori"`;for(const l of UL){y+=us*.97;x.fillText(l,W/2,y);y+=us*.98}
+  x.fillStyle="rgba(58,44,34,.7)";x.font='28px "Noori"';x.fillText(`(${ref})`,W/2,CT+CH-46);
+  /* naseehat box */
+  const NY=CT+CH+40,nt=PS.nsh;x.font='38px "Noori"';const NL=psWrap(x,nt,CW-260).slice(0,2),NH=70+NL.length*56;
+  x.save();x.shadowColor="rgba(60,40,20,.25)";x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle="rgba(91,70,54,.9)";rr(CX+40,NY,CW-80,NH,36);x.fill();x.restore();
+  x.font='40px "Noori"';const lw=x.measureText("نصیحت:").width;x.font='38px "Noori"';const tw=Math.max(...NL.map(l=>x.measureText(l).width)),xR=W/2+(lw+22+tw)/2;
+  x.textAlign="right";x.fillStyle="#f3d58a";x.font='40px "Noori"';x.fillText("نصیحت:",xR,NY+NH/2-(NL.length-1)*28);
+  x.fillStyle="#fff";x.font='38px "Noori"';let ny=NY+NH/2-(NL.length-1)*28;for(const l of NL){x.fillText(l,xR-lw-22,ny);ny+=56}x.textAlign="center";
+  const txt=PS.kind==="hd"?`فرمانِ آخری نبی ﷺ: ${tr}\n(${ref})`:`${tr}\n(${ref})`;
+  PS.txt=`${txt}\n\nنصیحت: ${nt}\n\nمشکوٰۃِ حیات ایپ: قرآن پاک ترجمہ، تفسیر اور آواز کے ساتھ، حدیث، نماز کے اوقات، درود اور وظائف\n${APP_URL}`;
+  PS.blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));$("psImg").src=URL.createObjectURL(PS.blob);$("psLd").hidden=true}
+async function psOpenX(o){tfClose();const kz=o.kind==="ay"?await kzGet(o.n):null,t=o.kind==="hd"?o.hd[0]:((kz&&kz[trV()][o.a-1])||"");
+  Object.assign(PS,{i:0,blob:null,nsh:NSH[(dayIx()+(o.a||0)*7+(o.n||0))%NSH.length],bgs:o.kind==="hd"?[...new Set([...psBgs(t).filter(b=>!/^sky|^earth/.test(b)),"madina2","madina1"])]:psBgs(t)},o);
+  $("psImg").removeAttribute("src");$("psLd").hidden=false;$("psLd").textContent="پوسٹ بن رہی ہے…";$("psSh").hidden=false;try{await psDraw()}catch(e){$("psLd").textContent="پوسٹ نہیں بن سکی، انٹرنیٹ چیک کر کے دوبارہ کوشش کریں"}}
+const psOpen=(n,a)=>psOpenX({kind:"ay",n,a}),psHd=h=>psOpenX({kind:"hd",hd:h});
+window.psOpen=psOpen;window.psHd=psHd;function psClose(){$("psSh").hidden=true}
 $("psX").onclick=psClose;$("psSh").onclick=e=>{if(e.target.id==="psSh")psClose()};
 $("psNext").onclick=async()=>{PS.i++;$("psLd").hidden=false;try{await psDraw()}catch(e){}};
 const psFile=()=>new File([PS.blob],`ayat-${PS.n}-${PS.a}.jpg`,{type:"image/jpeg"});
@@ -1738,7 +1768,7 @@ async function upDo(){$("upGo").textContent="اپڈیٹ ہو رہا ہے…";$("
   try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=="sehat-audio").map(k=>caches.delete(k)))}catch(e){}
   location.reload()}
 function upNews(){try{const seen=+localStorage.getItem("sehat-ver")||0;localStorage.setItem("sehat-ver",String(APP_VER));if(seen>=APP_VER||(!seen&&!localStorage.getItem(KEY)))return;
-  $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: کسی بھی آیت کی خوبصورت پوسٹ بنا کر واٹس ایپ اسٹیٹس پر لگائیں (📤 شیئر)، صاف ستھرا ہوم، تصویروں والا مینو، ہوم پر «آج کی آیت»، ساری سورتوں کی تفسیر صراط الجنان، قرآن پاک میں ترجمہ کنز الایمان اور آیت پھر ترجمہ کی آواز، تفسیر صراط الجنان، لگاتار دن، اور «مزید عبادات» (صبح و شام، قضا، روزے، زکوٰۃ)";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
+  $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: آج کی آیت اور آج کی حدیث کی تاریخ اور نصیحت والی خوبصورت پوسٹ بنا کر واٹس ایپ اسٹیٹس پر لگائیں (📤 شیئر)، صاف ستھرا ہوم، تصویروں والا مینو، ہوم پر «آج کی آیت»، ساری سورتوں کی تفسیر صراط الجنان، قرآن پاک میں ترجمہ کنز الایمان اور آیت پھر ترجمہ کی آواز، تفسیر صراط الجنان، لگاتار دن، اور «مزید عبادات» (صبح و شام، قضا، روزے، زکوٰۃ)";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
 let upLast=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-upLast>15*60e3){upLast=Date.now();upCheck()}});
 setTimeout(()=>{upNews();upLast=Date.now();upCheck()},2500);
 {const b=$("updMn");if(b){$("updVer").textContent="آپ کا ورژن: "+APP_VER;b.onclick=()=>{mnClose();upCheck(true)}}}
@@ -2065,8 +2095,9 @@ const TIMG=["quran","hizb","ibadat","drd","ts","dua","hadith","qb","cal","kh","r
 const hRow=(x,c)=>`<button data-h="${x[0]}"${c?' class="top"':""}${TIMG.includes(x[0])?' data-pic':""}>${TIMG.includes(x[0])?`<span class="hp"><img src="img/t/${x[0]}.webp" alt="" loading="lazy"></span>`:`<span class="hi">${ico(x[0])}</span>`}<span class="ht"><b>${x[1]}</b><small>${x[2]}</small></span></button>`;
 function goHome(k){if(k==="hizb"){location.hash="ibadat";show("ibadat");ibTab("ibW");return}if(k==="drd"){drdOpen();return}if(k==="quran"){location.hash="ibadat";show("ibadat");openRead("q")}else{location.hash=k;show(k)}}
 $("hmAll").onclick=()=>{$("mnBtn").click()};
-const AYD=[[2,152],[2,153],[2,186],[2,201],[2,286],[3,8],[3,139],[3,159],[13,28],[14,7],[16,97],[17,82],[20,114],[25,63],[29,69],[33,41],[39,53],[40,60],[49,13],[57,4],[64,11],[65,3],[67,2],[73,8],[93,5],[94,5],[2,45],[3,200],[8,46],[11,115]];
-async function hmAyah(){const el=$("hmAy");try{const d=new Date(),k=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%AYD.length,[n,a]=AYD[k];
+const AYD=[[2,152],[2,153],[2,201],[3,8],[3,139],[13,28],[14,7],[17,82],[20,25],[25,63],[29,69],[33,41],[40,60],[64,11],[67,2],[73,8],[93,5],[94,5],[2,45],[11,115],[3,134],[4,28],[9,51],[15,99],[16,128],[18,46],[21,35],[23,1],[33,56],[35,5],[47,7],[51,56],[55,13],[55,26],[61,2],[87,14],[99,7],[99,8],[102,1],[7,56],[17,36],[42,19],[49,10],[50,18],[2,155],[2,156],[3,31],[3,92],[3,104],[6,162],[7,199],[14,34],[17,80],[31,18],[31,19],[71,10],[76,8],[89,28]];
+function hmHadith(){const h=HD2[dayIx()%HD2.length],el=$("hmHd");el.innerHTML=`<div class="hmAyH"><span>✦ آج کی حدیث</span><small>فرمانِ آخری نبی ﷺ</small></div><p class="tr">${esc(h[0])}</p><p class="hdRef">${esc(h[1])}</p><button type="button" class="btn psHm" id="hmHdPs">📤 خوبصورت پوسٹ بنا کر شیئر کریں</button>`;$("hmHdPs").onclick=()=>psHd(h)}
+async function hmAyah(){hmHadith();const el=$("hmAy");try{const k=dayIx()%AYD.length,[n,a]=AYD[k];
   const q=await quran(),kz=await kzGet(n),t=kz&&kz[trV()][a-1];if(!t){el.hidden=true;return}
   el.dataset.n=n;el.dataset.a=a;el.innerHTML=`<div class="hmAyH"><span>✦ آج کی آیت</span><small>${esc(q.n[n-1])} · آیت ${a}</small></div><p class="ar" lang="ar" dir="rtl">${esc(q.a[n-1][a-1])}</p><p class="tr">${esc(t)}</p><div class="hmAyB"><button type="button" class="btn" data-y="pl">🎧 آیت اور ترجمہ سنیں</button><button type="button" class="btn" data-y="tf">📖 تفسیر</button></div><button type="button" class="btn psHm" data-y="ps">📤 خوبصورت پوسٹ بنا کر شیئر کریں</button>`;el.hidden=false}catch(e){el.hidden=true}}
 $("hmAy").onclick=e=>{const b=e.target.closest("[data-y]");if(!b)return;const n=+$("hmAy").dataset.n,a=+$("hmAy").dataset.a;if(b.dataset.y==="tf")tfOpen(n,a);else if(b.dataset.y==="ps")psOpen(n,a);else ayOpenPlay(n,a)};
