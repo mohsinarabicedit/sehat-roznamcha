@@ -604,6 +604,15 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .hmJ{border-color:var(--gr)!important}
 #upBar{position:fixed;left:10px;right:10px;bottom:14px;z-index:60;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:#1d3a2c;border:1px solid var(--gr);box-shadow:0 10px 30px rgba(0,0,0,.5);color:var(--ink)}
 #upBar[hidden]{display:none}
+#psSh{position:fixed;inset:0;z-index:45;background:rgba(5,8,16,.8);display:flex;align-items:flex-end;justify-content:center}#psSh[hidden]{display:none}
+#psSh .sh{width:min(520px,100%);max-height:96vh;overflow:auto;background:var(--bg);border:1px solid var(--ln);border-radius:20px 20px 0 0;padding:12px 14px 22px;animation:hmUp .35s ease-out both}
+#psSh .shTop{display:flex;gap:8px;align-items:center;margin-bottom:8px}#psSh .shTop b{flex:1;color:var(--am)}
+.psWrap{position:relative;width:min(300px,62vw);aspect-ratio:9/16;margin:0 auto 12px;border-radius:16px;overflow:hidden;border:1px solid rgba(230,196,110,.5);background:#0b1124;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.psWrap img{width:100%;height:100%;object-fit:cover;display:block}.psWrap img:not([src]){display:none}
+.psLd{position:absolute;inset:0;display:grid;place-items:center;color:var(--tl);font-size:14px;background:rgba(8,12,28,.6)}.psLd[hidden]{display:none}
+.psBtns{display:flex;flex-direction:column;gap:8px}.psBtns .btn{width:100%}
+.psHm{width:100%;margin-top:8px;font-size:14px;color:#0a0f1d!important;background:linear-gradient(90deg,#e6c46e,#f6dc8e,#e6c46e)!important;border:0!important;font-weight:600;position:relative;z-index:1}
+#tfShPs{flex:none}
 /* ---- v64: calm home, picture sidebar, motion ---- */
 #vHome .nRings,#hmNow,#hmTip{display:none!important}
 .mkBy{display:none!important}
@@ -990,7 +999,8 @@ body.mnOn #mn .mnI,body.mnOn #mn .mnG{animation:mnIn .45s cubic-bezier(.2,.8,.2,
   <div class="rdBody" id="rdBody"></div>
   <div id="asBar" hidden><button class="btn" id="asSlow">آہستہ</button><span id="asSp"></span><button class="btn" id="asFast">تیز</button><button class="btn" id="asStop">روکیں</button></div>
 </div>
-<div id="tfSh" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="tfShT"><div class="shTop"><b id="tfShT"></b><button class="btn" id="tfShPlay">▶ یہاں سے سنیں</button><button class="btn" id="tfShX" aria-label="بند کریں">✕</button></div><div id="tfShB"></div></div></div>
+<div id="psSh" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="آیت کی پوسٹ"><div class="shTop"><b>📤 آیت کی پوسٹ</b><button class="btn" id="psX" aria-label="بند کریں">✕</button></div><div class="psWrap"><img id="psImg" alt="آیت کی پوسٹ"><div class="psLd" id="psLd">پوسٹ بن رہی ہے…</div></div><div class="psBtns"><button class="btn pri" id="psGo">📤 شیئر کریں (واٹس ایپ اسٹیٹس)</button><button class="btn" id="psNext">🎨 دوسرا پس منظر</button><button class="btn" id="psSave">⬇ تصویر محفوظ کریں</button></div></div></div>
+<div id="tfSh" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="tfShT"><div class="shTop"><b id="tfShT"></b><button class="btn" id="tfShPlay">▶ یہاں سے سنیں</button><button class="btn" id="tfShPs">📤</button><button class="btn" id="tfShX" aria-label="بند کریں">✕</button></div><div id="tfShB"></div></div></div>
 <div id="upBar" hidden role="status"><span id="upTx">نیا اپڈیٹ آ گیا ہے</span><button class="btn" id="upGo">ابھی اپڈیٹ کریں</button><button class="btn" id="upNo" style="background:transparent;color:var(--mut);border:1px solid var(--ln);font-weight:400" aria-label="بعد میں">بعد میں</button></div>
 <div id="tlw" hidden>
   <div class="tlTop"><button class="btn" id="tlBack">واپس</button><b id="tlTitle"></b><button class="btn" id="tlSnd" aria-label="غلطی کی آواز">🔔</button><button class="btn" id="tlRe">دوبارہ شروع</button></div>
@@ -1562,7 +1572,7 @@ addEventListener("popstate",()=>{if(window._tlPop){window._tlPop=0;return}if(win
 
 
 /* ===== follow-along: highlight + tick the ayah being recited (mp3quran ayah timings) ===== */
-const ayW=(i,h)=>`<span class="ay" data-a="${i+1}">${h} <span class="an">﴿${arNum(i+1)}﴾</span></span> `+(TRX&&TRX[i]!=null?`<span class="trl" data-a="${i+1}">${esc(TRX[i]||"")} <button type="button" class="tfB" data-a="${i+1}">تفسیر</button></span>`:"");
+const ayW=(i,h)=>`<span class="ay" data-a="${i+1}">${h} <span class="an">﴿${arNum(i+1)}﴾</span></span> `+(TRX&&TRX[i]!=null?`<span class="trl" data-a="${i+1}">${esc(TRX[i]||"")} <button type="button" class="tfB" data-a="${i+1}">تفسیر</button> <button type="button" class="tfB psB" data-a="${i+1}">📤 شیئر</button></span>`:"");
 const QF_READ={alafasy:123,basit:53,husr:118,minsh:112,sds:54};
 let QF={T:null,cur:0,done:new Set(),hold:0};
 function qfMark(){const el=$("qtx");if(!el)return;el.querySelectorAll(".ay").forEach(x=>{const a=+x.dataset.a;x.classList.toggle("done",QF.done.has(a));x.classList.toggle("cur",a===QF.cur)})}
@@ -1610,7 +1620,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=64;
+const APP_VER=65;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -1673,6 +1683,51 @@ $("tfShX").onclick=tfClose;$("tfSh").onclick=e=>{if(e.target.id==="tfSh")tfClose
 async function ayOpenPlay(n,a){tfClose();if($("reader").hidden||rdStack[rdStack.length-1]!=="s:"+n)await openRead("s:"+n);ayGo(n,a)}
 $("tfShPlay").onclick=()=>{if(!TFA)return;const [n,a]=TFA;ayOpenPlay(n,a)};
 
+/* ---- ayah post: a picture that matches what the ayah talks about, ready for WhatsApp status ---- */
+const PBG=[[/آسمان|ستار|کہکشاں|برج|سورج اور چاند/,["sky1","sky2","sky3"]],[/رات|چاند/,["sky3","sky1"]],[/سمندر|دریا|کشتی|نہر|چشم/,["sea1","sea2"]],
+ [/بارش|بادل|ہوائیں|ہوا |بجلی|کڑک/,["cloud2","cloud1"]],[/جنت|باغ|پھل|درخت|سبزہ|کھیت/,["jannah1","jannah2","flower1"]],[/نور|روشنی|ہدایت|اندھیر/,["light1","light2","light3"]],
+ [/زمین|پہاڑ/,["earth1","earth2","earth3"]],[/صبر|مصیبت|آزما|تنگی|سختی|خوف|غم/,["desert2","desert1","light2"]],[/رسول|نبی|درود/,["madina1","madina2"]],
+ [/کعبہ|حرم|حج|قبلہ|مسجد|نماز|سجد/,["kaaba1","kaaba2"]],[/رحمت|بخش|توبہ|معاف|مغفرت/,["light2","gold1","light3"]]];
+const PDEF=["gold1","light3","light2","earth3","jannah1","sky3"],APP_URL="https://mohsinarabicedit.github.io/sehat-roznamcha/";
+const PS={n:0,a:0,bgs:[],i:0,blob:null,txt:""};
+function psBgs(t){const L=[];for(const [r,b] of PBG)if(r.test(t))L.push(...b);return [...new Set([...L,...PDEF])]}
+function psLoad(src){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src})}
+function psWrap(c,t,w){const W=t.split(/\s+/),L=[];let l="";for(const x of W){const y=l?l+" "+x:x;if(c.measureText(y).width>w&&l){L.push(l);l=x}else l=y}if(l)L.push(l);return L}
+async function psDraw(){const {n,a}=PS,q=await quran(),kz=await kzGet(n),ar=q.a[n-1][a-1],tr=(kz&&kz[trV()][a-1])||"",nm=q.n[n-1];
+  try{await Promise.all(['60px "Arabic Naskh"','40px "Noori"','30px "Almarai"'].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const bg=await psLoad("img/bg/"+PS.bgs[PS.i%PS.bgs.length]+".webp");x.drawImage(bg,0,0,W,H);
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(5,8,20,.55)");g.addColorStop(.3,"rgba(5,8,20,.35)");g.addColorStop(.7,"rgba(5,8,20,.45)");g.addColorStop(1,"rgba(5,8,20,.85)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.direction="rtl";x.textAlign="center";x.textBaseline="middle";
+  /* fit: shrink until the ayah + translation fit the panel */
+  const PW=900,top=420,maxH=1080;let as,us,AL,UL,ah,uh,tr2=tr;
+  const fit=()=>{as=84;us=54;for(;;){x.font=`${as}px "Arabic Naskh"`;AL=psWrap(x,ar,PW-60);x.font=`${us}px "Noori"`;UL=tr2?psWrap(x,tr2,PW-60):[];ah=AL.length*as*1.75;uh=UL.length*us*2.05;if(ah+uh+(tr2?150:90)<=maxH)return true;if(as<=34)return false;as-=2;us=Math.max(26,us-1.5)}};
+  if(!fit()){tr2="";fit()}const trShort=tr&&!tr2;
+  const ph=Math.min(maxH,ah+uh+(tr2?150:90)),py=top+(maxH-ph)/2;
+  x.save();x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=40;x.fillStyle="rgba(8,12,28,.55)";x.beginPath();x.roundRect((W-PW)/2,py,PW,ph,42);x.fill();x.restore();
+  x.strokeStyle="rgba(230,196,110,.85)";x.lineWidth=3;x.beginPath();x.roundRect((W-PW)/2,py,PW,ph,42);x.stroke();
+  x.strokeStyle="rgba(230,196,110,.35)";x.lineWidth=1.5;x.beginPath();x.roundRect((W-PW)/2+14,py+14,PW-28,ph-28,32);x.stroke();
+  let y=py+45+as*.85;x.fillStyle="#f6dc8e";x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=12;x.font=`${as}px "Arabic Naskh"`;for(const l of AL){x.fillText(l,W/2,y);y+=as*1.75}
+  if(tr2){y+=10-as*.85;x.shadowBlur=0;x.fillStyle="rgba(230,196,110,.9)";x.font='34px "Ayah Num"';x.fillText("۞",W/2,y+20);y+=70+us*.4;x.fillStyle="#ffffff";x.shadowBlur=10;x.font=`${us}px "Noori"`;for(const l of UL){x.fillText(l,W/2,y);y+=us*2.05}}
+  x.shadowBlur=14;x.fillStyle="#f6dc8e";x.font='46px "Noori"';x.fillText(`سورۃ ${nm} · آیت ${a}`,W/2,300);
+  x.fillStyle="rgba(255,255,255,.8)";x.font='30px "Noori"';x.fillText(trShort?"ترجمہ اور تفسیر «مشکوٰۃِ حیات» ایپ میں پڑھیں":`ترجمہ: ${DITR[trV()][0]}`,W/2,360);
+  /* app intro, above the WhatsApp bottom bar */
+  x.shadowBlur=0;x.fillStyle="rgba(8,12,28,.6)";x.beginPath();x.roundRect(W/2-330,1560,660,150,75);x.fill();x.strokeStyle="rgba(230,196,110,.7)";x.lineWidth=2;x.stroke();
+  x.fillStyle="#f6dc8e";x.font='52px "Noori"';x.fillText("مشکوٰۃِ حیات",W/2,1612);x.fillStyle="rgba(255,255,255,.85)";x.font='27px "Noori"';x.fillText("قرآن پاک ترجمہ، تفسیر اور آواز کے ساتھ · ایپ",W/2,1668);
+  PS.txt=`${tr}\n(سورۃ ${nm}، آیت ${a} · ${DITR[trV()][0]})\n\nمشکوٰۃِ حیات ایپ: قرآن پاک ترجمہ، تفسیر اور آواز کے ساتھ، نماز کے اوقات، درود اور وظائف\n${APP_URL}`;
+  PS.blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.9));$("psImg").src=URL.createObjectURL(PS.blob);$("psLd").hidden=true}
+async function psOpen(n,a){tfClose();const kz=await kzGet(n);Object.assign(PS,{n,a,i:0,blob:null,bgs:psBgs((kz&&kz[trV()][a-1])||"")});$("psImg").removeAttribute("src");$("psLd").hidden=false;$("psSh").hidden=false;try{await psDraw()}catch(e){$("psLd").textContent="پوسٹ نہیں بن سکی، انٹرنیٹ چیک کر کے دوبارہ کوشش کریں"}}
+window.psOpen=psOpen;function psClose(){$("psSh").hidden=true}
+$("psX").onclick=psClose;$("psSh").onclick=e=>{if(e.target.id==="psSh")psClose()};
+$("psNext").onclick=async()=>{PS.i++;$("psLd").hidden=false;try{await psDraw()}catch(e){}};
+const psFile=()=>new File([PS.blob],`ayat-${PS.n}-${PS.a}.jpg`,{type:"image/jpeg"});
+function psDl(){const u=URL.createObjectURL(PS.blob),l=document.createElement("a");l.href=u;l.download=`ayat-${PS.n}-${PS.a}.jpg`;document.body.appendChild(l);l.click();l.remove()}
+$("psSave").onclick=()=>{if(PS.blob)psDl()};
+$("psGo").onclick=async()=>{if(!PS.blob)return;const f=psFile();
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:PS.txt})}catch(e){}}
+  else{psDl();try{await navigator.clipboard.writeText(PS.txt)}catch(e){}alert("تصویر محفوظ ہو گئی ہے۔ اب واٹس ایپ میں اسٹیٹس پر لگا دیں۔")}};
+$("tfShPs").onclick=()=>{if(TFA)psOpen(TFA[0],TFA[1])};
+
 /* in-app update: the APK opens the live site, so a new version only needs a tap, never a new APK */
 async function upCheck(man){try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();
   if(man&&!(j.v>APP_VER)){$("upTx").textContent="آپ کے پاس تازہ ترین ورژن ہے ✓ (ورژن "+APP_VER+")";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true};return}
@@ -1683,7 +1738,7 @@ async function upDo(){$("upGo").textContent="اپڈیٹ ہو رہا ہے…";$("
   try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=="sehat-audio").map(k=>caches.delete(k)))}catch(e){}
   location.reload()}
 function upNews(){try{const seen=+localStorage.getItem("sehat-ver")||0;localStorage.setItem("sehat-ver",String(APP_VER));if(seen>=APP_VER||(!seen&&!localStorage.getItem(KEY)))return;
-  $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: صاف ستھرا ہوم، تصویروں والا مینو، ہوم پر «آج کی آیت»، ساری سورتوں کی تفسیر صراط الجنان، قرآن پاک میں ترجمہ کنز الایمان اور آیت پھر ترجمہ کی آواز، تفسیر صراط الجنان، لگاتار دن، اور «مزید عبادات» (صبح و شام، قضا، روزے، زکوٰۃ)";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
+  $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: کسی بھی آیت کی خوبصورت پوسٹ بنا کر واٹس ایپ اسٹیٹس پر لگائیں (📤 شیئر)، صاف ستھرا ہوم، تصویروں والا مینو، ہوم پر «آج کی آیت»، ساری سورتوں کی تفسیر صراط الجنان، قرآن پاک میں ترجمہ کنز الایمان اور آیت پھر ترجمہ کی آواز، تفسیر صراط الجنان، لگاتار دن، اور «مزید عبادات» (صبح و شام، قضا، روزے، زکوٰۃ)";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
 let upLast=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-upLast>15*60e3){upLast=Date.now();upCheck()}});
 setTimeout(()=>{upNews();upLast=Date.now();upCheck()},2500);
 {const b=$("updMn");if(b){$("updVer").textContent="آپ کا ورژن: "+APP_VER;b.onclick=()=>{mnClose();upCheck(true)}}}
@@ -1723,7 +1778,7 @@ async function openRead(key){
     $("diQ").onchange=e=>{S.settings.diq=e.target.value;persist();if(AYP.n)ayGo(n,AYP.a)};
     $("ayPX").onclick=ayStop;$("ayPPrev").onclick=()=>{if(AYP.a>1)ayGo(n,AYP.a-1)};$("ayPNext").onclick=()=>ayNext();
     $("ayPPlay").onclick=()=>{const a=AYP.au;if(!a)return;if(a.paused){if(!a.getAttribute("src"))ayGo(n,AYP.a||1);else a.play().catch(()=>{})}else a.pause()};
-    $("qtx").onclick=e=>{const t=e.target.closest(".tfB");if(t){tfOpen(n,+t.dataset.a);return}const y=e.target.closest("[data-a]");if(y&&AYP.n)ayGo(n,+y.dataset.a)}}
+    $("qtx").onclick=e=>{const t=e.target.closest(".tfB");if(t){if(t.classList.contains("psB"))psOpen(n,+t.dataset.a);else tfOpen(n,+t.dataset.a);return}const y=e.target.closest("[data-a]");if(y&&AYP.n)ayGo(n,+y.dataset.a)}}
     body.onclick=null;qpWire(body.querySelector(".qp"),$("rdTitle").textContent,qName(QA[qi]));qfInit(n,QA[qi][0],body.querySelector(".qp audio"));
     body.querySelector(".qp audio").addEventListener("play",()=>{if(AYP.au&&!AYP.au.paused)AYP.au.pause()});
     {const ls=S.settings.lastS;if(ls&&ls.n===n&&ls.p)setTimeout(()=>{body.scrollTop=ls.p*(body.scrollHeight-body.clientHeight)},80);S.settings.lastS={n,t:$("rdTitle").textContent,p:ls&&ls.n===n?ls.p||0:0};persist();
@@ -2013,8 +2068,8 @@ $("hmAll").onclick=()=>{$("mnBtn").click()};
 const AYD=[[2,152],[2,153],[2,186],[2,201],[2,286],[3,8],[3,139],[3,159],[13,28],[14,7],[16,97],[17,82],[20,114],[25,63],[29,69],[33,41],[39,53],[40,60],[49,13],[57,4],[64,11],[65,3],[67,2],[73,8],[93,5],[94,5],[2,45],[3,200],[8,46],[11,115]];
 async function hmAyah(){const el=$("hmAy");try{const d=new Date(),k=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%AYD.length,[n,a]=AYD[k];
   const q=await quran(),kz=await kzGet(n),t=kz&&kz[trV()][a-1];if(!t){el.hidden=true;return}
-  el.dataset.n=n;el.dataset.a=a;el.innerHTML=`<div class="hmAyH"><span>✦ آج کی آیت</span><small>${esc(q.n[n-1])} · آیت ${a}</small></div><p class="ar" lang="ar" dir="rtl">${esc(q.a[n-1][a-1])}</p><p class="tr">${esc(t)}</p><div class="hmAyB"><button type="button" class="btn" data-y="pl">🎧 آیت اور ترجمہ سنیں</button><button type="button" class="btn" data-y="tf">📖 تفسیر</button></div>`;el.hidden=false}catch(e){el.hidden=true}}
-$("hmAy").onclick=e=>{const b=e.target.closest("[data-y]");if(!b)return;const n=+$("hmAy").dataset.n,a=+$("hmAy").dataset.a;if(b.dataset.y==="tf")tfOpen(n,a);else ayOpenPlay(n,a)};
+  el.dataset.n=n;el.dataset.a=a;el.innerHTML=`<div class="hmAyH"><span>✦ آج کی آیت</span><small>${esc(q.n[n-1])} · آیت ${a}</small></div><p class="ar" lang="ar" dir="rtl">${esc(q.a[n-1][a-1])}</p><p class="tr">${esc(t)}</p><div class="hmAyB"><button type="button" class="btn" data-y="pl">🎧 آیت اور ترجمہ سنیں</button><button type="button" class="btn" data-y="tf">📖 تفسیر</button></div><button type="button" class="btn psHm" data-y="ps">📤 خوبصورت پوسٹ بنا کر شیئر کریں</button>`;el.hidden=false}catch(e){el.hidden=true}}
+$("hmAy").onclick=e=>{const b=e.target.closest("[data-y]");if(!b)return;const n=+$("hmAy").dataset.n,a=+$("hmAy").dataset.a;if(b.dataset.y==="tf")tfOpen(n,a);else if(b.dataset.y==="ps")psOpen(n,a);else ayOpenPlay(n,a)};
 function renderHome(){
   $("hmSal").textContent=EN_ON?"Assalamu alaikum":"السلام علیکم";$("hmHi").textContent=S.settings.name||"";
   try{const d=new Date(),g=d.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"}),h=hijTxt(d);$("hmDate").textContent=g+" · "+h}catch(e){}
