@@ -705,6 +705,10 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .huSrc{font-size:11.5px;color:var(--mut);text-align:center;margin:8px 0 0}
 .offC{border:1px dashed rgba(60,207,142,.45)}.offT b{display:block;color:#7fe0b0;font-size:15px}.offT small{display:block;color:var(--mut);font-size:12px;line-height:1.8}
 .offBar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin:8px 0;overflow:hidden}.offBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ccf8e,#e6c46e);transition:width .3s}.offC .btn{width:100%}
+.msInfo{color:var(--mut);font-size:13px;margin:4px 0 10px;text-align:center}.msCont{width:100%;margin-bottom:8px}
+.jzG{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jzG button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:8px;align-items:center;text-align:start;padding:8px 10px;border-radius:14px;border:1px solid rgba(230,196,110,.3);background:linear-gradient(160deg,#16243f,#0d1628);color:var(--ink);font:inherit;cursor:pointer}
+.jzG i{grid-row:1/4;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#f3d58a,#c9a24f);color:#1a1306;font-weight:700}
+.jzG b{font-size:14px;color:var(--tl)}.jzG span{font-family:"Arabic Naskh",serif;font-size:19px;line-height:1.7;color:#cfe9a8}.jzG small{font-size:11px;color:var(--mut)}
 .msPick{border:1px solid rgba(230,196,110,.4);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:rgba(230,196,110,.07)}.msPick b{color:var(--tl);font-size:14.5px}
 .msNav{display:flex;gap:6px;align-items:center;margin-bottom:8px}.msNav select{flex:1;min-width:0}
 .msPg{direction:rtl;background:#fbf6e6;color:#1b1407;border-radius:6px;padding:12px 10px;border:6px double #b8913f;box-shadow:inset 0 0 0 2px #e7d6a6,0 6px 18px rgba(0,0,0,.4)}
@@ -1779,7 +1783,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=79;
+const APP_VER=80;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -1949,16 +1953,25 @@ setTimeout(()=>{upNews();upLast=Date.now();upCheck()},2500);
 
 const MSC={};
 async function msGet(L,f){const k=L+"/"+f;if(!MSC[k]){MSC[k]=fetch("mushaf/"+k+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete MSC[k];throw e})}return MSC[k]}
+const PARN=["الٓمّٓ","سَیَقُوْلُ","تِلْكَ الرُّسُلُ","لَنْ تَنَالُوْا","وَالْمُحْصَنٰتُ","لَا یُحِبُّ اللّٰهُ","وَاِذَا سَمِعُوْا","وَلَوْ اَنَّنَا","قَالَ الْمَلَاُ","وَاعْلَمُوْا","یَعْتَذِرُوْنَ","وَمَا مِنْ دَآبَّةٍ","وَمَاۤ اُبَرِّئُ","رُبَمَا","سُبْحٰنَ الَّذِیْۤ","قَالَ اَلَمْ","اِقْتَرَبَ","قَدْ اَفْلَحَ","وَقَالَ الَّذِیْنَ","اَمَّنْ خَلَقَ","اُتْلُ مَاۤ اُوْحِیَ","وَمَنْ یَّقْنُتْ","وَمَا لِیَ","فَمَنْ اَظْلَمُ","اِلَیْهِ یُرَدُّ","حٰمٓ","قَالَ فَمَا خَطْبُكُمْ","قَدْ سَمِعَ اللّٰهُ","تَبٰرَكَ الَّذِیْ","عَمَّ"];
+const PARO=["پہلا","دوسرا","تیسرا","چوتھا","پانچواں","چھٹا","ساتواں","آٹھواں","نواں","دسواں","گیارہواں","بارہواں","تیرہواں","چودہواں","پندرہواں","سولہواں","سترہواں","اٹھارہواں","انیسواں","بیسواں","اکیسواں","بائیسواں","تئیسواں","چوبیسواں","پچیسواں","چھبیسواں","ستائیسواں","اٹھائیسواں","انتیسواں","تیسواں"];
+const msJz=(ix,pg)=>{let j=1;for(let i=0;i<30;i++)if(ix.j[i]<=pg)j=i+1;return j};
+async function msParas(L){const body=$("rdBody");$("rdTitle").textContent=L+" سطر والا قرآن پاک";$("rdAuto").hidden=true;
+ let ix;try{ix=await msGet(L,"idx")}catch(e){body.innerHTML='<p class="msg">لوڈ نہیں ہو سکا۔ انٹرنیٹ چیک کریں، یا ہوم پر «📥 پوری ایپ آف لائن» سے محفوظ کر لیں۔</p>';return}
+ const last=(S.settings.msp||{})[L];
+ body.innerHTML=`${last>1?`<button type="button" class="btn msCont" data-pg="${last}">📌 جہاں چھوڑا تھا وہاں سے پڑھیں · ${PARO[msJz(ix,last)-1]} پارہ، صفحہ ${last}</button>`:""}<p class="msInfo">حفاظ والا ${L} سطر کا قرآن پاک، ہر صفحے پر ${L} سطریں، ہر پارہ نئے صفحے سے۔ پارہ چنیں:</p>
+ <div class="jzG">${ix.j.map((p,i)=>`<button type="button" data-pg="${p}"><i>${i+1}</i><b>${PARO[i]} پارہ</b><span lang="ar">${PARN[i]}</span><small>صفحہ ${p}</small></button>`).join("")}</div>`;
+ body.onclick=e=>{const b=e.target.closest("[data-pg]");if(b)openRead("m:"+L+":"+b.dataset.pg)}}
 async function msShow(L,pg){const body=$("rdBody");$("rdTitle").textContent=L+" سطر والا قرآن پاک";$("rdAuto").hidden=true;
  let ix,ch,q;try{ix=await msGet(L,"idx");pg=Math.max(1,Math.min(ix.n,pg||1));[ch,q]=await Promise.all([msGet(L,"c"+Math.floor((pg-1)/20)),quran()])}catch(e){body.innerHTML='<p class="msg">صفحہ لوڈ نہیں ہو سکا۔ انٹرنیٹ چیک کریں، یا ہوم پر «📥 پوری ایپ آف لائن» سے محفوظ کر لیں۔</p>';return}
  S.settings.msp=S.settings.msp||{};S.settings.msp[L]=pg;persist();
  const rows=ch[pg]||[],sn=ix.ps[pg-1],bis="بِسۡمِ اللّٰهِ الرَّحۡمٰنِ الرَّحِيۡمِ";
  const line=r=>{if(r==="b")return `<div class="msL msB"><span>${bis}</span></div>`;if(r&&r.h)return `<div class="msL msH"><span>سُوۡرَةُ ${esc(q.n[r.h-1])}</span></div>`;if(!r||!r.length)return `<div class="msL"></div>`;
    return `<div class="msL">${r.map(w=>w[0]==="|"?`<span class="msE">${esc(w.slice(1))}</span>`:`<span>${esc(w)}</span>`).join("")}</div>`};
- body.innerHTML=`<div class="msNav"><button class="btn" id="msNx">→ اگلا</button><select id="msSur" aria-label="سورت">${q.n.map((n,i)=>`<option value="${i+1}"${i+1===sn?" selected":""}>${i+1}. ${esc(n)}</option>`).join("")}</select><button class="btn" id="msPv">پچھلا ←</button></div>
- <div class="msPg msL${L}${rows.filter(r=>Array.isArray(r)&&!r.length).length>4?" msSp":""}" id="msPg">${(rows.filter(r=>Array.isArray(r)&&!r.length).length>4?rows.filter(r=>!(Array.isArray(r)&&!r.length)):rows).map(line).join("")}</div><div class="msFt">صفحہ ${pg} / ${ix.n} · ${esc(q.n[sn-1])}<input type="number" id="msGo" min="1" max="${ix.n}" placeholder="صفحہ نمبر" inputmode="numeric"></div>`;
+ body.innerHTML=`<div class="msNav"><button class="btn" id="msNx">→ اگلا</button><select id="msSur" aria-label="پارہ">${PARO.map((n,i)=>`<option value="${i+1}"${i+1===msJz(ix,pg)?" selected":""}>${n} پارہ · ${PARN[i]}</option>`).join("")}</select><button class="btn" id="msPv">پچھلا ←</button></div>
+ <div class="msPg msL${L}${rows.filter(r=>Array.isArray(r)&&!r.length).length>4?" msSp":""}" id="msPg">${(rows.filter(r=>Array.isArray(r)&&!r.length).length>4?rows.filter(r=>!(Array.isArray(r)&&!r.length)):rows).map(line).join("")}</div><div class="msFt">${PARO[msJz(ix,pg)-1]} پارہ · صفحہ ${pg} / ${ix.n} · سورۃ ${esc(q.n[sn-1])}<input type="number" id="msGo" min="1" max="${ix.n}" placeholder="صفحہ نمبر" inputmode="numeric"></div>`;
  const go=p=>{msShow(L,p);body.scrollTop=0};
- $("msNx").onclick=()=>go(pg+1);$("msPv").onclick=()=>go(pg-1);$("msSur").onchange=e=>go(ix.s[+e.target.value-1]);$("msGo").onchange=e=>go(+e.target.value);
+ $("msNx").onclick=()=>go(pg+1);$("msPv").onclick=()=>go(pg-1);$("msSur").onchange=e=>go(ix.j[+e.target.value-1]);$("msGo").onchange=e=>go(+e.target.value);
  const pgEl=$("msPg");let x0=null;pgEl.ontouchstart=e=>{x0=e.touches[0].clientX};pgEl.ontouchend=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)go(dx>0?pg+1:pg-1)};
  requestAnimationFrame(()=>{pgEl.querySelectorAll(".msL").forEach(l=>{let f=parseFloat(getComputedStyle(l).fontSize),k=0;while(l.scrollWidth>l.clientWidth+1&&k++<20){f*=.95;l.style.fontSize=f+"px"}})});
  if(ch&&!MSC[L+"/c"+Math.floor(pg/20)])msGet(L,"c"+Math.floor(pg/20)).catch(()=>{})}
@@ -1968,6 +1981,7 @@ async function openRead(key){
   setQs();asStop();if(qpA){try{qpA.pause()}catch(e){}qpA=null}qpSleep();rdStack.push(key);$("reader").hidden=false;$("rdBody").scrollTop=0;$("rdAuto").hidden=!/^[slw]:/.test(key);
   const body=$("rdBody");
   if(key.indexOf("m:")===0){const [,L,pg]=key.split(":");return msShow(L,+pg)}
+  if(key.indexOf("j:")===0)return msParas(key.slice(2));
   if(key==="q"){
     $("rdTitle").textContent="قرآن پاک";body.innerHTML='<div class="foot">لوڈ ہو رہا ہے…</div>';
     const q=await quran();
@@ -1975,7 +1989,7 @@ async function openRead(key){
     const fav=S.settings.fav||[];
     const favH=fav.length?`<div class="favH">★ میری پسندیدہ سورتیں</div><div class="sgrid favG">${fav.map(i=>`<button data-s="${i}"><i>${i}</i><span>${esc(q.n[i-1])}</span></button>`).join("")}</div>`:`<div class="foot" style="text-align:start;margin-bottom:6px">کسی سورت کو کھول کر ☆ دبائیں، وہ یہاں سب سے اوپر آ جائے گی۔</div>`;
     body.innerHTML=`<div class="msPick"><b>📖 مصحف کے صفحات کی طرح پڑھیں</b><div class="rdBar"><button class="btn" data-ms="15">15 سطر والا</button><button class="btn" data-ms="16">16 سطر والا</button></div></div>${favH}<div class="quick">${quick.map(x=>`<button class="mini" data-s="${x[0]}">سورہ ${x[1]}</button>`).join("")}</div>${fav.length?`<div class="favH" style="margin-top:12px">تمام سورتیں</div>`:""}<input type="search" id="sq" placeholder="سورت کا نام یا نمبر" style="margin:4px 0"><div class="sgrid" id="sg">${q.n.map((n,i)=>`<button data-s="${i+1}"${fav.includes(i+1)?' class="isFav"':""}><i>${i+1}</i><span>${esc(n)}</span></button>`).join("")}</div><div class="foot" style="margin-top:10px">متن: Tanzil Quran Text (رسم عثمانی)</div>`;
-    body.onclick=e=>{const m=e.target.closest("button[data-ms]");if(m){const L=m.dataset.ms;openRead("m:"+L+":"+((S.settings.msp||{})[L]||1));return}const b=e.target.closest("button[data-s]");if(b)openRead("s:"+b.dataset.s)};
+    body.onclick=e=>{const m=e.target.closest("button[data-ms]");if(m){openRead("j:"+m.dataset.ms);return}const b=e.target.closest("button[data-s]");if(b)openRead("s:"+b.dataset.s)};
     $("sq").oninput=e=>{const v=e.target.value.trim();for(const b of $("sg").children){const i=b.dataset.s;b.hidden=!!v&&!(i===v||b.textContent.includes(v))}};
     return;
   }
