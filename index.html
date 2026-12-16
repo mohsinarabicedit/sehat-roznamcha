@@ -36,7 +36,7 @@ html[lang=en] .tabs button{font-size:11.5px!important}
 .tabs button[aria-pressed=true]{background:var(--tl);color:var(--card);border-color:var(--tl)}
 .btn{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:999px;font-weight:700;background:transparent;color:#cfe9a8;box-shadow:0 0 12px rgba(255,255,255,.14),0 3px 10px rgba(0,0,0,.3);animation:tlwG 3s ease-in-out infinite}
 .btT{background:linear-gradient(90deg,#e6c46e,#3ccf8e,#e6c46e,#3ccf8e) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:tlwTx 4s linear infinite;padding:2px 0}
-.btn::before{content:"";position:absolute;left:50%;top:50%;width:max(140%,120px);aspect-ratio:1;translate:-50% -50%;background:conic-gradient(from 0deg,#fff,rgba(255,255,255,.85) 10%,rgba(255,255,255,.08) 35%,rgba(255,255,255,.04) 65%,rgba(255,255,255,.6) 90%,#fff);animation:tlwSpin 4s linear infinite;z-index:-2;pointer-events:none}
+.btn::before{will-change:transform;content:"";position:absolute;left:50%;top:50%;width:max(140%,120px);aspect-ratio:1;translate:-50% -50%;background:conic-gradient(from 0deg,#fff,rgba(255,255,255,.85) 10%,rgba(255,255,255,.08) 35%,rgba(255,255,255,.04) 65%,rgba(255,255,255,.6) 90%,#fff);animation:tlwSpin 4s linear infinite;z-index:-2;pointer-events:none}
 .btn::after{content:"";position:absolute;inset:1.5px;border-radius:999px;background:linear-gradient(160deg,#16243f,#0d1628);z-index:-1;pointer-events:none}
 .btn.pri::after,.btn.on::after{background:linear-gradient(160deg,#1d3a3a,#12253a)}.btn.pri{box-shadow:0 0 20px rgba(255,255,255,.25),0 3px 10px rgba(0,0,0,.3)}
 .btn:disabled{opacity:.5}
@@ -612,14 +612,14 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 #upBar[hidden]{display:none}
 .hmHd .tr{font-size:19px!important;position:relative;z-index:1}
 #hmAy .ar,#hmAy .tr,#hmAy .hmAyB,#hmAy .ayRf{position:relative;z-index:1}#hmAy .ayRf{text-align:center;color:var(--mut);font-size:12.5px;margin:-4px 0 10px}
-.ayGl{animation:ayGl 4s ease-in-out infinite}@keyframes ayGl{50%{text-shadow:0 0 14px rgba(255,220,130,.55)}}
+.ayGl{text-shadow:0 0 10px rgba(255,220,130,.4)}@keyframes ayGl{50%{opacity:1}}
 .tlwBtn{margin:2px 0 12px}
 .tlwBtn button{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:8px 18px;border:0;background:transparent;color:#3ccf8e;font:inherit;font-size:15.5px;font-weight:700;text-shadow:0 0 10px rgba(60,207,142,.55);box-shadow:0 0 16px rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.35);isolation:isolate;animation:tlwG 3s ease-in-out infinite}
 .tlwBtn button::before{content:"";position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(from 0deg,#fff,rgba(255,255,255,.85) 10%,rgba(255,255,255,.08) 35%,rgba(255,255,255,.04) 65%,rgba(255,255,255,.6) 90%,#fff);animation:tlwSpin 4s linear infinite;z-index:-2}
 .tlwBtn button::after{content:"";position:absolute;inset:2px;border-radius:999px;background:linear-gradient(160deg,#16243f,#0d1628);z-index:-1}
 @keyframes tlwSpin{to{rotate:360deg}}
 .tlwT{background:linear-gradient(90deg,#e6c46e,#3ccf8e,#e6c46e,#3ccf8e) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 6px rgba(150,210,120,.45));animation:tlwTx 4s linear infinite;padding:2px 0}
-@keyframes tlwTx{to{background-position:-200% 0}}@keyframes tlwG{50%{box-shadow:0 0 26px rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.35)}}
+@keyframes tlwTx{to{background-position:-200% 0}}@keyframes tlwG{50%{opacity:1}}
 .tlwBtn i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e6c46e,#3ccf8e);color:#06261a;font-style:normal;font-size:15px;box-shadow:0 0 12px rgba(60,207,142,.7)}
 .hmHd .hdRef,.hmHd .btn{position:relative;z-index:1}
 .hdHd{position:relative;z-index:1;align-items:center}
@@ -635,9 +635,9 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .hdCo{position:absolute;width:34px;height:34px;border:2px solid rgba(230,196,110,.55);pointer-events:none;z-index:0}
 .hdC1{top:8px;left:8px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}.hdC2{bottom:8px;right:8px;border-left:0;border-top:0;border-radius:0 0 12px 0}
 .hdSpk{position:absolute;inset:0;pointer-events:none;z-index:0}
-.hdSpk i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe7a0;box-shadow:0 0 8px 2px rgba(255,220,130,.8);opacity:0;animation:hdFly 6s linear infinite}
+.hdSpk i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe7a0;box-shadow:0 0 8px 2px rgba(255,220,130,.8);opacity:0;top:92%;will-change:transform,opacity;animation:hdFly 6s linear infinite}
 .hdSpk i:nth-child(1){left:12%;animation-delay:0s}.hdSpk i:nth-child(2){left:30%;animation-delay:1s}.hdSpk i:nth-child(3){left:52%;animation-delay:2.2s}.hdSpk i:nth-child(4){left:70%;animation-delay:3.1s}.hdSpk i:nth-child(5){left:86%;animation-delay:4s}.hdSpk i:nth-child(6){left:42%;animation-delay:5s}
-@keyframes hdFly{0%{top:95%;opacity:0;transform:scale(.6)}15%{opacity:.9}80%{opacity:.6}100%{top:5%;opacity:0;transform:scale(1.2)}}
+@keyframes hdFly{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.9}80%{opacity:.6}100%{opacity:0;transform:translateY(-300px) scale(1.2)}}
 @media (prefers-reduced-motion:reduce){.hdSpk,.hdT,.hdOrn b,.hdQ,.hdTag{animation:none!important}}.hdRef{text-align:center;color:var(--mut);font-size:12.5px;margin:-6px 0 4px}
 .psWrap{aspect-ratio:4/5!important;width:min(340px,80vw)!important}
 .prC{padding:16px 14px 14px;background:radial-gradient(120% 90% at 50% 0%,rgba(230,196,110,.16),transparent 60%),var(--card);overflow:hidden}
@@ -658,7 +658,7 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .prList .past{opacity:.5}.prList .cur{border-color:rgba(230,196,110,.45);color:var(--tl)}
 .prList .nx{background:linear-gradient(160deg,#e6c46e,#c99a3c);color:#1b1408;box-shadow:0 6px 18px rgba(230,196,110,.35);animation:prPulse 2.4s ease-in-out infinite}.prList .nx b{color:#1b1408}
 .prList .ok::after{content:"✓";position:absolute;top:2px;left:5px;font-size:10px;color:#3ccf8e}
-@keyframes prPulse{50%{transform:translateY(-2px);box-shadow:0 10px 24px rgba(230,196,110,.5)}}
+@keyframes prPulse{50%{transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){.prList .nx{animation:none}}
 .rmC{position:relative;overflow:hidden;padding:16px 16px 14px;background:radial-gradient(90% 120% at 100% 0%,rgba(230,196,110,.22),transparent 55%),linear-gradient(160deg,#16213a,#0e1526);border:1px solid rgba(230,196,110,.35)}
 .rmC .rmL{position:absolute;left:14px;top:-4px;width:34px;animation:rmSwing 3.5s ease-in-out infinite;transform-origin:50% 0;filter:drop-shadow(0 0 10px rgba(255,200,90,.7))}
@@ -678,7 +678,7 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .evNum{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;text-align:center;line-height:1.1;background:conic-gradient(#e6c46e var(--p),rgba(255,255,255,.07) 0);position:relative;animation:evGlow 3s ease-in-out infinite}
 .evNum::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#121a2e}
 .evNum b,.evNum small{position:relative}.evNum b{display:block;font:800 30px "Almarai",system-ui;color:#f3d58a}.evNum small{font-size:11px;color:var(--mut)}
-@keyframes evGlow{50%{box-shadow:0 0 22px rgba(230,196,110,.35)}}
+@keyframes evGlow{50%{opacity:1}}
 .evT{flex:1;min-width:0}.evT b{display:block;font-size:17px;color:var(--ink);line-height:1.6}.evT span{display:block;font-size:12px;color:var(--mut);line-height:1.7}
 .evT p{margin:4px 0 0;font-size:12.5px;color:var(--ink);line-height:1.8;background:rgba(230,196,110,.08);border-radius:10px;padding:4px 10px;border-inline-start:3px solid var(--tl)}
 .evList{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:none}.evList::-webkit-scrollbar{display:none}
@@ -690,7 +690,7 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .rmT .on{background:linear-gradient(160deg,rgba(230,196,110,.25),rgba(230,196,110,.08));border:1px solid rgba(230,196,110,.5);color:var(--tl)}
 .rmCd{text-align:center;font-size:13px;color:var(--ink);margin-top:4px}.rmCd b{font:800 24px "Almarai",system-ui;color:#f3d58a;direction:ltr;display:inline-block;margin:0 6px;font-variant-numeric:tabular-nums}
 .huHm{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;border:1px solid rgba(230,196,110,.4);background:radial-gradient(90% 120% at 0% 0%,rgba(230,196,110,.18),transparent 60%),linear-gradient(160deg,#16213f,#0f1629)}
-.huK{width:52px;height:52px;filter:drop-shadow(0 0 10px rgba(230,196,110,.6));animation:huK 4s ease-in-out infinite}@keyframes huK{50%{filter:drop-shadow(0 0 20px rgba(255,220,130,.95))}}
+.huK{width:52px;height:52px;filter:drop-shadow(0 0 14px rgba(255,220,130,.8));animation:huK 4s ease-in-out infinite}@keyframes huK{50%{transform:scale(1.08)}}
 .huHmT b{display:block;font-size:16px;color:var(--tl)}.huHmT small{color:var(--mut);font-size:12px}
 .huHmB{grid-column:1/-1;display:flex;gap:8px;margin-top:6px}.huHmB .btn{flex:1}
 .huStage{margin:10px 0 6px;border-radius:14px;overflow:hidden;border:1px solid rgba(230,196,110,.35);aspect-ratio:360/230;background:#0d1a33}.huStage svg{display:block;width:100%;height:100%}
@@ -757,14 +757,14 @@ body.mnOn #mn .mnI,body.mnOn #mn .mnG{animation:mnIn .45s cubic-bezier(.2,.8,.2,
 .hmGrid button[data-pic]{position:relative;overflow:hidden}
 .hmGrid button[data-pic]::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,236,180,.28),transparent);transform:skewX(-18deg);animation:shine 6s ease-in-out infinite;pointer-events:none}
 .hmGrid button[data-pic]:nth-child(2)::after{animation-delay:1s}.hmGrid button[data-pic]:nth-child(3)::after{animation-delay:2s}.hmGrid button[data-pic]:nth-child(4)::after{animation-delay:3s}.hmGrid button[data-pic]:nth-child(5)::after{animation-delay:4s}.hmGrid button[data-pic]:nth-child(6)::after{animation-delay:5s}
-@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+@keyframes shine{0%,70%{transform:skewX(-18deg) translateX(0)}100%{transform:skewX(-18deg) translateX(430%)}}
 .hmGrid .hp img{transition:transform .5s}.hmGrid button[data-pic]:active .hp img{transform:scale(1.08)}
-.nhDome{animation:archIn 1s ease-out both,domeFloat 5s 1s ease-in-out infinite!important}
-@keyframes domeFloat{0%,100%{transform:translateY(0);filter:brightness(1) saturate(1) drop-shadow(0 0 14px rgba(60,207,142,.45)) drop-shadow(0 0 2px rgba(255,230,160,.3))}50%{transform:translateY(-5px);filter:brightness(1.28) saturate(1.25) drop-shadow(0 0 34px rgba(60,207,142,.95)) drop-shadow(0 0 14px rgba(255,225,140,.75))}}
-.nhMoon{animation:moonGlow 5s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,224,140,.7))}
-@keyframes moonGlow{0%,100%{transform:translate(0,0) rotate(0);filter:drop-shadow(0 0 6px rgba(255,224,140,.55))}25%{transform:translate(-7px,-3px) rotate(-10deg)}50%{transform:translate(-2px,4px) rotate(-4deg);filter:drop-shadow(0 0 22px rgba(255,224,140,1)) drop-shadow(0 0 40px rgba(255,210,110,.6))}75%{transform:translate(6px,-2px) rotate(8deg)}}
+.nhDome{animation:archIn 1s ease-out both,domeFloat 5s 1s ease-in-out infinite!important;filter:brightness(1.15) saturate(1.15) drop-shadow(0 0 22px rgba(60,207,142,.55))!important;will-change:transform}
+@keyframes domeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.nhMoon{animation:moonGlow 5s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(255,224,140,.9));will-change:transform}
+@keyframes moonGlow{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-7px,-3px) rotate(-10deg)}50%{transform:translate(-2px,4px) rotate(-4deg) scale(1.06)}75%{transform:translate(6px,-2px) rotate(8deg)}}
 .nhPr{animation:prGlow 3s ease-in-out infinite}
-@keyframes prGlow{50%{box-shadow:0 0 0 1px rgba(230,196,110,.5),0 0 22px rgba(230,196,110,.25)}}
+@keyframes prGlow{50%{opacity:1}}
 .nhTimes span.on{animation:prGlow 3s ease-in-out infinite}
 .spk{position:absolute;inset:0;pointer-events:none;z-index:0}
 .spk i{position:absolute;bottom:-8px;width:4px;height:4px;border-radius:50%;background:#f3d98a;box-shadow:0 0 8px 2px rgba(243,217,138,.7);opacity:0;animation:spkUp 7s linear infinite}
@@ -1783,7 +1783,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=80;
+const APP_VER=81;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2381,7 +2381,7 @@ function prCard(){const el=$("prC");if(!el||$("vHome").hidden)return;const now=n
 setInterval(()=>{try{prCard();rmTick()}catch(e){}},1000);
 function btWrap(b){if(b.childNodes.length===1&&b.firstChild.className==="btT")return;if(!b.textContent.trim())return;const sp=document.createElement("span");sp.className="btT";while(b.firstChild)sp.appendChild(b.firstChild);b.appendChild(sp)}
 document.querySelectorAll(".btn").forEach(btWrap);
-new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(t.nodeType!==1)continue;if(t.classList.contains("btn"))btWrap(t);else if(t.querySelectorAll)t.querySelectorAll(".btn").forEach(btWrap)}}).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(t.nodeType===1&&t.classList.contains("btn")){btWrap(t);continue}for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.classList.contains("btn"))btWrap(n);else if(n.firstElementChild)n.querySelectorAll(".btn").forEach(btWrap)}}}).observe(document.body,{childList:true,subtree:true});
 $("tlwGo").onclick=()=>{const ls=S.settings.lastRead;openRead("q")};
 $("hmPr").onclick=()=>$("prC").scrollIntoView({behavior:"smooth",block:"center"});
 setInterval(()=>{try{homeLive()}catch(e){}},30000);
@@ -2394,6 +2394,10 @@ function locAuto(force){if(!navigator.geolocation||(!force&&S.settings.locOff))r
 setTimeout(()=>locAuto(false),1500);
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="prLoc")locAuto(true)});
 $("ptGps").onclick=()=>{$("ptNow").textContent="مقام معلوم ہو رہا ہے…";locAuto(true)};
+{const st=document.createElement("style");st.textContent=".anOff,.anOff *,.anOff *::before,.anOff *::after,html.scl *,html.scl *::before,html.scl *::after{animation-play-state:paused!important}";document.head.appendChild(st);
+ const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("anOff",!e.isIntersecting)),{rootMargin:"80px"});
+ const watch=()=>document.querySelectorAll(".card,.hero,.nh,.tlwBtn,section > header").forEach(el=>{if(!el.__io){el.__io=1;io.observe(el)}});watch();setTimeout(watch,3000);
+ let sT=0;addEventListener("scroll",()=>{document.documentElement.classList.add("scl");clearTimeout(sT);sT=setTimeout(()=>document.documentElement.classList.remove("scl"),180)},{passive:true,capture:true})}
 /* ---------- prayer times (Karachi method, Hanafi Asr), offline ---------- */
 const CITIES={karachi:["کراچی",24.8607,67.0011],lahore:["لاہور",31.5204,74.3587],islamabad:["اسلام آباد",33.6844,73.0479],rawalpindi:["راولپنڈی",33.5651,73.0169],faisalabad:["فیصل آباد",31.4504,73.1350],multan:["ملتان",30.1575,71.5249],hyderabad:["حیدرآباد",25.3960,68.3578],peshawar:["پشاور",34.0151,71.5249],quetta:["کوئٹہ",30.1798,66.9750],sialkot:["سیالکوٹ",32.4945,74.5229],gujranwala:["گوجرانوالہ",32.1877,74.1945],madina:["مدینہ منورہ",24.4672,39.6111],makkah:["مکہ مکرمہ",21.4225,39.8262]};
 function myLoc(){const c=S.settings.loc;if(c&&c.lat)return c;const k=CITIES[S.settings.city||"karachi"]||CITIES.karachi;return {lat:k[1],lng:k[2],name:k[0]}}
