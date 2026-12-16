@@ -625,13 +625,13 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .hdHd{position:relative;z-index:1;align-items:center}
 .hdT{font-size:17px!important;font-weight:700;background:linear-gradient(90deg,#c9a24f,#fff1c2,#e6c46e,#c9a24f) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:hdShine 4s linear infinite}
 @keyframes hdShine{to{background-position:-250% 0}}
-.hdTag{border:1px solid rgba(230,196,110,.45);border-radius:20px;padding:1px 10px;color:var(--tl)!important;background:rgba(230,196,110,.08);animation:hdTagP 3s ease-in-out infinite}
-@keyframes hdTagP{50%{box-shadow:0 0 12px rgba(230,196,110,.45)}}
+.hdTag{box-shadow:0 0 8px rgba(230,196,110,.3);border:1px solid rgba(230,196,110,.45);border-radius:20px;padding:1px 10px;color:var(--tl)!important;background:rgba(230,196,110,.08);animation:hdTagP 3s ease-in-out infinite}
+@keyframes hdTagP{50%{opacity:.82}}
 .hdOrn{display:flex;align-items:center;gap:8px;margin:2px 18px 4px;position:relative;z-index:1}.hdOrn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(230,196,110,.7),transparent)}
 .hdOrn b{color:#e6c46e;font-size:13px;animation:hdSpin 6s linear infinite;display:inline-block;text-shadow:0 0 8px rgba(230,196,110,.8)}
 @keyframes hdSpin{to{transform:rotate(360deg)}}
 .hdQ{color:#e6c46e;font-size:22px;opacity:.75;margin:0 4px;text-shadow:0 0 10px rgba(230,196,110,.6);animation:hdQ 3.5s ease-in-out infinite}
-@keyframes hdQ{50%{opacity:1;text-shadow:0 0 18px rgba(255,220,130,1)}}
+@keyframes hdQ{50%{opacity:1}}
 .hdCo{position:absolute;width:34px;height:34px;border:2px solid rgba(230,196,110,.55);pointer-events:none;z-index:0}
 .hdC1{top:8px;left:8px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}.hdC2{bottom:8px;right:8px;border-left:0;border-top:0;border-radius:0 0 12px 0}
 .hdSpk{position:absolute;inset:0;pointer-events:none;z-index:0}
@@ -1463,9 +1463,10 @@ function renderIbadat(){
 }
 document.querySelectorAll("#ibN,#ibT,#ibW").forEach(u=>u.onclick=e=>{const rd=e.target.closest("button[data-read]");if(rd){openRead(rd.dataset.read);return}const b=e.target.closest("button[data-ib]");if(!b)return;const id=b.dataset.ib;editDay(cur,d=>{d.ib=d.ib||{};d.ib[id]=!d.ib[id]});renderIbadat()});
 
-let NAVS=[],NAVR=false,CURV="",SHOWT=0;
+let NAVS=(()=>{try{const a=JSON.parse(sessionStorage.getItem("mk-navs")||"[]");return Array.isArray(a)?a.slice(-30):[]}catch(e){return[]}})(),NAVR=false,CURV="",SHOWT=0;
+function navSave(){try{sessionStorage.setItem("mk-navs",JSON.stringify(NAVS))}catch(e){}}
 function tabOf(v){if(v==="ibadat"){const b=[...$("ibTabs").children].find(x=>x.getAttribute("aria-pressed")==="true");return b&&b.dataset.g}if(v==="hadith")return hdTab;if(v==="hu"&&window.huMode)return huMode();return ""}
-function navTab(v,old,g){if(!NAVR&&CURV===v&&old&&old!==g&&Date.now()-SHOWT>400)NAVS.push({v,t:old})}
+function navTab(v,old,g){if(!NAVR&&CURV===v&&old&&old!==g&&Date.now()-SHOWT>400){NAVS.push({v,t:old});navSave()}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hu]");if(!b)return;navH("hu");show("hu");scrollTo(0,0);huOpen(b.dataset.hu)});
 window.huSwitch=m=>navTab("hu",window.huMode&&huMode(),m);
 const OFFL=["img/bg/cloud1.webp", "img/bg/cloud2.webp", "img/bg/desert1.webp", "img/bg/desert2.webp", "img/bg/earth1.webp", "img/bg/earth2.webp", "img/bg/earth3.webp", "img/bg/flower1.webp", "img/bg/gold1.webp", "img/bg/jannah1.webp", "img/bg/jannah2.webp", "img/bg/kaaba1.webp", "img/bg/kaaba2.webp", "img/bg/light1.webp", "img/bg/light2.webp", "img/bg/light3.webp", "img/bg/madina1.webp", "img/bg/madina2.webp", "img/bg/p_dates.webp", "img/bg/p_dunes.webp", "img/bg/p_garden.webp", "img/bg/p_lake.webp", "img/bg/p_lantern.webp", "img/bg/p_masjid.webp", "img/bg/p_rays.webp", "img/bg/p_rehal.webp", "img/bg/p_rug.webp", "img/bg/p_tasbih.webp", "img/bg/sea1.webp", "img/bg/sea2.webp", "img/bg/sky1.webp", "img/bg/sky2.webp", "img/bg/sky3.webp", "img/dome.png", "img/dome.webp", "img/ex/birddog.jpg", "img/ex/bridge.jpg", "img/ex/deadbug.jpg", "img/ex/plank.jpg", "img/ex/squat.jpg", "img/ex/walk.jpg", "img/ex/wallpush.jpg", "img/ex/wind.jpg", "img/hero.jpg", "img/madina.jpg", "img/mishkat-logo.webp", "img/mk/badi.webp", "img/mk/beri.webp", "img/mk/dryfruit.webp", "img/mk/ghee.webp", "img/mk/shilajit-honey.webp", "img/mk/shilajit.webp", "img/pt/p1.webp", "img/pt/p2.webp", "img/pt/p3.webp", "img/pt/p4.webp", "img/pt/p5.webp", "img/pt/p6.webp", "img/pt/p7.webp", "img/pt/p8.webp", "img/pt/p9.webp", "img/hizb/h1.webp", "img/hizb/h2.webp", "img/hizb/h3.webp", "img/hizb/h4.webp", "img/splash.jpg", "img/t/cal.webp", "img/t/drd.webp", "img/t/dua.webp", "img/t/hadith.webp", "img/t/hizb.webp", "img/t/ib2.webp", "img/t/ibadat.webp", "img/t/kh.webp", "img/t/qb.webp", "img/t/quran.webp", "img/t/record.webp", "img/t/rep.webp", "img/t/ts.webp", "data/dh.json", "data/di-audio.json", "data/hd.json", "data/hu-data.js", "data/hu.js", "quran.json", "index.html", "./"];
@@ -1792,7 +1793,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=84;
+const APP_VER=85;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2587,7 +2588,7 @@ setTimeout(()=>setFetch(),3000);
 /* ---------- admin login + editor ---------- */
 function show(v){
   if(["today","health","ex","avoid","mk"].includes(v))v="home";
-  v=["home","dua","hadith","ibadat","ex","avoid","health","record","cal","ts","kh","qb","rep","ib2","hu"].includes(v)?v:"home";if(!NAVR&&CURV&&v!==CURV){if(v==="home")NAVS=[];else NAVS.push({v:CURV,t:tabOf(CURV)})}CURV=v;SHOWT=Date.now();$("vIb2").hidden=v!=="ib2";$("vHu").hidden=v!=="hu";if(v!=="hu"&&window.huStop)huStop();if(v==="ib2")ib2Render();$("vTs").hidden=v!=="ts";$("vKh").hidden=v!=="kh";$("vQb").hidden=v!=="qb";$("vRep").hidden=v!=="rep";if(v==="ts")tsRender();if(v==="kh")khRender();if(v==="qb")qbInit();if(v==="rep")repRender();$("vCal").hidden=v!=="cal";mkAdPut(v);if(v==="cal")calRender();if(v==="record"){azUI();dqUI()}
+  v=["home","dua","hadith","ibadat","ex","avoid","health","record","cal","ts","kh","qb","rep","ib2","hu"].includes(v)?v:"home";if(!NAVR&&CURV&&v!==CURV){if(v==="home")NAVS=[];else NAVS.push({v:CURV,t:tabOf(CURV)})}CURV=v;navSave();SHOWT=Date.now();$("vIb2").hidden=v!=="ib2";$("vHu").hidden=v!=="hu";if(v!=="hu"&&window.huStop)huStop();if(v==="ib2")ib2Render();$("vTs").hidden=v!=="ts";$("vKh").hidden=v!=="kh";$("vQb").hidden=v!=="qb";$("vRep").hidden=v!=="rep";if(v==="ts")tsRender();if(v==="kh")khRender();if(v==="qb")qbInit();if(v==="rep")repRender();$("vCal").hidden=v!=="cal";mkAdPut(v);if(v==="cal")calRender();if(v==="record"){azUI();dqUI()}
   $("vHome").hidden=v!=="home";if(v==="home"){const h=$("vHome");h.classList.remove("anim");void h.offsetWidth;h.classList.add("anim")}$("vHadith").hidden=v!=="hadith";$("vDua").hidden=v!=="dua";if(v==="dua"){$("duaList").innerHTML=DUA.map(d=>`<div class="duaI"><p class="qt" lang="ar" dir="rtl">${esc(d[0])}</p><p>${esc(d[1])}</p><small>${esc(d[2])}</small></div>`).join("")}if(v==="hadith"){hdInit();$("hdList").innerHTML=HADITH.map((h,i)=>`<div class="hdI"><b style="color:var(--am);font-weight:600">${i+1}.</b> ${esc(h[0])}<small>${esc(h[1])}</small></div>`).join("")}document.querySelector(".wrap").classList.toggle("wide",v==="home");$("tHome").setAttribute("aria-pressed",String(v==="home"));if(v==="home")renderHome();
   $("vToday").hidden=v!=="today";$("vIbadat").hidden=v!=="ibadat";$("vEx").hidden=v!=="ex";$("tEx").setAttribute("aria-pressed",String(v==="ex"));$("tIbadat").setAttribute("aria-pressed",String(v==="ibadat"));$("vAvoid").hidden=v!=="avoid";$("tAvoid").setAttribute("aria-pressed",String(v==="avoid"));$("vHealth").hidden=v!=="health";$("vHist").hidden=v!=="record";
   const HV=["today","health","ex","avoid"].includes(v);$("tToday").setAttribute("aria-pressed",String(HV));$("tIbadat").setAttribute("aria-pressed",String(["ibadat","dua","hadith"].includes(v)));$("tHome").setAttribute("aria-pressed",String(v==="home"));$("tHist").setAttribute("aria-pressed",String(v==="record"));
