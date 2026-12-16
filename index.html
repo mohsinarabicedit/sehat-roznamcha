@@ -711,8 +711,9 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .btT{background-size:100% 100%!important}
 #tlwGo,#tlwGo *{animation:revert!important}
 #tlwGo::before{display:block!important}#tlwGo{box-shadow:0 0 16px rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.35)!important;animation:none!important}
-.hdSpk,.hdCo,.spk,.hmGrid button[data-pic]::after{display:none!important}
-.hdT,.hdTag,.hdOrn b,.hdQ,.ayGl,.rmC .rmL,.huK,.nCont,.prPulse{animation:none!important}
+#hmAy .hdSpk,#hmAy .hdCo{display:none!important}
+.hdT{animation:none!important}#hmAy .hdTag,#hmAy .hdOrn b,#hmAy .hdQ,.ayGl,.nCont{animation:none!important}
+.evC{padding:10px 12px 8px!important}.evC .evNum{width:64px!important;height:64px!important}.evC .evNum b{font-size:24px!important}.evC .evNum::before{inset:6px!important}.evC .evT p{font-size:12.5px;margin:4px 0 0;padding:4px 8px}.evC .evT b{font-size:17px}.evC .evH{margin-bottom:4px}
 .msInfo{color:var(--mut);font-size:13px;margin:4px 0 10px;text-align:center}.msCont{width:100%;margin-bottom:8px}
 .jzG{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jzG button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:8px;align-items:center;text-align:start;padding:8px 10px;border-radius:14px;border:1px solid rgba(230,196,110,.3);background:linear-gradient(160deg,#16243f,#0d1628);color:var(--ink);font:inherit;cursor:pointer}
 .jzG i{grid-row:1/4;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#f3d58a,#c9a24f);color:#1a1306;font-weight:700}
@@ -1791,7 +1792,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=83;
+const APP_VER=84;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2316,7 +2317,7 @@ function evCard(){const el=$("evC");if(!el)return;const t0=new Date();t0.setHour
  F.sort((a,b)=>a.i-b.i);if(!F.length){el.hidden=true;return}const m=F[0],gd=d=>d.toLocaleDateString("ur-PK",{day:"numeric",month:"long"});
  const p=Math.max(4,Math.round((1-Math.min(m.i,60)/60)*100));el.classList.toggle("evToday",m.i===0||(m.e[5]&&m.i===1));
  const pv=d=>{const x=new Date(d);x.setDate(x.getDate()-1);return x},nI=f=>f.e[5]?f.i-1:f.i,when=f=>f.e[5]?`${gd(pv(f.d))} کی شام سے`:`${f.e[3]} · ${gd(f.d)}`,mi=nI(m);
- el.innerHTML=`<div class="evH"><span>✦ اسلامی دن</span><small>ان شاء اللہ</small></div><div class="evMain"><div class="evNum" style="--p:${p}%">${mi<=0?`<b style="font-size:19px">${m.e[5]&&mi===0?"آج رات":"آج"}</b>`:`<b>${mi}</b><small>دن باقی</small>`}</div><div class="evT"><b>${m.e[2]}</b><span>${when(m)}</span><p>${m.e[4]}</p></div></div><div class="evList">${F.slice(1,7).map(f=>`<div><b>${f.e[2]}</b><i>${nI(f)}</i> دن · ${gd(f.e[5]?pv(f.d):f.d)}</div>`).join("")}</div>`}
+ el.innerHTML=`<div class="evH"><span>✦ اسلامی دن</span><small>ان شاء اللہ</small></div><div class="evMain"><div class="evNum" style="--p:${p}%">${mi<=0?`<b style="font-size:19px">${m.e[5]&&mi===0?"آج رات":"آج"}</b>`:`<b>${mi}</b><small>دن باقی</small>`}</div><div class="evT"><b>${m.e[2]}</b><span>${when(m)}</span><p>${m.e[4]}</p></div></div>`}
 function rmTick(){const el=$("rmC");if(!el||!el.dataset.rm||!$("rmCd"))return;const now=new Date(),pt=prayTimes(now),sec=now.getHours()*3600+now.getMinutes()*60+now.getSeconds(),se=pt.fajr,ift=pt.maghrib;
  $("rmSe").querySelector("b").textContent=fmtT(se);$("rmIf").querySelector("b").textContent=fmtT(ift);
  let tgt,lb;if(sec<se*60){tgt=se*60;lb="سحری ختم ہونے میں"}else if(sec<ift*60){tgt=ift*60;lb="افطار میں"}else{tgt=(prayTimes(new Date(now.getTime()+864e5)).fajr)*60+86400;lb="اگلی سحری ختم ہونے میں"}
