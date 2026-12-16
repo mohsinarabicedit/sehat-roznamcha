@@ -663,6 +663,7 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
   <button data-m="rep" class="mnI"><i data-ic="rep"></i>رپورٹ اور لگاتار دن <small>نماز، قرآن، وظائف، درود</small></button>
   <div class="mnG">میرا</div>
   <button data-m="record" class="mnI"><i data-ic="record"></i>نماز کے اوقات اور سیٹنگ</button>
+  <button type="button" class="mnI" id="updMn"><i data-ic="dl"></i>اپڈیٹ چیک کریں <small id="updVer"></small></button>
   <button type="button" class="mnI instB" id="instMn" hidden><i data-ic="dl"></i>ایپ انسٹال کریں <small>فون پر ایپ، بغیر کسی وارننگ</small></button>
   <div class="instHelp" id="instHelp" hidden></div>
   </div>
@@ -1587,7 +1588,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=61;
+const APP_VER=62;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -1650,17 +1651,19 @@ $("tfShX").onclick=tfClose;$("tfSh").onclick=e=>{if(e.target.id==="tfSh")tfClose
 $("tfShPlay").onclick=()=>{if(!TFA)return;const [n,a]=TFA;tfClose();ayGo(n,a)};
 
 /* in-app update: the APK opens the live site, so a new version only needs a tap, never a new APK */
-async function upCheck(){try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();
-  if(j.v>APP_VER&&sessionStorage.getItem("upNo")!==String(j.v)){$("upTx").textContent="نیا اپڈیٹ آ گیا ہے"+(j.note?": "+j.note:"");$("upGo").hidden=false;$("upNo").textContent="بعد میں";$("upBar").hidden=false;
-    $("upGo").onclick=upDo;$("upNo").onclick=()=>{sessionStorage.setItem("upNo",String(j.v));$("upBar").hidden=true}}}catch(e){}}
+async function upCheck(man){try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();
+  if(man&&!(j.v>APP_VER)){$("upTx").textContent="آپ کے پاس تازہ ترین ورژن ہے ✓ (ورژن "+APP_VER+")";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true};return}
+  if(j.v>APP_VER&&(man||sessionStorage.getItem("upNo")!==String(j.v))){$("upTx").textContent="نیا اپڈیٹ آ گیا ہے"+(j.note?": "+j.note:"");$("upGo").hidden=false;$("upNo").textContent="بعد میں";$("upBar").hidden=false;
+    $("upGo").onclick=upDo;$("upNo").onclick=()=>{sessionStorage.setItem("upNo",String(j.v));$("upBar").hidden=true}}}catch(e){if(man){$("upTx").textContent="انٹرنیٹ نہیں ملا، دوبارہ کوشش کریں";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}}}
 async function upDo(){$("upGo").textContent="اپڈیٹ ہو رہا ہے…";$("upGo").disabled=true;
   try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
   try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=="sehat-audio").map(k=>caches.delete(k)))}catch(e){}
   location.reload()}
-function upNews(){try{const seen=+localStorage.getItem("sehat-ver")||0;localStorage.setItem("sehat-ver",String(APP_VER));if(!seen||seen>=APP_VER)return;
+function upNews(){try{const seen=+localStorage.getItem("sehat-ver")||0;localStorage.setItem("sehat-ver",String(APP_VER));if(seen>=APP_VER||(!seen&&!localStorage.getItem(KEY)))return;
   $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: قرآن پاک میں ترجمہ کنز الایمان اور آیت پھر ترجمہ کی آواز، تفسیر صراط الجنان، لگاتار دن، اور «مزید عبادات» (صبح و شام، قضا، روزے، زکوٰۃ)";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
 let upLast=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-upLast>15*60e3){upLast=Date.now();upCheck()}});
 setTimeout(()=>{upNews();upLast=Date.now();upCheck()},2500);
+{const b=$("updMn");if(b){$("updVer").textContent="آپ کا ورژن: "+APP_VER;b.onclick=()=>{mnClose();upCheck(true)}}}
 
 async function openRead(key){
   $("rdBody").onscroll=null;ayStop();tfClose();TRX=null;
