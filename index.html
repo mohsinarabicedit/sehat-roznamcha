@@ -1799,7 +1799,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
   ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=86;
+const APP_VER=87;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -1869,7 +1869,7 @@ const PBG=[[/آسمان|ستار|کہکشاں|برج|سورج اور چاند/,[
  [/بارش|بادل|ہوائیں|ہوا |بجلی|کڑک/,["cloud2","cloud1"]],[/جنت|باغ|پھل|درخت|سبزہ|کھیت/,["jannah1","jannah2","flower1"]],[/نور|روشنی|ہدایت|اندھیر/,["light1","light2","light3"]],
  [/زمین|پہاڑ/,["earth1","earth2","earth3"]],[/صبر|مصیبت|آزما|تنگی|سختی|خوف|غم/,["desert2","desert1","light2"]],[/رسول|نبی|درود/,["madina1","madina2"]],
  [/کعبہ|حرم|حج|قبلہ|مسجد|نماز|سجد/,["kaaba1","kaaba2"]],[/رحمت|بخش|توبہ|معاف|مغفرت/,["light2","gold1","light3"]]];
-const PDEF=["gold1","light3","light2","earth3","jannah1","sky3"],APP_URL="https://mohsinarabicedit.github.io/sehat-roznamcha/";
+const PDEF=["gold1","light3","light2","earth3","jannah1","sky3"],APP_URL="https://sunnat-e-suls.pages.dev/";
 const PS={kind:"ay",n:0,a:0,hd:null,nsh:"",bgs:[],i:0,blob:null,txt:""};
 function psBgs(t){const L=[];for(const [r,b] of PBG2)if(r.test(t))L.push(...b);const k=dayIx()%PD2.length;return [...new Set([...L,...PD2.slice(k),...PD2.slice(0,k)])]}
 function psLoad(src){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src})}
