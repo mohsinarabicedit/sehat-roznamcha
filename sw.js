@@ -1,4 +1,4 @@
-const CACHE="sehat-v96";
+const CACHE="sehat-v97";
 const FILES=["./","quran.json","fonts/AlQalamQuranMajeed.ttf","fonts/UthmanTahaNaskh.ttf","fonts/Almarai-ExtraBold.ttf","manifest.webmanifest","icons/night-192.png","icons/night-512.png","fonts/JameelNooriNastaleeq.woff2","reminders.ics","img/dome.webp","img/pt/p1.webp","img/pt/p2.webp","img/pt/p3.webp","img/pt/p4.webp","img/pt/p5.webp","img/pt/p6.webp","img/pt/p7.webp","img/pt/p8.webp","img/pt/p9.webp","img/mishkat-logo.webp","data/hd.json","data/di-audio.json","img/t/quran.webp","img/t/hizb.webp","img/t/ibadat.webp","img/t/drd.webp","img/t/ts.webp","img/t/dua.webp","img/t/hadith.webp","img/t/qb.webp","img/t/cal.webp","img/t/kh.webp","img/t/rep.webp","img/t/record.webp","img/t/ib2.webp","audio/azan.webm","audio/azan-fajr.webm","data/hu-data.js","data/hu.js","data/hu-book.json","data/dh.json","img/hizb/h1.webp","img/hizb/h2.webp","img/hizb/h3.webp","img/hizb/h4.webp"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=="sehat-audio"&&k!=="sehat-offline").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -8,7 +8,7 @@ self.addEventListener("fetch",e=>{
   // v88: Quran audio goes straight to the network while online. Routing it through the worker (and answering the player's
   // mid-file range requests with the whole saved file) made long recitations stop half-way, also with the screen off.
   // The saved copy is used only when there is no internet.
-  if(u.origin!==location.origin){if(u.hostname==="cdn.jsdelivr.net"){e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(RT).then(x=>x.put(e.request,c)))}return r}).catch(()=>caches.match(e.request).then(m=>m||Response.error())));return}if(/\.mp3$/.test(u.pathname))e.respondWith(self.navigator.onLine===false?auOff(e.request,u.href):fetch(e.request).catch(()=>auOff(e.request,u.href)));return}
+  if(u.origin!==location.origin){if(u.hostname==="cdn.jsdelivr.net"){e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(RT).then(x=>x.put(e.request,c)))}return r}).catch(()=>caches.match(e.request).then(m=>m||Response.error())));return}if(/\.mp3$/.test(u.pathname)&&self.navigator.onLine===false)e.respondWith(auOff(e.request,u.href));return}
   if(u.pathname.endsWith("version.json"))return;
   // v90: the saved copy opens at once (home no longer waits on a slow or missing connection);
   // a fresh copy is fetched in the background and used from the next opening. A new version still arrives through
