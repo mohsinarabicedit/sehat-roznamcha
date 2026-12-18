@@ -1872,7 +1872,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>a.play());M.setActionHandler("pause",()=>a.pause());M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=93;
+const APP_VER=94;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2034,7 +2034,7 @@ async function upDo(){$("upGo").textContent="اپڈیٹ ہو رہا ہے…";$("
   try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
   try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=="sehat-audio"&&k!=="sehat-offline").map(k=>caches.delete(k)));const o=await caches.open("sehat-offline");for(const r of await o.keys())if(/\/(index\.html)?$/.test(new URL(r.url).pathname))await o.delete(r)}catch(e){}
   /* v93: fetch the new page past every cache, so one tap is enough and the bar does not come back */
-  try{await fetch("./",{cache:"reload"});await fetch("index.html",{cache:"reload"});await fetch("sw.js",{cache:"reload"})}catch(e){}
+  try{await fetch("./",{cache:"reload"});await fetch("sw.js",{cache:"reload"})}catch(e){}
   location.replace(location.pathname+"?u="+Date.now()+location.hash)}
 function upNews(){try{const seen=+localStorage.getItem("sehat-ver")||0;localStorage.setItem("sehat-ver",String(APP_VER));if(seen>=APP_VER||(!seen&&!localStorage.getItem(KEY)))return;
   $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: نماز کے اوقات اب آپ کی لوکیشن کے حساب سے، «قرآن پاک کی تلاوت» کا بٹن، آج کی آیت پر اینیمیشن، حج و عمرہ کی مکمل کتاب";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
