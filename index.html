@@ -384,7 +384,7 @@ body{background:radial-gradient(130% 55% at 50% -12%,#18264f 0%,rgba(10,15,29,0)
 .nhDome{position:absolute;left:4px;bottom:34px;width:46%;max-width:240px;filter:drop-shadow(0 0 20px rgba(60,207,142,.45));animation:archIn 1s ease-out both}
 html[dir=ltr] .nhDome{left:auto;right:4px}
 .nhMoon{position:absolute;left:46%;top:16px;width:30px;height:30px}
-html[dir=ltr] .nhMoon{left:auto;right:46%}
+html[dir=ltr] .nhMoon{left:16px;right:auto;top:14px;width:26px;height:26px;opacity:.9}
 .nhTx{position:relative;z-index:1;margin-inline-start:auto;width:56%;text-align:start}
 .nhTx small{display:block;color:var(--mut);font-size:13px;line-height:1.7}
 .nhTx b{display:block;font-size:24px;color:var(--tl);line-height:1.6;font-weight:600}
@@ -805,7 +805,18 @@ body.onHome{background-image:radial-gradient(130% 55% at 50% -12%,#18264f 0%,rgb
 .onHome #hmHero::after{content:"";position:absolute;inset:auto 4% -1px 4%;height:14px;z-index:0;border:1.5px solid rgba(230,196,110,.55);border-bottom:0;border-radius:200px 200px 0 0/14px 14px 0 0;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);animation:hmArc 6s ease-in-out infinite}
 @keyframes hmArc{50%{border-color:rgba(230,196,110,.9);filter:drop-shadow(0 0 6px rgba(230,196,110,.55))}}
 .onHome .nhDome{filter:drop-shadow(0 10px 26px rgba(60,207,142,.38))}
-.onHome /* v93: home polish */
+.onHome /* v95: more beautiful home */
+#vHome .nh{background-image:radial-gradient(ellipse 60% 80% at 70% 110%,rgba(230,196,110,.10),transparent 60%),radial-gradient(1.3px 1.3px at 12% 10%,#fffa,transparent),radial-gradient(1.2px 1.2px at 30% 18%,#fff9,transparent),radial-gradient(1.4px 1.4px at 52% 8%,#fffa,transparent),radial-gradient(1.2px 1.2px at 88% 30%,#fff9,transparent),radial-gradient(circle at 22% 100%,rgba(60,207,142,.30),transparent 52%),linear-gradient(180deg,#0f1d40,#0a0f1d)}
+#vHome .nhTx{position:relative;z-index:1}
+#vHome #hmHi{font-family:"Noori",serif;font-size:26px;color:#fff3cc;text-shadow:0 2px 10px rgba(230,196,110,.35)}
+#vHome #hmDate{display:inline-block;margin-top:4px;padding:3px 12px;border-radius:14px;border:1px solid rgba(230,196,110,.35);background:rgba(10,15,29,.45);color:#f3e6c3}
+#hmGrid>button{background:linear-gradient(160deg,rgba(230,196,110,.10),rgba(60,207,142,.06) 45%,rgba(255,255,255,.02))!important;border:1px solid rgba(230,196,110,.28)!important;border-radius:18px!important;position:relative;overflow:hidden}
+#hmGrid>button::before{content:"";position:absolute;inset:0 30% auto;height:2px;background:linear-gradient(90deg,transparent,#e6c46e,transparent);opacity:.7}
+#hmGrid>button b{color:#f6e2a6}
+#hmGrid .hp img{filter:drop-shadow(0 4px 10px rgba(230,196,110,.35))}
+#vHome .card{border:1px solid rgba(230,196,110,.2)}
+#vHome .prList>div.cur{box-shadow:0 0 0 2px #e6c46e,0 6px 18px rgba(230,196,110,.35)}
+/* v93: home polish */
 #vHome .nh{border:1px solid rgba(230,196,110,.38);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.03),inset 0 -40px 60px rgba(60,207,142,.06)}
 #vHome .nh::after{content:"";position:absolute;inset:8px;border-radius:16px;border:1px dashed rgba(230,196,110,.18);pointer-events:none}
 #vHome .nhPr{background:linear-gradient(135deg,rgba(60,207,142,.18),rgba(230,196,110,.14));border-color:rgba(230,196,110,.5);box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -1402,7 +1413,8 @@ async function speak(text,clipId){
   try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}
   stopVoice();
   const b=clipId?await clipGet(clipId):null;
-  if(b){playBlob(b).catch(()=>chime());return}
+  if(b){playBlob(b).catch(()=>{});return}
+  return; /* v95: no computer (female) voice anywhere, by the user's wish */
   const v=urVoice();
   if(v){const u=new SpeechSynthesisUtterance(tr(text));u.voice=v;u.lang=v.lang;u.rate=.95;speechSynthesis.speak(u);return}
   chime();
@@ -1421,7 +1433,7 @@ function openPop(p){
   showing=p;
   $("pop").className="pop "+(p.tone||"");
   $("popKind").textContent=p.kind;$("popBig").textContent=p.big;$("popWhy").textContent=p.why||"";
-  $("popActs").innerHTML=p.acts.map((a,i)=>`<button class="btn${i===0?" pri":""}" data-i="${i}">${esc(a[0])}</button>`).join("")+`<button class="btn" data-i="say" style="flex:0 0 auto">دوبارہ سنیں</button>`;
+  $("popActs").innerHTML=p.acts.map((a,i)=>`<button class="btn${i===0?" pri":""}" data-i="${i}">${esc(a[0])}</button>`).join("")+"";
   $("sheet").hidden=false;
   $("popActs").querySelector("button").focus();
   speak(p.big+" "+(p.why||""),p.clip);
@@ -1872,7 +1884,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>a.play());M.setActionHandler("pause",()=>a.pause());M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=94;
+const APP_VER=95;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
