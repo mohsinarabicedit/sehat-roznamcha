@@ -1505,6 +1505,8 @@ async function offRun(){const b=$("offB"),P=$("offP"),S2=$("offS");b.disabled=tr
  if(bad){b.disabled=false;b.textContent="دوبارہ کوشش کریں";S2.textContent=`${bad} فائلیں رہ گئیں، انٹرنیٹ چیک کر کے دوبارہ دبائیں`}
  else{S.settings.offOk=APP_VER;persist();b.textContent="✓ سب محفوظ ہو گیا";S2.textContent="اب ایپ بغیر انٹرنیٹ بھی چلے گی۔ تلاوت کی آواز کے لیے ہر سورت «⤓ ایپ میں محفوظ کریں» سے الگ محفوظ کریں"}}
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="offB")offRun()});
+/* v90: the whole app saves itself for offline use once per version, quietly, when there is internet (skipped on data-saver / 2G) */
+setTimeout(()=>{try{const cn=navigator.connection||{};if(navigator.onLine&&S.settings.offOk!==APP_VER&&!cn.saveData&&!/2g/.test(cn.effectiveType||"")&&!$("offB").disabled)offRun()}catch(e){}},15000);
 setTimeout(()=>{try{if(S.settings.offOk){$("offB").textContent="✓ محفوظ ہے (دوبارہ تازہ کریں)";$("offP").style.width="100%"}}catch(e){}},500);
 function ibTab(g){navTab("ibadat",tabOf("ibadat"),g);for(const x of $("ibTabs").children)x.setAttribute("aria-pressed",String(x.dataset.g===g));document.querySelectorAll("[data-sec]").forEach(c=>c.hidden=c.dataset.sec!==g)}
 $("ibTabs").onclick=e=>{const b=e.target.closest("button[data-g]");if(b)ibTab(b.dataset.g)};
@@ -1605,14 +1607,18 @@ const HMN=()=>EN_ON?HM_EN:HM_UR;
 const WD_UR=["اتوار","پیر","منگل","بدھ","جمعرات","جمعہ","ہفتہ"],WD_EN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const H_EV=[[1,1,"اسلامی نیا سال"],[1,10,"یوم عاشورہ"],[3,12,"عید میلاد النبی ﷺ"],[7,27,"شب معراج"],[8,15,"شب برات"],[9,1,"رمضان المبارک کا آغاز"],[9,27,"شب قدر"],[10,1,"عید الفطر"],[12,9,"یوم عرفہ"],[12,10,"عید الاضحیٰ"]];
 const _hf=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"});
-function hij(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(+S.settings.hOff||0),12);const p={};for(const t of _hf.formatToParts(x))p[t.type]=t.value;return {d:parseInt(p.day),m:parseInt(p.month),y:parseInt(p.year)}}
-const hijTxt=d=>{const h=hij(d);return num(h.d)+" "+HMN()[h.m-1]+" "+String(h.y)+(EN_ON?" AH":" ھ")};
+function hij(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+hOffV(),12);const p={};for(const t of _hf.formatToParts(x))p[t.type]=t.value;return {d:parseInt(p.day),m:parseInt(p.month),y:parseInt(p.year)}}
+/* v90: Pakistan's moon-sighting date is usually one day behind Umm al-Qura, so -1 unless the user chose otherwise */
+function hOffV(){const v=S.settings.hOff;return v===undefined||v===null||v===""?-1:+v||0}
+/* v90: Islamic day starts at Maghrib — after sunset today's Hijri date is tomorrow's */
+function hijLive(d){d=d||new Date();let m=1110;try{m=prayTimes(d).maghrib}catch(e){}const n=d.getHours()*60+d.getMinutes();return hij(n>=m?new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,12):d)}
+const hijTxt=d=>{const h=hijLive(d);return num(h.d)+" "+HMN()[h.m-1]+" "+String(h.y)+(EN_ON?" AH":" ھ")};
 let CAL=null;
-function calInit(){const t=new Date(),h=hij(t);CAL={mode:S.settings.calMode||"h",gy:t.getFullYear(),gm:t.getMonth(),hy:h.y,hm:h.m}}
+function calInit(){const t=new Date(),h=hijLive(t);CAL={mode:S.settings.calMode||"h",gy:t.getFullYear(),gm:t.getMonth(),hy:h.y,hm:h.m}}
 function hStart(hy,hm){const t=new Date();const h=hij(t);let d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-(h.d-1)+Math.round(((hy-h.y)*12+(hm-h.m))*29.53),12);for(let k=0;k<40;k++){const x=hij(d);if(x.y===hy&&x.m===hm&&x.d===1)return d;const diff=((hy-x.y)*12+(hm-x.m))*30+(1-x.d);d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(diff>0?Math.min(diff,1)||1:Math.max(diff,-1)||-1),12)}return d}
 function calRender(){if(!CAL)calInit();const t=new Date(),tk=t.toDateString();
   for(const b of $("calMode").children)b.setAttribute("aria-pressed",String(b.dataset.c===CAL.mode));
-  $("calOff").value=String(+S.settings.hOff||0);
+  $("calOff").value=String(hOffV());
   let days=[];
   if(CAL.mode==="g"){const n=new Date(CAL.gy,CAL.gm+1,0).getDate();for(let i=1;i<=n;i++)days.push(new Date(CAL.gy,CAL.gm,i,12));
     const h1=hij(days[0]),h2=hij(days[days.length-1]);
@@ -1836,7 +1842,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>a.play());M.setActionHandler("pause",()=>a.pause());M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=89;
+const APP_VER=90;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -1944,7 +1950,7 @@ async function psDraw(){const W=1080,H=1350,c=document.createElement("canvas");c
   try{const lg=await psLoad("icons/night-192.png");x.save();x.beginPath();x.arc(84,224,24,0,7);x.fillStyle="#fff";x.shadowColor="rgba(60,40,20,.3)";x.shadowBlur=8;x.fill();x.restore();x.save();x.beginPath();x.arc(84,224,22,0,7);x.clip();x.drawImage(lg,62,202,44,44);x.restore()}catch(e){}
   x.textAlign="left";x.fillStyle=BR;x.font='30px "Noori"';x.fillText("مشکوٰۃِ حیات",116,228);x.textAlign="center";
   /* two date tiles */
-  const d=new Date(),h=hij(d),mon=d.toLocaleDateString("ur-PK",{month:"long"}),wd=d.toLocaleDateString("ur-PK",{weekday:"long"});
+  const d=new Date(),h=hijLive(d),mon=d.toLocaleDateString("ur-PK",{month:"long"}),wd=d.toLocaleDateString("ur-PK",{weekday:"long"});
   const tile=(cx,cy,rot,fill,ink,big,l1,l2)=>{x.save();x.translate(cx,cy);x.rotate(rot);x.scale(.8,.8);x.shadowColor="rgba(50,30,15,.45)";x.shadowBlur=50;x.shadowOffsetY=26;
     const gr=x.createLinearGradient(-170,-170,170,170);gr.addColorStop(0,fill[0]);gr.addColorStop(1,fill[1]);x.fillStyle=gr;rr(-170,-165,340,330,70);x.fill();x.shadowColor="transparent";
     x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=3;rr(-166,-161,332,322,66);x.stroke();
@@ -1996,7 +2002,7 @@ async function upCheck(man){try{const r=await fetch("version.json?t="+Date.now()
     $("upGo").onclick=upDo;$("upNo").onclick=()=>{sessionStorage.setItem("upNo",String(j.v));$("upBar").hidden=true}}}catch(e){if(man){$("upTx").textContent="انٹرنیٹ نہیں ملا، دوبارہ کوشش کریں";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}}}
 async function upDo(){$("upGo").textContent="اپڈیٹ ہو رہا ہے…";$("upGo").disabled=true;
   try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
-  try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=="sehat-audio").map(k=>caches.delete(k)))}catch(e){}
+  try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=="sehat-audio"&&k!=="sehat-offline").map(k=>caches.delete(k)))}catch(e){}
   location.reload()}
 function upNews(){try{const seen=+localStorage.getItem("sehat-ver")||0;localStorage.setItem("sehat-ver",String(APP_VER));if(seen>=APP_VER||(!seen&&!localStorage.getItem(KEY)))return;
   $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: نماز کے اوقات اب آپ کی لوکیشن کے حساب سے، «قرآن پاک کی تلاوت» کا بٹن، آج کی آیت پر اینیمیشن، حج و عمرہ کی مکمل کتاب";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}

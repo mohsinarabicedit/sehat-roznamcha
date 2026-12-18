@@ -1,6 +1,6 @@
-const CACHE="sehat-v89";
+const CACHE="sehat-v90";
 const FILES=["./","index.html","quran.json","fonts/AlQalamQuranMajeed.ttf","fonts/UthmanTahaNaskh.ttf","fonts/Almarai-ExtraBold.ttf","manifest.webmanifest","icons/night-192.png","icons/night-512.png","fonts/JameelNooriNastaleeq.woff2","reminders.ics","img/dome.webp","img/pt/p1.webp","img/pt/p2.webp","img/pt/p3.webp","img/pt/p4.webp","img/pt/p5.webp","img/pt/p6.webp","img/pt/p7.webp","img/pt/p8.webp","img/pt/p9.webp","img/mishkat-logo.webp","data/hd.json","data/di-audio.json","img/t/quran.webp","img/t/hizb.webp","img/t/ibadat.webp","img/t/drd.webp","img/t/ts.webp","img/t/dua.webp","img/t/hadith.webp","img/t/qb.webp","img/t/cal.webp","img/t/kh.webp","img/t/rep.webp","img/t/record.webp","img/t/ib2.webp","audio/azan.webm","audio/azan-fajr.webm","data/hu-data.js","data/hu.js","data/hu-book.json","data/dh.json","img/hizb/h1.webp","img/hizb/h2.webp","img/hizb/h3.webp","img/hizb/h4.webp"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=="sehat-audio"&&k!=="sehat-offline").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
   if(e.request.method!=="GET")return;
@@ -8,12 +8,21 @@ self.addEventListener("fetch",e=>{
   // v88: Quran audio goes straight to the network while online. Routing it through the worker (and answering the player's
   // mid-file range requests with the whole saved file) made long recitations stop half-way, also with the screen off.
   // The saved copy is used only when there is no internet.
-  if(u.origin!==location.origin){if(/\.mp3$/.test(u.pathname)&&self.navigator.onLine===false)e.respondWith(auOff(e.request,u.href));return}
+  if(u.origin!==location.origin){if(u.hostname==="cdn.jsdelivr.net"){e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(RT).then(x=>x.put(e.request,c)))}return r}).catch(()=>caches.match(e.request).then(m=>m||Response.error())));return}if(/\.mp3$/.test(u.pathname)&&self.navigator.onLine===false)e.respondWith(auOff(e.request,u.href));return}
   if(u.pathname.endsWith("version.json"))return;
-  // pages and data are revalidated, so an update reaches the phone as soon as it is published
-  const fresh=e.request.mode==="navigate"||/(\/|\.html|\.json|\.js)$/.test(u.pathname);
-  e.respondWith(fetch(fresh?new Request(e.request,{cache:"no-cache"}):e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(ca=>ca.put(e.request,c));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(m=>m||caches.match("index.html"))));
+  // v90: the saved copy opens at once (home no longer waits on a slow or missing connection);
+  // a fresh copy is fetched in the background and used from the next opening. A new version still arrives through
+  // the update button / a new worker, which replaces the whole saved app.
+  e.respondWith(swr(e,e.request.mode==="navigate"?(/\/$/.test(u.pathname)?"index.html":u.pathname):e.request));
 });
+const RT="sehat-offline";
+function keep(req,r){const b=new URL("./",self.registration.scope).pathname,p=new URL(req.url||req,self.registration.scope).pathname.slice(b.length);
+  return caches.open(FILES.includes(p)||p==="index.html"?CACHE:RT).then(c=>c.put(req,r))}
+async function swr(e,req){
+  const hit=await caches.match(req,{ignoreSearch:true});
+  const net=fetch(new Request(req,{cache:"no-cache"})).then(r=>{if(r&&r.ok){const c=r.clone();e.waitUntil(keep(req,c).catch(()=>{}))}return r});
+  if(hit){e.waitUntil(net.catch(()=>{}));return hit}
+  return net.catch(()=>caches.match("index.html"))}
 // saved audio, offline: a readable copy is cut to the asked range (206), an opaque copy can only be handed over whole
 async function auOff(req,href){const c=await caches.open("sehat-audio");const m=await c.match(href);if(!m)return fetch(req);
   const rg=req.headers.get("range");if(!rg||m.type==="opaque")return m;
