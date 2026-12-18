@@ -570,6 +570,8 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .qt.withTr .ay{display:block;margin-top:14px}
 .trl{display:block;direction:rtl;text-align:right;font-family:"Noori","Noto Nastaliq Urdu",serif;font-size:calc(var(--qs,27px)*.62);line-height:2.15;color:var(--mut);padding:2px 6px 10px;border-bottom:1px solid var(--ln)}
 .trl .tfB{font:inherit;font-size:13px;margin-inline-start:8px;padding:0 10px;min-height:30px;border-radius:999px;border:1px solid var(--ln);background:var(--tlbg);color:var(--am);cursor:pointer;vertical-align:middle}
+.ay.ayr{background:rgba(230,196,110,.16);box-shadow:0 0 0 4px rgba(230,196,110,.16)}
+.ayRs{display:flex;margin:8px auto 12px;font:inherit;font-size:15px;min-height:42px;padding:0 18px;align-items:center;border-radius:999px;border:1px solid rgba(230,196,110,.55);background:rgba(230,196,110,.18);color:#ffe9a8;cursor:pointer}
 .ay.ayc{background:rgba(60,207,142,.16);box-shadow:0 0 0 4px rgba(60,207,142,.16)}
 .trl.ayc{color:var(--ink)}
 .diBox{border:1px solid var(--ln);border-radius:14px;padding:10px;margin:4px 0 10px;background:var(--card)}
@@ -873,6 +875,13 @@ body.onHome{background-image:radial-gradient(130% 55% at 50% -12%,#18264f 0%,rgb
 .hmXg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .hmXg button{font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:16px;border:1px solid rgba(230,196,110,.3);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;font-weight:700;font-size:14px}
 .hmXg button b{font-size:26px;line-height:1.2}.hmXg button small{font-weight:400;font-size:11px;color:var(--mut)}
+.abG{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl}
+.abK{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;background:rgba(230,196,110,.1);border:1px solid rgba(230,196,110,.28);text-align:center}
+.abK b{font-size:30px;font-weight:600;color:#f3e6c3;line-height:1.3}.abK span{font-size:12.5px;color:var(--mut)}.abK i{font-style:normal;font-size:19px;color:var(--am);font-family:"Almarai",sans-serif;font-weight:800}.abK small{font-size:10.5px;color:var(--mut)}
+.abH{margin:16px 0 8px;font-size:15px;color:var(--am);font-weight:600}
+.abBig{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 12px;padding:14px;border-radius:16px;background:linear-gradient(160deg,rgba(230,196,110,.22),rgba(60,207,142,.12));border:1px solid rgba(230,196,110,.45);direction:rtl}
+.abBig>b{font-size:78px;line-height:1.2;color:#ffe9a8;font-weight:600}.abBig div{display:flex;flex-direction:column;gap:2px}.abBig span{font-size:20px}.abBig em{font-style:normal;font-size:46px;color:#ffe9a8;font-family:"Almarai",sans-serif;font-weight:800;line-height:1.1}.abBig small{color:var(--mut);font-size:12.5px}
+.abB{font:inherit;font-size:24px;min-width:46px;min-height:46px;border-radius:12px;border:1px solid rgba(230,196,110,.3);background:rgba(230,196,110,.1);color:#f3e6c3;cursor:pointer}.abB.on{background:var(--tl);color:#0a0f1d;font-weight:700}
 .abW{margin:12px 0;padding:10px;border-radius:14px;border:1px solid var(--ln)}
 .abCs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:rtl}
 .abC{display:flex;flex-direction:column;align-items:center;min-width:42px;padding:4px 6px;border-radius:10px;background:rgba(230,196,110,.12);border:1px solid rgba(230,196,110,.3)}
@@ -1142,11 +1151,15 @@ body.onHome{background-image:radial-gradient(130% 55% at 50% -12%,#18264f 0%,rgb
 </section>
 
 <section id="vAbj" hidden>
-  <div class="card"><h2 class="tsH">نام کے اعداد (علمِ ابجد)</h2>
+  <div class="card"><h2 class="tsH">علمِ ابجد</h2>
+  <div class="seg" id="abSeg" role="group" aria-label="ابجد کی صورتیں"><button type="button" data-m="n" aria-pressed="true">✍️ نام کے اعداد</button><button type="button" data-m="t" aria-pressed="false">📋 پورا جدول</button><button type="button" data-m="l" aria-pressed="false">🔍 ایک حرف</button></div>
+  <div id="abNm">
   <p class="msg" style="margin:0 0 8px">کوئی بھی نام یا لفظ لکھیں، ہر حرف کے اعداد اور کل میزان دیکھیں۔</p>
   <input id="abIn" type="text" dir="rtl" autocomplete="off" placeholder="مثلاً: محمد" style="width:100%;min-height:48px;font:inherit;font-size:20px;padding:0 12px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink)">
-  <div id="abOut"></div>
-  <p class="foot" style="margin-top:10px">ابجدِ کبیر کے اعداد: ا=1 ب=2 ج=3 د=4 ہ=5 و=6 ز=7 ح=8 ط=9 ی=10 ک=20 ل=30 م=40 ن=50 س=60 ع=70 ف=80 ص=90 ق=100 ر=200 ش=300 ت=400 ث=500 خ=600 ذ=700 ض=800 ظ=900 غ=1000۔ پ، چ، ٹ، گ جیسے اردو حروف ان کے ہم آواز عربی حرف کے برابر گنے جاتے ہیں۔</p></div>
+  <div id="abOut"></div></div>
+  <div id="abTb" hidden></div>
+  <div id="abLt" hidden></div>
+  <p class="foot" style="margin-top:10px">ابجدِ کبیر کے اعداد۔ پ، چ، ٹ، ڈ، ڑ، ژ، گ جیسے اردو حروف ان کے ہم آواز عربی حرف کے برابر گنے جاتے ہیں۔</p></div>
 </section>
 <section id="vIst" hidden>
   <div class="card"><h2 class="tsH">استخارہ کروائیں</h2>
@@ -1905,8 +1918,8 @@ $("rdAuto").onclick=()=>asOn?asStop():asStart();
 $("asStop").onclick=asStop;
 $("asSlow").onclick=()=>{S.settings.asl=Math.max(0,asLvl()-1);persist();asShow()};
 $("asFast").onclick=()=>{S.settings.asl=Math.min(5,asLvl()+1);persist();asShow()};
-function rdGoBack(){if(!$("tfSh").hidden){tfClose();return true}ayStop();asStop();const a=$("rdBody").querySelector("audio");if(a)a.pause();const cur=rdStack.pop()||"";if(rdStack.length){openRead(rdStack.pop());return true}if(/^[sl]:/.test(cur)){openRead("q");return true}if(/^m:/.test(cur)){openRead("j:"+cur.split(":")[1]);return true}if(/^j:/.test(cur)){openRead("q");return true}return false}
-function rdClose(){ayStop();tfClose();asStop();const a=$("rdBody").querySelector("audio");if(a)a.pause();rdStack=[];$("reader").hidden=true;qpSleep()}
+function rdGoBack(){if(!$("tfSh").hidden){tfClose();return true}qpAySave($("rdBody").querySelector(".qp audio"));ayStop();asStop();const a=$("rdBody").querySelector("audio");if(a)a.pause();const cur=rdStack.pop()||"";if(rdStack.length){openRead(rdStack.pop());return true}if(/^[sl]:/.test(cur)){openRead("q");return true}if(/^m:/.test(cur)){openRead("j:"+cur.split(":")[1]);return true}if(/^j:/.test(cur)){openRead("q");return true}return false}
+function rdClose(){qpAySave($("rdBody").querySelector(".qp audio"));ayStop();tfClose();asStop();const a=$("rdBody").querySelector("audio");if(a)a.pause();rdStack=[];$("reader").hidden=true;qpSleep()}
 $("rdBack").onclick=()=>{if(rdGoBack())return;rdClose()};
 $("rdAm").onclick=()=>{rdClose();navH("ibadat");show("ibadat");scrollTo(0,0)};
 
@@ -1951,6 +1964,13 @@ function qpWake(){try{if(navigator.wakeLock&&!qpWL&&document.visibilityState==="
 function qpSleep(){try{qpWL&&qpWL.release()}catch(e){}qpWL=null}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&qpA&&!qpA.paused)qpWake()});
 function qpMeta(t,by){try{if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:t,artist:by,album:"مشکوٰۃِ حیات",artwork:[{src:"icons/night-512.png",sizes:"512x512",type:"image/png"}]})}}catch(e){}}
+function qpAySave(a){try{if(!a||!a.closest||!a.closest(".qp")||AYP.n||!QRS||!QD||!QD.a[QRS-1]||!isFinite(a.duration)||!(a.currentTime>0))return;
+  const ar=QD.a[QRS-1];if(a.currentTime>=a.duration-15){ayPosSet(QRS,0);return}const w=ar.map(x=>String(x).length+6),tot=w.reduce((x,y)=>x+y,0),goal=a.currentTime/a.duration*tot;let c=0,i=0;for(;i<w.length;i++){c+=w[i];if(c>=goal)break}ayPosSet(QRS,Math.min(ar.length,i+1))}catch(e){}}
+function rdResume(n){const body=$("rdBody"),sv=ayPosGet(n),x=sv>1&&document.querySelector(`#qtx .ay[data-a="${sv}"]`);if(!x||AYP.n)return;
+  document.querySelectorAll("#qtx .ayr,#qtx .ayRs").forEach(e=>{e.classList.remove("ayr");if(e.classList.contains("ayRs"))e.remove()});x.classList.add("ayr");
+  const b=document.createElement("button");b.type="button";b.className="ayRs";b.textContent="▶ یہیں سے سنیں · آیت "+sv;b.onclick=ev=>{ev.stopPropagation();QF.hold=0;b.remove();x.classList.remove("ayr");ayGo(n,sv)};
+  const t=x.nextElementSibling&&x.nextElementSibling.classList.contains("trl")?x.nextElementSibling:x;t.insertAdjacentElement("afterend",b);
+  const r=x.getBoundingClientRect(),br=body.getBoundingClientRect();body.scrollTo({top:body.scrollTop+r.top-br.top-body.clientHeight*.3,behavior:"auto"})}
 function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),B=box.querySelector(".qpB"),R=box.querySelector(".qpR"),C=box.querySelector(".qpC"),D=box.querySelector(".qpD"),St=box.querySelector(".qpS");
   const ft=x=>{if(!isFinite(x))return "--:--";x=Math.floor(x);const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
   let drag=false;const ui=()=>{const on=!a.paused;B.innerHTML=on?QP_PAUSE:QP_PLAY;B.classList.toggle("on",on);box.classList.toggle("on",on);B.setAttribute("aria-label",on?"روکیں":"تلاوت سنیں");St.textContent=on?"اسکرین بند کر دیں تو بھی چلتی رہے گی":a.currentTime>0?"رکی ہوئی ہے":"تلاوت سننے کے لیے دبائیں"};
@@ -1965,7 +1985,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   a.addEventListener("pause",()=>{qpSleep();try{navigator.mediaSession.playbackState="paused"}catch(e){}ui()});
   a.addEventListener("ended",()=>{qpSleep();qpPosSet(a.src,0);ui()});
   // v89: carry on from where the listener stopped (per surah and qari), even after the app was closed
-  let pT=0;const pSave=()=>{if(a.isConnected&&a.src&&isFinite(a.duration)&&a.currentTime>0)qpPosSet(a.src,a.currentTime<a.duration-15?a.currentTime:0)};
+  let pT=0;const pSave=()=>{qpAySave(a);if(a.isConnected&&a.src&&isFinite(a.duration)&&a.currentTime>0)qpPosSet(a.src,a.currentTime<a.duration-15?a.currentTime:0)};
   a.addEventListener("pause",pSave);addEventListener("pagehide",pSave);document.addEventListener("visibilitychange",()=>{if(document.hidden)pSave()});
   // the phone often loads nothing before ▶, so the note shows at once and the jump happens as soon as the length is known
   let pGo=0;const pNote=()=>{box.querySelector(".qpRs")?.remove();const p=qpPosGet(a.src);pGo=p>5?p:0;if(!pGo)return;C.textContent=ft(p);
@@ -1981,7 +2001,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=104;
+const APP_VER=105;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2291,7 +2311,7 @@ async function openRead(key){
     await diCat();if(trOn()){const k=await kzGet(n);TRX=k?k[trV()]:null}
     const QA=QARI.filter(x=>x[2](n)),isDi=String(S.settings.qari||"").indexOf("di-")===0,fix=(n===36||n===55)&&!isDi,qi=fix?Math.max(0,QA.findIndex(x=>x[0]==="basit")):Math.max(0,QA.findIndex(x=>x[0]===S.settings.qari)),au=QA[qi][2](n);
     body.innerHTML=`${qpHtml(au)}<div class="rdBar"><select id="qSel" aria-label="قاری">${QA.map((x,i)=>`<option value="${x[0]}"${i===qi?" selected":""}>${qName(x)}</option>`).join("")}</select></div><div class="rdBar"><button class="btn" id="auSv">⤓ ایپ میں محفوظ کریں</button><button class="btn" id="favB"></button></div><div class="diBox"><h4>📖 ترجمہ اور تفسیر</h4><div class="foot" style="text-align:start;margin:-4px 0 6px">🎙 ترجمہ کی آواز: عبدالحبیب عطاری</div><div class="rdBar"><button class="btn" id="trB"></button><button class="btn" id="ayStart">🎧 آیت پھر ترجمہ سنیں</button></div><div class="rdBar"><select id="ayMode" aria-label="سننے کا طریقہ"><option value="both">پہلے آیت، پھر ترجمہ</option><option value="tr"${S.settings.ayMode==="tr"?" selected":""}>صرف اردو ترجمہ</option></select><select id="diQ" aria-label="تلاوت کے قاری">${DIQ.map(x=>`<option value="${x[0]}"${(S.settings.diq||"04")===x[0]?" selected":""}>تلاوت: ${x[1]}</option>`).join("")}</select></div><div class="foot" style="text-align:start">ترجمہ کھول کر کسی آیت کے نیچے «تفسیر» دبائیں۔ بغیر انٹرنیٹ سننے کے لیے اوپر سے «تلاوت مع ترجمہ» یا «تفسیر صراط الجنان» چن کر «⤓ ایپ میں محفوظ کریں» دبائیں۔</div></div><div class="rdBar"><button class="btn" id="tlGo">🎙 تلاوت کی مشق</button><button class="btn" id="tjB">🎨 رنگین تجوید</button><button class="btn" id="qsM" aria-label="لکھائی چھوٹی">A−</button><button class="btn" id="qsP" aria-label="لکھائی بڑی">A+</button><button class="btn" id="tjL">رنگوں کا مطلب</button></div><div id="tjLeg"></div>${n!==1&&n!==9?`<div class="qb">${esc(q.bis)}</div>`:""}<p class="qt${TRX?" withTr":""}" id="qtx">${q.a[n-1].map((a,i)=>ayW(i,esc(a))).join("")}</p><div id="ayP" hidden><button class="btn" id="ayPX" aria-label="آیت والا پلیئر بند کریں">✕</button><div id="ayPTx"></div><button class="btn" id="ayPPrev">پچھلی</button><button class="btn" id="ayPPlay" aria-label="سنیں">▶</button><button class="btn" id="ayPNext">اگلی</button></div>`;
-    {const tjB=$("tjB"),tjDraw=async()=>{const on=S.settings.tj!==false;tjB.classList.toggle("on",on);const el=$("qtx");if(!el)return;el.classList.toggle("withTr",!!TRX);if(on){const t=await tjGet(n);if(t&&$("qtx")===el)el.innerHTML=t.map((a,i)=>ayW(i,tjHtml(a))).join("")}else el.innerHTML=q.a[n-1].map((a,i)=>ayW(i,esc(a))).join("");qfMark()};tjDraw();
+    {const tjB=$("tjB"),tjDraw=async()=>{const on=S.settings.tj!==false;tjB.classList.toggle("on",on);const el=$("qtx");if(!el)return;el.classList.toggle("withTr",!!TRX);if(on){const t=await tjGet(n);if(t&&$("qtx")===el)el.innerHTML=t.map((a,i)=>ayW(i,tjHtml(a))).join("")}else el.innerHTML=q.a[n-1].map((a,i)=>ayW(i,esc(a))).join("");qfMark()};tjDraw().then(()=>rdResume(n));
     tjB.onclick=()=>{S.settings.tj=S.settings.tj===false;persist();tjDraw()};
     $("tjL").onclick=()=>{const L=$("tjLeg");L.innerHTML=L.innerHTML?"":tjLegend()};
     $("tlGo").onclick=()=>tlOpen(n);
@@ -2759,13 +2779,27 @@ function abRender(){const v=($("abIn").value||"").trim(),o=$("abOut");if(!v){o.i
   let r=tot;while(r>9)r=String(r).split("").reduce((a,b)=>a+ +b,0);
   o.innerHTML=h+`<div class="abT">کل میزان<b>${tot}</b><small>ابجدِ صغیر (ایک ہندسہ): ${r}</small></div>`}
 $("abIn").oninput=abRender;
+/* v105: abjad table + single letter */
+const ABL=[["ا","الف",1],["ب","بے",2],["ت","تے",400],["ث","ثے",500],["ج","جیم",3],["ح","حے",8],["خ","خے",600],["د","دال",4],["ذ","ذال",700],["ر","رے",200],["ز","زے",7],["س","سین",60],["ش","شین",300],["ص","صاد",90],["ض","ضاد",800],["ط","طوے",9],["ظ","ظوے",900],["ع","عین",70],["غ","غین",1000],["ف","فے",80],["ق","قاف",100],["ک","کاف",20],["ل","لام",30],["م","میم",40],["ن","نون",50],["و","واؤ",6],["ہ","ہے",5],["ی","یے",10]];
+const ABX=[["پ","ب","پے"],["چ","ج","چے"],["ٹ","ت","ٹے"],["ڈ","د","ڈال"],["ڑ","ر","ڑے"],["ژ","ز","ژے"],["گ","ک","گاف"],["ں","ن","نونِ غنہ"],["ھ","ہ","دو چشمی ھے"],["ء","ا","ہمزہ"],["ئ","ی","ہمزہ یے"],["ؤ","و","ہمزہ واؤ"]];
+const ABO=["ا","ب","ج","د","ہ","و","ز","ح","ط","ی","ک","ل","م","ن","س","ع","ف","ص","ق","ر","ش","ت","ث","خ","ذ","ض","ظ","غ"];
+let abMode="n",abSel="ا";
+function abDraw(){
+  for(const b of $("abSeg").children)b.setAttribute("aria-pressed",String(b.dataset.m===abMode));
+  $("abNm").hidden=abMode!=="n";$("abTb").hidden=abMode!=="t";$("abLt").hidden=abMode!=="l";
+  if(abMode==="t"&&!$("abTb").innerHTML){$("abTb").innerHTML=`<p class="msg" style="margin:0 0 8px">الف سے یے تک ہر حرف کا عدد (ابجدِ کبیر)۔</p><div class="abG">${ABL.map(x=>`<div class="abK"><b>${x[0]}</b><span>${x[1]}</span><i>${x[2]}</i></div>`).join("")}</div><h3 class="abH">اردو اور اضافی حروف</h3><div class="abG">${ABX.map(x=>`<div class="abK"><b>${x[0]}</b><span>${x[2]}</span><i>${ABJ[x[0]]}</i><small>= ${x[1]} کے برابر</small></div>`).join("")}</div>`}
+  if(abMode==="l"){const L=ABL.find(x=>x[0]===abSel)||ABL[0],ix=ABO.indexOf(L[0])+1;let r=L[2];while(r>9)r=String(r).split("").reduce((a,b)=>a+ +b,0);
+    $("abLt").innerHTML=`<p class="msg" style="margin:0 0 8px">کسی حرف پر ٹیپ کریں، اس کا عدد اور نام دیکھیں۔</p><div class="abBig"><b>${L[0]}</b><div><span>${L[1]}</span><em>${L[2]}</em><small>ابجدی ترتیب میں ${ix}واں حرف · صغیر: ${r}</small></div></div><div class="abCs">${ABO.map(c=>`<button type="button" class="abB${c===L[0]?" on":""}" data-c="${c}">${c}</button>`).join("")}</div>`}
+}
+$("abSeg").onclick=e=>{const b=e.target.closest("button[data-m]");if(!b)return;abMode=b.dataset.m;abDraw()};
+$("abLt").onclick=e=>{const b=e.target.closest("button[data-c]");if(!b)return;abSel=b.dataset.c;abDraw()};
 let isTok=localStorage.getItem("isTok")||"",isAdm=false,isCur=0,isT0=null,isMr=null,isCh=[];
 const isH=()=>({"content-type":"application/json",authorization:"Bearer "+isTok,});
-async function isApi(p,m,b){try{const r=await fetch("/api/"+p,{method:m||"GET",headers:isH(),body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));return {ok:r.ok,s:r.status,...j}}catch(e){return {ok:false,err:"انٹرنیٹ چیک کریں"}}}
+async function isApi(p,m,b){try{const r=await fetch("/api/"+p,{method:m||"GET",headers:isH(),body:b?JSON.stringify(b):undefined});const tx=await r.text();let j=null;try{j=JSON.parse(tx)}catch(e){}if(!j||typeof j!=="object")j={err:"سرور سے درست جواب نہیں آیا (HTTP "+r.status+")"+(tx?" · "+tx.replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,60):"")};else if(!r.ok&&!j.err)j.err="خرابی (HTTP "+r.status+")";return {ok:r.ok,s:r.status,...j}}catch(e){return {ok:false,err:"انٹرنیٹ چیک کریں · "+(e&&e.message||"")}}}
 const IS_GCID="";
 function isGInit(){if(!IS_GCID||$("isG").dataset.on)return;$("isG").dataset.on=1;const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.onload=()=>{google.accounts.id.initialize({client_id:IS_GCID,callback:async r=>{const j=await isApi("auth","POST",{act:"google",cred:r.credential});if(!j.ok){$("isErr").textContent=j.err||"خرابی";return}isTok=j.token;localStorage.setItem("isTok",isTok);isInit()}});google.accounts.id.renderButton($("isG"),{theme:"filled_black",size:"large",text:"continue_with",shape:"pill",width:280})};document.head.appendChild(sc)}
 function isInit(){const on=!!isTok;if(!on)isGInit();$("isAuth").hidden=on;$("isChat").hidden=!on;if(on)isLoad();clearInterval(isT0);isT0=setInterval(()=>{if(!document.hidden&&!$("vIst").hidden&&isTok)isLoad(true)},5000)}
-async function isAuth(act){const u=$("isU").value.trim(),p=$("isP").value;$("isErr").textContent="…";const r=await isApi("auth","POST",{act,user:u,pass:p});if(!r.ok){$("isErr").textContent=r.err||"خرابی";return}isTok=r.token;localStorage.setItem("isTok",isTok);$("isP").value="";$("isErr").textContent="";isInit()}
+async function isAuth(act){const u=$("isU").value.trim(),p=$("isP").value;$("isErr").textContent="…";const r=await isApi("auth","POST",{act,user:u,pass:p});if(!r.ok){$("isErr").textContent=r.err||"خرابی (HTTP "+(r.s||"?")+")";return}if(!r.token){$("isErr").textContent="سرور نے ٹوکن نہیں دیا (HTTP "+r.s+")";return}isTok=r.token;localStorage.setItem("isTok",isTok);$("isP").value="";$("isErr").textContent="";isInit()}
 $("isReg").onclick=()=>isAuth("reg");$("isLog").onclick=()=>isAuth("login");
 $("isOut").onclick=()=>{isTok="";isAdm=false;isCur=0;localStorage.removeItem("isTok");isInit()};
 async function isLoad(quiet){
@@ -2940,7 +2974,7 @@ setTimeout(()=>setFetch(),3000);
 /* ---------- admin login + editor ---------- */
 function show(v){
   if(["today","health","ex","avoid","mk"].includes(v))v="home";
-  v=["home","dua","hadith","ibadat","ex","avoid","health","record","cal","ts","kh","qb","rep","ib2","hu","abj","ist"].includes(v)?v:"home";if(!NAVR&&CURV&&v!==CURV){if(v==="home")NAVS=[];else NAVS.push({v:CURV,t:tabOf(CURV)})}CURV=v;navSave();SHOWT=Date.now();$("vIb2").hidden=v!=="ib2";$("vHu").hidden=v!=="hu";if(v!=="hu"&&window.huStop)huStop();if(v==="ib2")ib2Render();$("vTs").hidden=v!=="ts";$("vKh").hidden=v!=="kh";$("vAbj").hidden=v!=="abj";$("vIst").hidden=v!=="ist";if(v==="ist")isInit();$("vQb").hidden=v!=="qb";$("vRep").hidden=v!=="rep";if(v==="ts")tsRender();if(v==="kh")khRender();if(v==="qb")qbInit();if(v==="rep")repRender();$("vCal").hidden=v!=="cal";mkAdPut(v);if(v==="cal")calRender();if(v==="record"){azUI();dqUI()}
+  v=["home","dua","hadith","ibadat","ex","avoid","health","record","cal","ts","kh","qb","rep","ib2","hu","abj","ist"].includes(v)?v:"home";if(!NAVR&&CURV&&v!==CURV){if(v==="home")NAVS=[];else NAVS.push({v:CURV,t:tabOf(CURV),y:Math.round(window.scrollY)})}CURV=v;navSave();SHOWT=Date.now();$("vIb2").hidden=v!=="ib2";$("vHu").hidden=v!=="hu";if(v!=="hu"&&window.huStop)huStop();if(v==="ib2")ib2Render();$("vTs").hidden=v!=="ts";$("vKh").hidden=v!=="kh";$("vAbj").hidden=v!=="abj";$("vIst").hidden=v!=="ist";if(v==="ist")isInit();$("vQb").hidden=v!=="qb";$("vRep").hidden=v!=="rep";if(v==="ts")tsRender();if(v==="kh")khRender();if(v==="qb")qbInit();if(v==="rep")repRender();$("vCal").hidden=v!=="cal";mkAdPut(v);if(v==="cal")calRender();if(v==="record"){azUI();dqUI()}
   $("vHome").hidden=v!=="home";if(v==="home"){const h=$("vHome");h.classList.remove("anim");void h.offsetWidth;h.classList.add("anim")}$("vHadith").hidden=v!=="hadith";$("vDua").hidden=v!=="dua";if(v==="dua"){$("duaList").innerHTML=DUA.map(d=>`<div class="duaI"><p class="qt" lang="ar" dir="rtl">${esc(d[0])}</p><p>${esc(d[1])}</p><small>${esc(d[2])}</small></div>`).join("")}if(v==="hadith"){hdInit();$("hdList").innerHTML=HADITH.map((h,i)=>`<div class="hdI"><b style="color:var(--am);font-weight:600">${i+1}.</b> ${esc(h[0])}<small>${esc(h[1])}</small>${(()=>{const np=numParse(h[1]);return np?`<button type="button" class="hdVf" data-hv="${np[0]}:${np[1]}">نمبر سے تصدیق کریں</button>`:""})()}</div>`).join("")}document.querySelector(".wrap").classList.toggle("wide",v==="home");$("tHome").setAttribute("aria-pressed",String(v==="home"));if(v==="home")renderHome();
   $("vToday").hidden=v!=="today";$("vIbadat").hidden=v!=="ibadat";$("vEx").hidden=v!=="ex";$("tEx").setAttribute("aria-pressed",String(v==="ex"));$("tIbadat").setAttribute("aria-pressed",String(v==="ibadat"));$("vAvoid").hidden=v!=="avoid";$("tAvoid").setAttribute("aria-pressed",String(v==="avoid"));$("vHealth").hidden=v!=="health";$("vHist").hidden=v!=="record";
   const HV=["today","health","ex","avoid"].includes(v);$("tToday").setAttribute("aria-pressed",String(HV));$("tIbadat").setAttribute("aria-pressed",String(["ibadat","dua","hadith"].includes(v)));$("tHome").setAttribute("aria-pressed",String(v==="home"));$("tHist").setAttribute("aria-pressed",String(v==="record"));
@@ -2957,6 +2991,7 @@ addEventListener("hashchange",()=>{if(Date.now()-bkT<600)return;show(location.ha
 /* back button (v88): one handler for every back step — sheet → menu → reader page by page → previous page → home → «دوبارہ دبائیں» → close.
    Spare history entries are added only right after a tap (pointerup/keydown). Chrome skips entries that a page adds without a tap,
    so the old way (re-adding one inside the back handler) let the second back press jump out and close the app. */
+function rsScroll(y){scrollTo(0,y||0);if(y>0){let n=0;const f=()=>{scrollTo(0,y);if(++n<8&&Math.abs(window.scrollY-y)>3)setTimeout(f,120)};setTimeout(f,60)}}
 function navH(v){try{history.replaceState(history.state,"","#"+v)}catch(e){location.hash=v}}
 function curView(){const v=location.hash.slice(1)||"home";return ["today","health","ex","avoid","mk"].includes(v)?"home":v}
 const BK_MAX=40;let bkT=0,bkIgn=0;
@@ -2971,7 +3006,7 @@ function bkStep(){
   if(document.body.classList.contains("mnOn")){mnClose();return true}
   if(!$("tlw").hidden){tlClose();return true}
   if(!$("reader").hidden){if(!rdGoBack())rdClose();return true}
-  if(NAVS.length){const e=NAVS.pop();NAVR=true;try{navH(e.v);show(e.v);if(e.t){if(e.v==="ibadat")ibTab(e.t);else if(e.v==="hadith")hdSet(e.t);else if(e.v==="hu")huOpen(e.t)}}finally{NAVR=false}navSave();scrollTo(0,0);return true}
+  if(NAVS.length){const e=NAVS.pop();NAVR=true;try{navH(e.v);show(e.v);if(e.t){if(e.v==="ibadat")ibTab(e.t);else if(e.v==="hadith")hdSet(e.t);else if(e.v==="hu")huOpen(e.t)}}finally{NAVR=false}navSave();rsScroll(e.y);return true}
   if(curView()!=="home"){navH("home");show("home");scrollTo(0,0);return true}
   return false}
 addEventListener("popstate",()=>{bkT=Date.now();if(bkIgn){bkIgn--;return}
