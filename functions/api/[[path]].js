@@ -5,12 +5,13 @@ const hex=u=>[...u].map(x=>x.toString(16).padStart(2,"0")).join("");
 const rnd=n=>hex(crypto.getRandomValues(new Uint8Array(n)));
 async function pbk(pass,saltHex){const k=await crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveBits"]);const salt=Uint8Array.from(saltHex.match(/../g).map(h=>parseInt(h,16)));return hex(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:100000},k,256)))}
 async function sha(t){return hex(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(t))))}
+const GCID="";
 let ready=null;
 function init(db){return ready||(ready=db.batch([
   db.prepare("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT UNIQUE NOT NULL,salt TEXT NOT NULL,hash TEXT NOT NULL,created INTEGER NOT NULL,adm INTEGER NOT NULL DEFAULT 0)"),
   db.prepare("CREATE TABLE IF NOT EXISTS sessions(th TEXT PRIMARY KEY,uid INTEGER NOT NULL,created INTEGER NOT NULL)"),
   db.prepare("CREATE TABLE IF NOT EXISTS msgs(id INTEGER PRIMARY KEY AUTOINCREMENT,uid INTEGER NOT NULL,adm INTEGER NOT NULL,kind TEXT NOT NULL,body TEXT,mime TEXT,seen INTEGER NOT NULL DEFAULT 0,created INTEGER NOT NULL)"),
-  db.prepare("CREATE INDEX IF NOT EXISTS ix_msgs ON msgs(uid,id)")]).catch(e=>{ready=null;throw e}))}
+  db.prepare("CREATE INDEX IF NOT EXISTS ix_msgs ON msgs(uid,id)")]).then(()=>db.prepare("ALTER TABLE users ADD COLUMN gid TEXT").run().catch(()=>{})).catch(e=>{ready=null;throw e}))}
 export async function onRequest({request,env}){
   try{
     if(!env.DB)return J({err:"DB binding missing"},500);
@@ -20,8 +21,15 @@ export async function onRequest({request,env}){
     const okMsg=(x)=>{if(x.audio){if(typeof x.audio!=="string"||x.audio.length>1400000)return null;return {kind:"voice",body:x.audio,mime:String(x.mime||"audio/webm").slice(0,40)}}const t=String(x.text||"").trim().slice(0,1500);return t?{kind:"text",body:t,mime:null}:null};
     if(p==="auth"&&!get){
       const name=String(b.user||"").trim().replace(/\s+/g," "),pass=String(b.pass||"");
-      if(name.length<3||name.length>24)return J({err:"نام 3 سے 24 حروف کا ہو"},400);if(pass.length<6||pass.length>64)return J({err:"پاس ورڈ کم از کم 6 حروف کا ہو"},400);
       let row;
+      if(b.act==="google"){
+        if(!GCID)return J({err:"گوگل لاگ اِن ابھی چالو نہیں"},400);
+        const gr=await fetch("https://oauth2.googleapis.com/tokeninfo?id_token="+encodeURIComponent(String(b.cred||"")));const gt=await gr.json().catch(()=>({}));
+        if(!gr.ok||gt.aud!==GCID||!gt.sub)return J({err:"گوگل سے تصدیق نہیں ہو سکی"},401);
+        row=await db.prepare("SELECT id,name FROM users WHERE gid=?").bind(gt.sub).first();
+        if(!row){const nm=(String(gt.given_name||gt.name||"user").replace(/\s+/g," ").trim().slice(0,18)||"user")+" "+rnd(2),salt=rnd(16);await db.prepare("INSERT INTO users(name,salt,hash,created,gid) VALUES(?,?,?,?,?)").bind(nm,salt,rnd(32),now,gt.sub).run();row=await db.prepare("SELECT id,name FROM users WHERE gid=?").bind(gt.sub).first()}
+        const tok=rnd(32);await db.prepare("INSERT INTO sessions(th,uid,created) VALUES(?,?,?)").bind(await sha(tok),row.id,now).run();return J({token:tok,name:row.name})}
+      if(name.length<3||name.length>24)return J({err:"نام 3 سے 24 حروف کا ہو"},400);if(pass.length<6||pass.length>64)return J({err:"پاس ورڈ کم از کم 6 حروف کا ہو"},400);
       if(b.act==="reg"){const salt=rnd(16),hash=await pbk(pass,salt);try{await db.prepare("INSERT INTO users(name,salt,hash,created) VALUES(?,?,?,?)").bind(name,salt,hash,now).run()}catch(e){return J({err:"یہ نام پہلے سے موجود ہے"},409)}row=await db.prepare("SELECT id,name FROM users WHERE name=?").bind(name).first()}
       else{const r=await db.prepare("SELECT id,name,salt,hash FROM users WHERE name=?").bind(name).first();if(!r||await pbk(pass,r.salt)!==r.hash)return J({err:"نام یا پاس ورڈ غلط ہے"},401);row=r}
       const tok=rnd(32);await db.prepare("INSERT INTO sessions(th,uid,created) VALUES(?,?,?)").bind(await sha(tok),row.id,now).run();return J({token:tok,name:row.name})}
