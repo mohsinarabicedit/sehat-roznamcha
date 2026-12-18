@@ -848,6 +848,16 @@ body.onHome{background-image:radial-gradient(130% 55% at 50% -12%,#18264f 0%,rgb
 #rdSpk i{animation-duration:9s!important}
 #reader:has(.qp.on) #rdSpk{opacity:1}
 #reader:has(.qp.on) #rdSpk i{animation-duration:6s!important}
+
+/* v98: light on phones (no animated filters), durood fades in the hero, soft glow + rays behind the dome */
+@keyframes hmArc{50%{border-color:rgba(230,196,110,.9)}}
+.nhDome{filter:none!important}
+.nhGlow{position:absolute;right:-30px;bottom:-10px;width:62%;max-width:300px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(60,207,142,.42),rgba(60,207,142,.12) 45%,transparent 70%);pointer-events:none;z-index:0}
+.nhRays{position:absolute;right:-70px;bottom:-60px;width:260px;height:260px;border-radius:50%;pointer-events:none;z-index:0;background:repeating-conic-gradient(from 0deg,rgba(243,217,138,.16) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:hdSpin 60s linear infinite}
+.nhShoot{position:absolute;top:18%;left:-20%;width:90px;height:2px;pointer-events:none;z-index:0;background:linear-gradient(90deg,transparent,#fff7d0);border-radius:2px;opacity:0;transform:rotate(18deg);animation:nhShoot 7s 2s ease-in infinite}
+@keyframes nhShoot{0%{opacity:0;transform:translate(0,0) rotate(18deg)}4%{opacity:1}14%{opacity:0;transform:translate(420px,140px) rotate(18deg)}100%{opacity:0;transform:translate(420px,140px) rotate(18deg)}}
+#hmHi.drFade{display:block;min-height:1.9em;font-family:"Arabic Naskh","Noori",serif!important;font-size:28px!important;line-height:1.9;color:#ffe9a8;text-shadow:0 0 14px rgba(243,217,138,.6);animation:drFade 5s ease-in-out infinite!important}
+@keyframes drFade{0%{opacity:0;transform:translateY(10px) scale(.95)}22%,68%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px) scale(1.03)}}
 </style>
 </head>
 <body>
@@ -909,7 +919,7 @@ body.onHome{background-image:radial-gradient(130% 55% at 50% -12%,#18264f 0%,rgb
 <div class="seg" id="hSeg" hidden><button data-v="today">آج کا پلان</button><button data-v="health">صحت</button><button data-v="ex">ورزش</button><button data-v="avoid">پرہیز</button></div>
 <div class="drd" id="drdBar"><span class="dt" id="drdT"></span><button type="button" id="drdGo">پڑھیں</button></div>
 <section id="vHome" hidden>
-  <div class="nh" id="hmHero"><span class="spk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="nhMoon" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 4a16 16 0 1 0 10 28A13 13 0 1 1 26 4z" fill="#e6c46e"/></svg><img class="nhDome" src="img/dome.webp" alt="" aria-hidden="true">
+  <div class="nh" id="hmHero"><span class="nhGlow" aria-hidden="true"></span><span class="nhRays" aria-hidden="true"></span><span class="nhShoot" aria-hidden="true"></span><span class="spk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="nhMoon" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 4a16 16 0 1 0 10 28A13 13 0 1 1 26 4z" fill="#e6c46e"/></svg><img class="nhDome" src="img/dome.webp" alt="" aria-hidden="true">
     <div class="nhTx"><small id="hmSal">السلام علیکم</small><b id="hmHi"></b><div class="hDate" id="hmDate"></div>
     <button type="button" class="nhPr" id="hmPr"></button></div>
     <div class="nhTimes" id="hmTimes"></div>
@@ -1536,14 +1546,15 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="offB")offRun()
 /* v93: save the whole Quran recitation of the chosen qari, resumable (already saved surahs are skipped) */
 async function qaRun(){const b=$("qaB"),P=$("qaP"),S2=$("qaS");if(b.disabled)return;b.disabled=true;const q=QARI.find(x=>x[0]===S.settings.qari&&x[2](1))||QARI[0],c=await caches.open(AUC);let done=0,bad=0;const L=[];for(let n=1;n<=114;n++){const u=q[2](n);if(u)L.push(u)}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  const qq=L.slice();async function w(){while(qq.length){const u=qq.shift();try{if(!(await c.match(u))){let r;try{r=await fetch(u,{mode:"cors"});if(!r.ok)throw 0}catch(e){r=await fetch(u,{mode:"no-cors"});if(r.type!=="opaque"&&!r.ok)throw 0}await c.put(u,r)}}catch(e){bad++}done++;P.style.width=Math.round(done/L.length*100)+"%";b.textContent=`محفوظ ہو رہا ہے… ${num(done)}/${num(L.length)}`}}
-  await Promise.all([w(),w(),w()]);b.disabled=false;
+  let qW=null;try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(x=>{qW=x}).catch(()=>{})}catch(e){}S2.textContent="شروع ہو رہا ہے… ایپ کھلی رکھیں";P.style.width="2%";
+  const qq=L.slice();async function w(){while(qq.length){const u=qq.shift();try{if(!(await c.match(u))){let r;try{r=await fetch(u,{mode:"cors"});if(!r.ok)throw 0}catch(e){r=await fetch(u,{mode:"no-cors"});if(r.type!=="opaque"&&!r.ok)throw 0}await c.put(u,r)}}catch(e){bad++}done++;P.style.width=Math.round(done/L.length*100)+"%";b.textContent=`محفوظ ہو رہا ہے… ${num(done)}/${num(L.length)}`;S2.textContent=`${num(Math.round(done/L.length*100))}٪ مکمل ہو گیا · ایپ کھلی رکھیں، سکرین بند نہ کریں`}}
+  await Promise.all([w(),w(),w()]);b.disabled=false;try{qW&&qW.release()}catch(e){}try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}
   if(bad){b.textContent="⤓ باقی سورتیں محفوظ کریں";S2.textContent=`${num(bad)} سورتیں رہ گئیں، انٹرنیٹ چیک کر کے دوبارہ دبائیں (محفوظ شدہ دوبارہ نہیں اتریں گی)`}
   else{S.settings.qaOk=q[0];persist();b.textContent="✓ پورا قرآن پاک محفوظ ہے ("+q[1]+")";S2.textContent="اب تلاوت بغیر انٹرنیٹ بھی چلے گی"}}
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="qaB")qaRun()});
 setTimeout(()=>{try{if(S.settings.qaOk){const q=QARI.find(x=>x[0]===S.settings.qaOk);$("qaB").textContent="✓ پورا قرآن پاک محفوظ ہے"+(q?" ("+q[1]+")":"");$("qaP").style.width="100%"}}catch(e){}},600);
 /* v90: the whole app saves itself for offline use once per version, quietly, when there is internet (skipped on data-saver / 2G) */
-setTimeout(()=>{try{const cn=navigator.connection||{};if(navigator.onLine&&S.settings.offOk!==APP_VER&&!cn.saveData&&!/2g/.test(cn.effectiveType||"")&&!$("offB").disabled)offRun()}catch(e){}},15000);
+setTimeout(()=>{try{const cn=navigator.connection||{};if(navigator.onLine&&S.settings.offOk!==APP_VER&&!cn.saveData&&!/2g/.test(cn.effectiveType||"")&&!$("offB").disabled)(window.requestIdleCallback||setTimeout)(()=>offRun(),{timeout:8000})}catch(e){}},45000);
 setTimeout(()=>{try{if(S.settings.offOk){$("offB").textContent="✓ محفوظ ہے (دوبارہ تازہ کریں)";$("offP").style.width="100%"}}catch(e){}},500);
 function ibTab(g){navTab("ibadat",tabOf("ibadat"),g);for(const x of $("ibTabs").children)x.setAttribute("aria-pressed",String(x.dataset.g===g));document.querySelectorAll("[data-sec]").forEach(c=>c.hidden=c.dataset.sec!==g)}
 $("ibTabs").onclick=e=>{const b=e.target.closest("button[data-g]");if(b)ibTab(b.dataset.g)};
@@ -1895,7 +1906,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=97;
+const APP_VER=98;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2000,8 +2011,8 @@ async function psDraw(){const W=1080,H=1350,c=document.createElement("canvas");c
   for(const sx of [-1,1]){const ex=W/2+sx*(dw/2+18);star(ex,132,14,GD);x.strokeStyle="rgba(168,132,63,.6)";x.lineWidth=2;x.beginPath();x.moveTo(ex+sx*20,132);x.lineTo(ex+sx*80,132);x.stroke();star(ex+sx*92,132,5,GD)}
   x.fillStyle="#6b4a1c";x.fillText(dr,W/2,136,dw-60);
   /* small app badge at the top-left side */
-  try{const lg=await psLoad("icons/night-192.png");x.save();x.beginPath();x.arc(84,224,24,0,7);x.fillStyle="#fff";x.shadowColor="rgba(60,40,20,.3)";x.shadowBlur=8;x.fill();x.restore();x.save();x.beginPath();x.arc(84,224,22,0,7);x.clip();x.drawImage(lg,62,202,44,44);x.restore()}catch(e){}
-  x.textAlign="left";x.fillStyle=BR;x.font='30px "Noori"';x.fillText("مشکوٰۃِ حیات",116,228);x.textAlign="center";
+  try{const lg=await psLoad("icons/night-192.png");x.save();x.beginPath();x.arc(W-84,224,24,0,7);x.fillStyle="#fff";x.shadowColor="rgba(60,40,20,.3)";x.shadowBlur=8;x.fill();x.restore();x.save();x.beginPath();x.arc(W-84,224,22,0,7);x.clip();x.drawImage(lg,W-106,202,44,44);x.restore()}catch(e){}
+  x.textAlign="right";x.fillStyle=BR;x.font='30px "Noori"';x.fillText("مشکوٰۃِ حیات",W-116,228);x.textAlign="center";
   /* two date tiles */
   const d=new Date(),h=hijLive(d),mon=d.toLocaleDateString("ur-PK",{month:"long"}),wd=d.toLocaleDateString("ur-PK",{weekday:"long"});
   const tile=(cx,cy,rot,fill,ink,big,l1,l2)=>{x.save();x.translate(cx,cy);x.rotate(rot);x.scale(.8,.8);x.shadowColor="rgba(50,30,15,.45)";x.shadowBlur=50;x.shadowOffsetY=26;
@@ -2473,7 +2484,7 @@ async function hmAyah(){hmHadith();const el=$("hmAy");try{const k=dayIx()%AYD.le
   el.dataset.n=n;el.dataset.a=a;el.innerHTML=`<span class="hdSpk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="hdCo hdC1" aria-hidden="true"></i><i class="hdCo hdC2" aria-hidden="true"></i><div class="hmAyH hdHd"><span class="hdT">فرمانِ باری تعالیٰ</span><small class="hdTag">✦ آج کی آیت</small></div><div class="hdOrn" aria-hidden="true"><i></i><b>✦</b><i></i></div><p class="ar ayGl" lang="ar" dir="rtl">${esc(q.a[n-1][a-1])}</p><div class="hdOrn" aria-hidden="true"><i></i><b>❀</b><i></i></div><p class="tr">${esc(t)}</p><p class="hdRef ayRf">${esc(q.n[n-1])} · آیت ${a}</p><div class="hmAyB"><button type="button" class="btn" data-y="pl">🎧 آیت اور ترجمہ سنیں</button><button type="button" class="btn" data-y="tf">📖 تفسیر</button></div><button type="button" class="btn psHm" data-y="ps">📤 خوبصورت پوسٹ بنا کر شیئر کریں</button>`;el.hidden=false}catch(e){el.hidden=true}}
 $("hmAy").onclick=e=>{const b=e.target.closest("[data-y]");if(!b)return;const n=+$("hmAy").dataset.n,a=+$("hmAy").dataset.a;if(b.dataset.y==="tf")tfOpen(n,a);else if(b.dataset.y==="ps")psOpen(n,a);else ayOpenPlay(n,a)};
 function renderHome(){
-  $("hmSal").textContent=EN_ON?"Assalamu alaikum":"السلام علیکم";$("hmHi").textContent=S.settings.name||"";
+  $("hmSal").textContent=EN_ON?"Assalamu alaikum":"السلام علیکم";(()=>{const h=$("hmHi");if(!h||h._d)return;h._d=1;const L=["صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ","اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ","صَلَّى اللّٰهُ عَلٰى مُحَمَّدٍ","صَلَّى اللّٰهُ عَلَيْهِ وَاٰلِهٖ وَسَلَّمَ"];let i=0;h.textContent=L[0];h.classList.add("drFade");h.addEventListener("animationiteration",()=>{i=(i+1)%L.length;h.textContent=L[i]})})();
   try{const d=new Date(),g=d.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"}),h=hijTxt(d);$("hmDate").textContent=g+" · "+h}catch(e){}
   setTimeout(tipNext,0);
   const G=["quran","drd","hadith","hizb","cal","dua"],hf=k=>HOME.find(x=>x[0]===k);
