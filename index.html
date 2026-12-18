@@ -1665,6 +1665,18 @@ function prCheck(){if(locked||!S.settings.setup)return;const k=todayKey(),now=ne
     const msg=n+" کا وقت ختم ہونے والا ہے، صرف 10 منٹ باقی ہیں";tlBeep();speak(msg+"۔ جلدی نماز ادا کر لیں۔");
     openPop({id:"pe_"+id,kind:"نماز کا وقت · "+fmtT(E[id]),tone:"y",big:msg,why:n+" کا وقت "+fmtT(E[id])+" پر ختم ہو جائے گا۔",acts:[["ٹھیک ہے",null]]});notify({id:"pe_"+id,big:msg})}}}
   if(ch)try{localStorage.setItem(SKEY,JSON.stringify(shown))}catch(e){}}
+/* v91: adhan + alerts start by themselves after install: on the very first tap the app asks once for notification permission,
+   asks the phone to keep its saved files, and (where the phone supports it) books the next 3 days of prayer-time notifications */
+async function prSched(){try{if(!("Notification" in window)||Notification.permission!=="granted"||!("TimestampTrigger" in window))return;const reg=await navigator.serviceWorker.ready;
+  for(const n of await reg.getNotifications({includeTriggered:false}))if(/^pt_/.test(n.tag||""))n.close();
+  const t0=new Date();for(let i=0;i<3;i++){const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i,12),pt=prayTimes(d);
+    for(const [id,n] of P5N){const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,pt[id]);if(at<=Date.now())continue;
+      await reg.showNotification("مشکوٰۃِ حیات",{body:"🕌 "+n+" کا وقت شروع ہو گیا ہے",tag:"pt_"+id+"_"+i,showTrigger:new TimestampTrigger(+at),icon:"icons/night-192.png",badge:"icons/night-192.png",vibrate:[250,120,250]})}}}catch(e){}}
+function firstTap(){try{if(!S.settings.notifAsked&&"Notification" in window&&Notification.permission==="default"){S.settings.notifAsked=1;persist();Notification.requestPermission().then(()=>{prSched();try{renderHist()}catch(e){}})}
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
+document.addEventListener("pointerdown",()=>{firstTap();unlock()},{once:true,capture:true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)prSched();else{try{prCheck()}catch(e){}}});
+setTimeout(prSched,6000);
 setInterval(()=>{try{prCheck()}catch(e){}},20000);setTimeout(()=>{try{prCheck()}catch(e){}},4000);
 async function azUI(){const on=S.settings.adhan!==false,pe=S.settings.prEnd!==false;$("azOn").textContent=on?"✓ آن":"بند";$("azOn").classList.toggle("pri",on);$("peOn").textContent=pe?"✓ آن":"بند";$("peOn").classList.toggle("pri",pe);
   $("peList").innerHTML=P5N.map(([id,n])=>`<button type="button" data-p="${id}" class="${peSet().includes(id)?"on":""}">${n}</button>`).join("");
@@ -1842,7 +1854,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>a.play());M.setActionHandler("pause",()=>a.pause());M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=90;
+const APP_VER=91;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
