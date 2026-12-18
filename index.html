@@ -799,6 +799,25 @@ body.mnOn #mn .mnI,body.mnOn #mn .mnG{animation:mnIn .45s cubic-bezier(.2,.8,.2,
 .hmQk b{font-size:12.5px;font-weight:600;color:var(--tl);line-height:1.5;text-align:center}
 #upBar span{flex:1;line-height:1.6;font-size:14.5px}
 #upBar .btn{flex:0 0 auto}
+/* ===== v88: home polish — gold Islamic lattice, hero arch, ornamented headings, framed tiles ===== */
+body.onHome{background-image:radial-gradient(130% 55% at 50% -12%,#18264f 0%,rgba(10,15,29,0) 62%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e6c46e' stroke-opacity='.06' stroke-width='1'%3E%3Cpath d='M36 6l9 21 21 9-21 9-9 21-9-21-21-9 21-9z'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed,fixed}
+.onHome #hmHero{position:relative}
+.onHome #hmHero::after{content:"";position:absolute;inset:auto 4% -1px 4%;height:14px;z-index:0;border:1.5px solid rgba(230,196,110,.55);border-bottom:0;border-radius:200px 200px 0 0/14px 14px 0 0;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);animation:hmArc 6s ease-in-out infinite}
+@keyframes hmArc{50%{border-color:rgba(230,196,110,.9);filter:drop-shadow(0 0 6px rgba(230,196,110,.55))}}
+.onHome .nhDome{filter:drop-shadow(0 10px 26px rgba(60,207,142,.38))}
+.onHome #hmSal{background:linear-gradient(90deg,#f6e2a6,#e6c46e 45%,#fff3cc 55%,#e6c46e);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:hmShine 5s linear infinite;font-size:16px}
+@keyframes hmShine{to{background-position:-220% 0}}
+.onHome .hmSec{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;font-size:18px}
+.onHome .hmSec::before,.onHome .hmSec::after{content:"";flex:1;max-width:110px;height:10px;background:radial-gradient(circle,#e6c46e 2.2px,transparent 2.6px) center/10px 10px no-repeat,linear-gradient(currentColor,currentColor) center/100% 1px no-repeat;opacity:.7}
+.onHome .hmSec::before{-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000)}
+.onHome .hmSec::after{-webkit-mask:linear-gradient(270deg,transparent,#000);mask:linear-gradient(270deg,transparent,#000)}
+.onHome #vHome>.card{box-shadow:inset 0 1px 0 rgba(255,243,204,.08),0 12px 30px -12px rgba(0,0,0,.6)}
+.onHome #hmGrid>button{border-color:rgba(230,196,110,.32);box-shadow:inset 0 0 0 1px rgba(255,243,204,.04),0 10px 24px -14px rgba(0,0,0,.8);overflow:hidden}
+.onHome #hmGrid>button .hp img{animation:hmKb 14s ease-in-out infinite alternate}
+.onHome #hmGrid>button:nth-child(2n) .hp img{animation-delay:-7s}
+@keyframes hmKb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.onHome #hmGrid>button .ht b{color:#f1d58a}
+@media (prefers-reduced-motion:reduce){.onHome #hmHero::after,.onHome #hmSal,.onHome #hmGrid>button .hp img{animation:none}}
 </style>
 </head>
 <body>
@@ -1513,7 +1532,7 @@ function tlDing(){if(S.settings.tlSnd===false)return;try{actx=actx||new (window.
 function tlSt(t,c){const e=$("tlSt");e.textContent=tr(t);e.className=c||""}
 async function tlOpen(n){
   tlStop();const q=await quran();const tj=await tjGet(n);
-  $("tlTitle").textContent="🎙 سورہ "+q.n[n-1];$("tlw").hidden=false;try{history.pushState({tl:1},"")}catch(e){}
+  $("tlTitle").textContent="🎙 سورہ "+q.n[n-1];$("tlw").hidden=false;
   const W=[];let h="";
   const mk=(pieces,opt,ay)=>{const raw=pieces.map(p=>p.t).join(""),nm=AR_N(raw);if(!nm&&W.length){return {glue:pieces.map(tjSpan).join("")}}const i=W.length;W.push({n:nm,opt,ay});return {i,html:pieces.map(tjSpan).join("")}};
   const emit=(ws,opt,ay)=>{let o="";for(const w of ws){const r=mk(w,opt,ay);if(r.glue!==undefined){o=o.replace(/<\/span>\s*$/,r.glue+"</span> ");continue}o+=`<span class="tlw${(ay<=1||(n===1&&ay<=2))?" pre":""}" data-i="${r.i}">${r.html}</span> `}return o};
@@ -1574,8 +1593,7 @@ $("tlShow").onclick=()=>{if(TL){TL.el.forEach(e=>e.classList.add("ok"));$("tlBod
 $("tlRe").onclick=()=>{if(TL)tlOpen(TL.n)};
 $("tlSnd").onclick=()=>{S.settings.tlSnd=S.settings.tlSnd===false;persist();$("tlSnd").style.opacity=S.settings.tlSnd===false?.45:1;if(S.settings.tlSnd!==false)tlBeep()};
 function tlClose(){tlStop();$("tlw").hidden=true;TL=null}
-$("tlBack").onclick=()=>{if(history.state&&history.state.tl)history.back();else tlClose()};
-addEventListener("popstate",()=>{if(!$("tlw").hidden){window._tlPop=1;tlClose()}});
+$("tlBack").onclick=()=>tlClose();
 
 /* ---------- Islamic / English calendar ---------- */
 const HM_UR=["محرم الحرام","صفر المظفر","ربیع الاول","ربیع الآخر","جمادی الاولیٰ","جمادی الآخرہ","رجب المرجب","شعبان المعظم","رمضان المبارک","شوال المکرم","ذوالقعدہ","ذوالحجہ"];
@@ -1745,9 +1763,8 @@ $("asSlow").onclick=()=>{S.settings.asl=Math.max(0,asLvl()-1);persist();asShow()
 $("asFast").onclick=()=>{S.settings.asl=Math.min(5,asLvl()+1);persist();asShow()};
 function rdGoBack(){if(!$("tfSh").hidden){tfClose();return true}ayStop();asStop();const a=$("rdBody").querySelector("audio");if(a)a.pause();const cur=rdStack.pop()||"";if(rdStack.length){openRead(rdStack.pop());return true}if(/^[sl]:/.test(cur)){openRead("q");return true}if(/^m:/.test(cur)){openRead("j:"+cur.split(":")[1]);return true}if(/^j:/.test(cur)){openRead("q");return true}return false}
 function rdClose(){ayStop();tfClose();asStop();const a=$("rdBody").querySelector("audio");if(a)a.pause();rdStack=[];$("reader").hidden=true;qpSleep()}
-$("rdBack").onclick=()=>{if(rdGoBack())return;if(history.state&&history.state.rd){window._rdX=1;history.back()}rdClose()};
-$("rdAm").onclick=()=>{if(history.state&&history.state.rd){window._rdX=1;history.back()}rdClose();navH("ibadat");show("ibadat");scrollTo(0,0)};
-addEventListener("popstate",()=>{if(window._tlPop){window._tlPop=0;return}if(window._rdX){window._rdX=0;return}if(!$("reader").hidden){if(rdGoBack()){try{history.pushState({rd:1},"")}catch(e){}}else rdClose()}});
+$("rdBack").onclick=()=>{if(rdGoBack())return;rdClose()};
+$("rdAm").onclick=()=>{rdClose();navH("ibadat");show("ibadat");scrollTo(0,0)};
 
 
 /* ===== follow-along: highlight + tick the ayah being recited (mp3quran ayah timings) ===== */
@@ -1785,10 +1802,10 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 function qpMeta(t,by){try{if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:t,artist:by,album:"مشکوٰۃِ حیات",artwork:[{src:"icons/night-512.png",sizes:"512x512",type:"image/png"}]})}}catch(e){}}
 function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),B=box.querySelector(".qpB"),R=box.querySelector(".qpR"),C=box.querySelector(".qpC"),D=box.querySelector(".qpD"),St=box.querySelector(".qpS");
   const ft=x=>{if(!isFinite(x))return "--:--";x=Math.floor(x);const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
-  let drag=false;const ui=()=>{const on=!a.paused;B.innerHTML=on?QP_PAUSE:QP_PLAY;B.classList.toggle("on",on);box.classList.toggle("on",on);B.setAttribute("aria-label",on?"روکیں":"تلاوت سنیں");St.textContent=on?"اسکرین بند نہیں ہوگی":a.currentTime>0?"رکی ہوئی ہے":"تلاوت سننے کے لیے دبائیں"};
+  let drag=false;const ui=()=>{const on=!a.paused;B.innerHTML=on?QP_PAUSE:QP_PLAY;B.classList.toggle("on",on);box.classList.toggle("on",on);B.setAttribute("aria-label",on?"روکیں":"تلاوت سنیں");St.textContent=on?"اسکرین بند کر دیں تو بھی چلتی رہے گی":a.currentTime>0?"رکی ہوئی ہے":"تلاوت سننے کے لیے دبائیں"};
   B.onclick=()=>{if(a.paused){B.classList.add("ld");a.play().catch(()=>{B.classList.remove("ld");St.textContent="انٹرنیٹ چیک کریں"})}else a.pause()};
   box.querySelectorAll(".qpSk").forEach(x=>x.onclick=()=>{a.currentTime=Math.max(0,Math.min((a.duration||0),a.currentTime+Number(x.dataset.sk)))});
-  a.addEventListener("playing",()=>{B.classList.remove("ld");qpA=a;qpWake();qpMeta(title,by);try{navigator.mediaSession.playbackState="playing"}catch(e){}ui()});
+  a.addEventListener("playing",()=>{B.classList.remove("ld");qpA=a;qpWake();qpMeta(title,by);qpKeys();try{navigator.mediaSession.playbackState="playing"}catch(e){}ui()});
   a.addEventListener("waiting",()=>B.classList.add("ld"));
   a.addEventListener("pause",()=>{qpSleep();try{navigator.mediaSession.playbackState="paused"}catch(e){}ui()});
   a.addEventListener("ended",()=>{qpSleep();ui()});
@@ -1796,10 +1813,11 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   a.addEventListener("timeupdate",()=>{if(!drag&&a.duration){R.value=Math.round(a.currentTime/a.duration*1000);R.style.setProperty("--p",(R.value/10)+"%")}C.textContent=ft(a.currentTime)});
   R.oninput=()=>{drag=true;R.style.setProperty("--p",(R.value/10)+"%");if(a.duration)C.textContent=ft(R.value/1000*a.duration)};
   R.onchange=()=>{if(a.duration)a.currentTime=R.value/1000*a.duration;drag=false};
-  try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>a.play());navigator.mediaSession.setActionHandler("pause",()=>a.pause());navigator.mediaSession.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10})}}catch(e){}
-  ui()}
+  // lock-screen / notification buttons follow whichever player is playing now (the ayah player sets its own)
+  const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>a.play());M.setActionHandler("pause",()=>a.pause());M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
+  qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=87;
+const APP_VER=88;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2001,7 +2019,7 @@ async function msShow(L,pg){const body=$("rdBody");$("rdTitle").textContent=L+" 
  if(ch&&!MSC[L+"/c"+Math.floor(pg/20)])msGet(L,"c"+Math.floor(pg/20)).catch(()=>{})}
 async function openRead(key){
   $("rdBody").onscroll=null;ayStop();tfClose();TRX=null;
-  if($("reader").hidden){rdStack=[];try{history.pushState({rd:1},"")}catch(e){}}
+  if($("reader").hidden){rdStack=[]}
   setQs();asStop();if(qpA){try{qpA.pause()}catch(e){}qpA=null}qpSleep();rdStack.push(key);$("reader").hidden=false;$("rdBody").scrollTop=0;$("rdAuto").hidden=!/^[slw]:/.test(key);
   const body=$("rdBody");
   if(key.indexOf("m:")===0){const [,L,pg]=key.split(":");return msShow(L,+pg)}
@@ -2465,13 +2483,12 @@ $("tDrd").onclick=()=>drdOpen();
 ICO.out='<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/>';
 document.querySelectorAll("#mn i[data-ic]").forEach((x,k)=>{const c=x.dataset.ic;if(TIMG.includes(c)){x.className="mpic";x.innerHTML=`<img src="img/t/${c}.webp" alt="" loading="lazy">`}else x.innerHTML=ico(ICO[c]?c:"ts")});
 document.querySelectorAll("#mn .mnI,#mn .mnG").forEach((x,k)=>x.style.setProperty("--i",k));
-function mnOpen(){$("mnName").textContent=S.settings.name||"";$("mnBg").hidden=false;document.body.classList.add("mnOn");$("mn").setAttribute("aria-hidden","false");try{history.pushState({mn:1},"")}catch(e){}}
-function mnClose(back){if(!document.body.classList.contains("mnOn"))return;document.body.classList.remove("mnOn");$("mn").setAttribute("aria-hidden","true");setTimeout(()=>{$("mnBg").hidden=true},250);if(back!==false&&history.state&&history.state.mn)history.back()}
+function mnOpen(){$("mnName").textContent=S.settings.name||"";$("mnBg").hidden=false;document.body.classList.add("mnOn");$("mn").setAttribute("aria-hidden","false")}
+function mnClose(){if(!document.body.classList.contains("mnOn"))return;document.body.classList.remove("mnOn");$("mn").setAttribute("aria-hidden","true");setTimeout(()=>{$("mnBg").hidden=true},250)}
 $("mnBtn").onclick=mnOpen;$("mnX").onclick=()=>mnClose();$("mnBg").onclick=()=>mnClose();
-addEventListener("popstate",()=>{if(document.body.classList.contains("mnOn"))mnClose(false)});
 $("mn").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const m=b.dataset.m;
   const go=()=>{if(m==="q"){navH("ibadat");show("ibadat");ibTab("ibT");openRead("q")}else if(m==="ibW"||m==="ibN"){navH("ibadat");show("ibadat");ibTab(m)}else if(m==="drd"){drdOpen()}else if(m==="out"){logOut()}else{navH(m);show(m)}window.scrollTo(0,0)};
-  if(history.state&&history.state.mn){const once=()=>{removeEventListener("popstate",once);setTimeout(go,0)};addEventListener("popstate",once);mnClose()}else{mnClose();go()}};
+  mnClose();go()};
 
 $("hSeg").onclick=e=>{const b=e.target.closest("button[data-v]");if(b){navH(b.dataset.v);show(b.dataset.v)}};
 
@@ -2634,20 +2651,31 @@ $("tIbadat").onclick=()=>{navH("ibadat");show("ibadat")};
 $("tAvoid").onclick=()=>{navH("avoid");show("avoid")};
 $("tHealth").onclick=()=>{navH("health");show("health")};
 $("tHist").onclick=()=>{navH("record");show("record")};
-addEventListener("hashchange",()=>show(location.hash.slice(1)));
-/* back button: any page -> home, on home a second back closes the app */
+addEventListener("hashchange",()=>{if(Date.now()-bkT<600)return;show(location.hash.slice(1))});
+/* back button (v88): one handler for every back step — sheet → menu → reader page by page → previous page → home → «دوبارہ دبائیں» → close.
+   Spare history entries are added only right after a tap (pointerup/keydown). Chrome skips entries that a page adds without a tap,
+   so the old way (re-adding one inside the back handler) let the second back press jump out and close the app. */
 function navH(v){try{history.replaceState(history.state,"","#"+v)}catch(e){location.hash=v}}
 function curView(){const v=location.hash.slice(1)||"home";return ["today","health","ex","avoid","mk"].includes(v)?"home":v}
-try{if(!history.state)history.replaceState({root:1},"",location.href)}catch(e){}
-function bkArm(){try{if(history.state&&history.state.root)history.pushState({g:1},"",location.href)}catch(e){}}
-addEventListener("pointerdown",bkArm,true);addEventListener("keydown",bkArm,true);
+const BK_MAX=40;let bkT=0,bkIgn=0;
+const bkK=()=>{const s=history.state;return s&&typeof s.g==="number"?s.g:0};
+try{if(!history.state||typeof history.state.g!=="number")history.replaceState({g:0},"",location.href)}catch(e){}
+function bkArm(){try{const k=bkK();if(k<BK_MAX)history.pushState({g:k+1},"",location.href)}catch(e){}}
+addEventListener("pointerup",bkArm,true);addEventListener("keydown",e=>{if(e.key!=="Escape"&&e.key!=="BrowserBack")bkArm()},true);
 function bkToast(t){let e=$("bkT");if(!e){e=document.createElement("div");e.id="bkT";document.body.append(e)}e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2000)}
-addEventListener("popstate",()=>{if(!(history.state&&history.state.root))return;
+function bkStep(){
   const ov=[["psSh",psClose],["tfSh",tfClose],["sheet",closePop],["drdBox",()=>{$("drdBox").hidden=true}]].find(o=>$(o[0])&&!$(o[0]).hidden);
-  if(ov){ov[1]();bkArm();return}
-  if(!$("reader").hidden){rdClose();bkArm();return}
-  if(NAVS.length){const e=NAVS.pop();NAVR=true;try{navH(e.v);show(e.v);if(e.t){if(e.v==="ibadat")ibTab(e.t);else if(e.v==="hadith")hdSet(e.t);else if(e.v==="hu")huOpen(e.t)}}finally{NAVR=false}scrollTo(0,0);bkArm();return}
-  if(curView()!=="home"){navH("home");show("home");scrollTo(0,0);bkArm();return}
+  if(ov){ov[1]();return true}
+  if(document.body.classList.contains("mnOn")){mnClose();return true}
+  if(!$("tlw").hidden){tlClose();return true}
+  if(!$("reader").hidden){if(!rdGoBack())rdClose();return true}
+  if(NAVS.length){const e=NAVS.pop();NAVR=true;try{navH(e.v);show(e.v);if(e.t){if(e.v==="ibadat")ibTab(e.t);else if(e.v==="hadith")hdSet(e.t);else if(e.v==="hu")huOpen(e.t)}}finally{NAVR=false}navSave();scrollTo(0,0);return true}
+  if(curView()!=="home"){navH("home");show("home");scrollTo(0,0);return true}
+  return false}
+addEventListener("popstate",()=>{bkT=Date.now();if(bkIgn){bkIgn--;return}
+  if(bkStep()){navH(CURV||"home");return}
+  // home and nothing open: drop the spare entries, so the very next back closes the app
+  const k=bkK();if(k>0){bkIgn=1;history.go(-k)}
   bkToast("ایپ بند کرنے کے لیے دوبارہ پیچھے دبائیں")});
 $("prev").onclick=()=>{cur=addDays(cur,-1);renderAll()};
 $("next").onclick=()=>{if(cur<todayKey()){cur=addDays(cur,1);renderToday()}};
