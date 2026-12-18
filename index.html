@@ -817,6 +817,9 @@ body.onHome{background-image:radial-gradient(130% 55% at 50% -12%,#18264f 0%,rgb
 .onHome #hmGrid>button:nth-child(2n) .hp img{animation-delay:-7s}
 @keyframes hmKb{from{transform:scale(1)}to{transform:scale(1.08)}}
 .onHome #hmGrid>button .ht b{color:#f1d58a}
+/* v89: resume note under the surah player */
+.qpRs{grid-column:1/-1;display:block;width:100%;margin-top:8px;padding:8px 12px;border-radius:12px;border:1px dashed rgba(230,196,110,.5);background:rgba(230,196,110,.08);color:var(--ink);font:inherit;font-size:14px;line-height:1.7;text-align:center;cursor:pointer}
+.qpRs b{color:var(--am);direction:ltr;unicode-bidi:isolate}.qpRs u{color:var(--gr);margin-inline-start:8px;text-underline-offset:4px}
 @media (prefers-reduced-motion:reduce){.onHome #hmHero::after,.onHome #hmSal,.onHome #hmGrid>button .hp img{animation:none}}
 </style>
 </head>
@@ -1796,6 +1799,13 @@ function qpHtml(src){return `<div class="qp"><audio preload="metadata" src="${sr
   <button type="button" class="qpSk" data-sk="10" aria-label="10 سیکنڈ آگے"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z" fill="currentColor"/></svg><i>10</i></button>
   <div class="qpBar"><input type="range" class="qpR" min="0" max="1000" value="0" aria-label="تلاوت کا حصہ"><div class="qpTm"><span class="qpC">0:00</span><span class="qpS">تلاوت سننے کے لیے دبائیں</span><span class="qpD">--:--</span></div></div></div>`}
 let qpWL=null,qpA=null;
+/* saved listening places: whole-surah audio by its address, ayah player by surah number */
+const qpPosAll=k=>{try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return{}}};
+function qpPosGet(src){const m=qpPosAll("mk-qpos")[String(src).split("?")[0]];return m?m.t:0}
+function qpPosSet(src,t){if(!src)return;const k=String(src).split("?")[0],m=qpPosAll("mk-qpos");if(t>0)m[k]={t:Math.floor(t),d:Date.now()};else delete m[k];
+  const ks=Object.keys(m).sort((x,y)=>m[y].d-m[x].d);for(const x of ks.slice(60))delete m[x];try{localStorage.setItem("mk-qpos",JSON.stringify(m))}catch(e){}}
+function ayPosGet(n){const m=qpPosAll("mk-ayp")[n];return m?m.a:0}
+function ayPosSet(n,a){const m=qpPosAll("mk-ayp");if(a>1)m[n]={a,d:Date.now()};else delete m[n];try{localStorage.setItem("mk-ayp",JSON.stringify(m))}catch(e){}}
 function qpWake(){try{if(navigator.wakeLock&&!qpWL&&document.visibilityState==="visible")navigator.wakeLock.request("screen").then(w=>{qpWL=w;w.addEventListener("release",()=>{qpWL=null})}).catch(()=>{})}catch(e){}}
 function qpSleep(){try{qpWL&&qpWL.release()}catch(e){}qpWL=null}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&qpA&&!qpA.paused)qpWake()});
@@ -1808,16 +1818,25 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   a.addEventListener("playing",()=>{B.classList.remove("ld");qpA=a;qpWake();qpMeta(title,by);qpKeys();try{navigator.mediaSession.playbackState="playing"}catch(e){}ui()});
   a.addEventListener("waiting",()=>B.classList.add("ld"));
   a.addEventListener("pause",()=>{qpSleep();try{navigator.mediaSession.playbackState="paused"}catch(e){}ui()});
-  a.addEventListener("ended",()=>{qpSleep();ui()});
-  a.addEventListener("loadedmetadata",()=>{D.textContent=ft(a.duration)});
-  a.addEventListener("timeupdate",()=>{if(!drag&&a.duration){R.value=Math.round(a.currentTime/a.duration*1000);R.style.setProperty("--p",(R.value/10)+"%")}C.textContent=ft(a.currentTime)});
+  a.addEventListener("ended",()=>{qpSleep();qpPosSet(a.src,0);ui()});
+  // v89: carry on from where the listener stopped (per surah and qari), even after the app was closed
+  let pT=0;const pSave=()=>{if(a.isConnected&&a.src&&isFinite(a.duration)&&a.currentTime>0)qpPosSet(a.src,a.currentTime<a.duration-15?a.currentTime:0)};
+  a.addEventListener("pause",pSave);addEventListener("pagehide",pSave);document.addEventListener("visibilitychange",()=>{if(document.hidden)pSave()});
+  // the phone often loads nothing before ▶, so the note shows at once and the jump happens as soon as the length is known
+  let pGo=0;const pNote=()=>{box.querySelector(".qpRs")?.remove();const p=qpPosGet(a.src);pGo=p>5?p:0;if(!pGo)return;C.textContent=ft(p);
+    const r=document.createElement("button");r.type="button";r.className="qpRs";r.innerHTML=`↻ جہاں چھوڑا تھا وہیں سے: <b>${ft(p)}</b> <u>شروع سے سنیں</u>`;
+    r.onclick=()=>{pGo=0;qpPosSet(a.src,0);if(a.readyState)a.currentTime=0;C.textContent=ft(0);r.remove()};box.append(r)};
+  const pJump=()=>{if(pGo&&isFinite(a.duration)&&a.currentTime<1){if(pGo<a.duration-10){a.currentTime=pGo;R.value=Math.round(pGo/a.duration*1000);R.style.setProperty("--p",(R.value/10)+"%")}pGo=0}};
+  a.addEventListener("loadedmetadata",()=>{D.textContent=ft(a.duration);pJump()});
+  box._pNote=pNote;pNote();
+  a.addEventListener("timeupdate",()=>{if(Date.now()-pT>4000){pT=Date.now();pSave()}if(!drag&&a.duration){R.value=Math.round(a.currentTime/a.duration*1000);R.style.setProperty("--p",(R.value/10)+"%")}C.textContent=ft(a.currentTime)});
   R.oninput=()=>{drag=true;R.style.setProperty("--p",(R.value/10)+"%");if(a.duration)C.textContent=ft(R.value/1000*a.duration)};
   R.onchange=()=>{if(a.duration)a.currentTime=R.value/1000*a.duration;drag=false};
   // lock-screen / notification buttons follow whichever player is playing now (the ayah player sets its own)
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>a.play());M.setActionHandler("pause",()=>a.pause());M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=88;
+const APP_VER=89;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -1860,9 +1879,9 @@ function ayGo(n,a){
     au.addEventListener("pause",()=>{qpSleep();ayUI()});
     au.addEventListener("error",()=>{if(!navigator.onLine){ayOffline();return}AYP.i++;if(AYP.i<AYP.list.length)ayPlay();else ayNext()})}
   const main=$("rdBody").querySelector(".qp audio");if(main)main.pause();
-  AYP.n=n;AYP.a=a;AYP.list=ayList(n,a);AYP.i=0;ayPlay();ayScroll();
+  AYP.n=n;AYP.a=a;AYP.list=ayList(n,a);AYP.i=0;ayPosSet(n,a);ayPlay();ayScroll();
   try{navigator.mediaSession.setActionHandler("nexttrack",()=>ayNext());navigator.mediaSession.setActionHandler("previoustrack",()=>{if(AYP.a>1)ayGo(AYP.n,AYP.a-1)});navigator.mediaSession.setActionHandler("play",()=>AYP.au.play());navigator.mediaSession.setActionHandler("pause",()=>AYP.au.pause())}catch(e){}}
-function ayNext(){const tot=QD.a[AYP.n-1].length;if(AYP.a<tot)ayGo(AYP.n,AYP.a+1);else{AYP.au.pause();$("ayPTx").innerHTML="سورت مکمل ہو گئی ✓<small>دوبارہ سننے کے لیے ▶ دبائیں</small>";AYP.a=1;AYP.list=ayList(AYP.n,1);AYP.i=0;AYP.au.removeAttribute("src")}}
+function ayNext(){const tot=QD.a[AYP.n-1].length;if(AYP.a<tot)ayGo(AYP.n,AYP.a+1);else{AYP.au.pause();ayPosSet(AYP.n,0);$("ayPTx").innerHTML="سورت مکمل ہو گئی ✓<small>دوبارہ سننے کے لیے ▶ دبائیں</small>";AYP.a=1;AYP.list=ayList(AYP.n,1);AYP.i=0;AYP.au.removeAttribute("src")}}
 function ayStop(){if(AYP.au){AYP.au.pause();AYP.au.removeAttribute("src")}AYP.n=0;const P=$("ayP");if(P)P.hidden=true;document.querySelectorAll("#qtx .ayc").forEach(x=>x.classList.remove("ayc"))}
 async function ayOffline(){const n=AYP.n;AYP.au.pause();const u=QARI.find(x=>x[0]==="di-tr")[2](n);
   if(u&&await auHas(u)){$("ayPTx").innerHTML="انٹرنیٹ نہیں ہے<small>محفوظ کی ہوئی «تلاوت مع ترجمہ» اوپر والے پلیئر میں چل رہی ہے</small>";const s=$("qSel");if(s){s.value="di-tr";s.onchange({target:s})}const m=$("rdBody").querySelector(".qp audio");if(m)m.play().catch(()=>{})}
@@ -2049,7 +2068,10 @@ async function openRead(key){
     // tap cycles: off -> Kanz ul Iman -> Kanz ul Irfan -> off
     trB.onclick=async()=>{if(!trOn()){S.settings.trOn=true;S.settings.trv="iman"}else if(trV()==="iman")S.settings.trv="irfan";else S.settings.trOn=false;persist();trSet();
       if(trOn()){trB.textContent="لوڈ ہو رہا ہے…";const k=await kzGet(n);if(!k){trB.textContent="ترجمہ لوڈ نہیں ہوا، انٹرنیٹ چیک کریں";S.settings.trOn=false;persist();return}TRX=k[trV()];trSet()}else TRX=null;await tjDraw();if(AYP.n)ayUI()};
-    $("ayStart").onclick=()=>{const first=[...document.querySelectorAll("#qtx .ay")].find(x=>x.getBoundingClientRect().bottom>body.getBoundingClientRect().top+40);ayGo(n,first?+first.dataset.a:1)};
+    // starts at the ayah where listening stopped last time, unless the reader scrolled to another place first
+    let rdMoved=false;setTimeout(()=>body.addEventListener("scroll",()=>{rdMoved=true},{passive:true,once:true}),400);
+    $("ayStart").onclick=()=>{const sv=ayPosGet(n);if(sv>1&&!rdMoved){QF.hold=0;ayGo(n,sv);return}const first=[...document.querySelectorAll("#qtx .ay")].find(x=>x.getBoundingClientRect().bottom>body.getBoundingClientRect().top+40);ayGo(n,first?+first.dataset.a:1)};
+    {const sv=ayPosGet(n);if(sv>1)$("ayStart").innerHTML=`🎧 آیت ${sv} سے جاری رکھیں <small style="opacity:.75">(آیت پھر ترجمہ)</small>`}
     $("ayMode").onchange=e=>{S.settings.ayMode=e.target.value;persist();if(AYP.n)ayGo(n,AYP.a)};
     $("diQ").onchange=e=>{S.settings.diq=e.target.value;persist();if(AYP.n)ayGo(n,AYP.a)};
     $("ayPX").onclick=ayStop;$("ayPPrev").onclick=()=>{if(AYP.a>1)ayGo(n,AYP.a-1)};$("ayPNext").onclick=()=>ayNext();
@@ -2062,7 +2084,7 @@ async function openRead(key){
     const favB=$("favB"),favSet=()=>{const on=(S.settings.fav||[]).includes(n);favB.textContent=on?"★ پسندیدہ":"☆ پسندیدہ میں ڈالیں";favB.classList.toggle("on",on)};favSet();
     favB.onclick=()=>{const f=S.settings.fav||[];S.settings.fav=f.includes(n)?f.filter(x=>x!==n):[...f,n];persist();favSet()};
     const auMark=async u=>{const b=$("auSv");if(!b)return;const h=await auHas(u);b.disabled=h;b.textContent=h?"✓ ایپ میں محفوظ":"⤓ ایپ میں محفوظ کریں";b.onclick=()=>auSave(u,b,["kz/"+n+".json","tf/"+n+".json"])};auMark(au);
-    if($("qSel"))$("qSel").onchange=e=>{S.settings.qari=e.target.value;persist();const a=body.querySelector(".qp audio"),p=!a.paused,qq=QA.find(x=>x[0]===e.target.value);a.src=qq[2](n);qfInit(n,qq[0],a);qpMeta($("rdTitle").textContent,qName(qq));auMark(a.src);if(p)a.play().catch(()=>{})};
+    if($("qSel"))$("qSel").onchange=e=>{S.settings.qari=e.target.value;persist();const a=body.querySelector(".qp audio"),p=!a.paused,qq=QA.find(x=>x[0]===e.target.value);a.src=qq[2](n);qfInit(n,qq[0],a);qpMeta($("rdTitle").textContent,qName(qq));auMark(a.src);{const bx=a.closest(".qp");if(bx&&bx._pNote)bx._pNote()}if(p)a.play().catch(()=>{})};
     if(key[0]==="l"){const a=body.querySelector("audio");a.play().catch(()=>{})}
     return;
   }
