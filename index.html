@@ -805,7 +805,16 @@ body.onHome{background-image:radial-gradient(130% 55% at 50% -12%,#18264f 0%,rgb
 .onHome #hmHero::after{content:"";position:absolute;inset:auto 4% -1px 4%;height:14px;z-index:0;border:1.5px solid rgba(230,196,110,.55);border-bottom:0;border-radius:200px 200px 0 0/14px 14px 0 0;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);animation:hmArc 6s ease-in-out infinite}
 @keyframes hmArc{50%{border-color:rgba(230,196,110,.9);filter:drop-shadow(0 0 6px rgba(230,196,110,.55))}}
 .onHome .nhDome{filter:drop-shadow(0 10px 26px rgba(60,207,142,.38))}
-.onHome #hmSal{background:linear-gradient(90deg,#f6e2a6,#e6c46e 45%,#fff3cc 55%,#e6c46e);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:hmShine 5s linear infinite;font-size:16px}
+.onHome /* v93: home polish */
+#vHome .nh{border:1px solid rgba(230,196,110,.38);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.03),inset 0 -40px 60px rgba(60,207,142,.06)}
+#vHome .nh::after{content:"";position:absolute;inset:8px;border-radius:16px;border:1px dashed rgba(230,196,110,.18);pointer-events:none}
+#vHome .nhPr{background:linear-gradient(135deg,rgba(60,207,142,.18),rgba(230,196,110,.14));border-color:rgba(230,196,110,.5);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#vHome .nhPr b{color:#f6e2a6;display:inline}
+#vHome .prList>div,#vHome .nhTimes span{cursor:pointer;transition:transform .15s}
+#vHome .prList>div:active,#vHome .nhTimes span:active{transform:scale(.94)}
+#vHome .card{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#hmGrid>*{box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#hmSal{font-family:"Arabic Naskh","Amiri Quran",serif;font-size:26px!important;line-height:1.5;letter-spacing:0;display:block;text-shadow:none;filter:drop-shadow(0 2px 6px rgba(230,196,110,.35));background:linear-gradient(90deg,#f6e2a6,#e6c46e 45%,#fff3cc 55%,#e6c46e);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:hmShine 5s linear infinite;font-size:16px}
 @keyframes hmShine{to{background-position:-220% 0}}
 .onHome .hmSec{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;font-size:18px}
 .onHome .hmSec::before,.onHome .hmSec::after{content:"";flex:1;max-width:110px;height:10px;background:radial-gradient(circle,#e6c46e 2.2px,transparent 2.6px) center/10px 10px no-repeat,linear-gradient(currentColor,currentColor) center/100% 1px no-repeat;opacity:.7}
@@ -902,7 +911,7 @@ body.onHome{background-image:radial-gradient(130% 55% at 50% -12%,#18264f 0%,rgb
   <div class="hmGrid g3" id="hmGrid"></div>
   <button type="button" class="hmAll" id="hmAll">☰ باقی سب چیزیں: تسبیح، قبلہ، کیلنڈر، ختمِ قرآن، رپورٹ…</button>
   <div class="card huHm" id="huHm"><svg viewBox="0 0 60 60" class="huK" aria-hidden="true"><rect x="12" y="14" width="36" height="36" fill="#0b0b0b"/><rect x="12" y="20" width="36" height="5" fill="#c9a24f"/><rect x="26" y="32" width="9" height="18" fill="#c9a24f"/></svg><div class="huHmT"><b>حج و عمرہ کا آسان طریقہ</b><small>شروع سے آخر تک، ویڈیو کی طرح مرحلہ وار</small></div><div class="huHmB"><button type="button" class="btn" data-hu="u">🕋 عمرہ</button><button type="button" class="btn" data-hu="h">⛰️ حج</button></div></div>
-  <div class="card offC" id="offC"><div class="offT"><b>📥 پوری ایپ آف لائن</b><small id="offS">ایک بار محفوظ کر لیں، پھر قرآن پاک، ترجمہ، تفسیر، حدیث، حج و عمرہ سب بغیر انٹرنیٹ کھلیں گے</small></div><div class="offBar"><i id="offP"></i></div><button type="button" class="btn" id="offB">محفوظ کریں (تقریباً 30 MB)</button></div>
+  <div class="card offC" id="offC"><div class="offT"><b>📥 پوری ایپ آف لائن</b><small id="offS">ایک بار محفوظ کر لیں، پھر قرآن پاک، ترجمہ، تفسیر، حدیث، حج و عمرہ سب بغیر انٹرنیٹ کھلیں گے</small></div><div class="offBar"><i id="offP"></i></div><button type="button" class="btn" id="offB">محفوظ کریں (تقریباً 30 MB)</button><div class="offBar" style="margin-top:12px"><i id="qaP"></i></div><button type="button" class="btn" id="qaB">🎧 پورے قرآن پاک کی تلاوت محفوظ کریں</button><small id="qaS" style="display:block;margin-top:6px;opacity:.8">آپ کے چنے ہوئے قاری کی 114 سورتیں فون میں محفوظ ہوں گی (تقریباً 700 MB، وائی فائی پر کریں)، پھر تلاوت بغیر انٹرنیٹ سنیں</small></div>
   <div id="hmGrid2" hidden></div><div id="hmMore" hidden></div>
   <div class="hmPref" hidden><select id="hmFirst"></select><button id="hmGoals" type="button"></button></div>
 </section>
@@ -1498,13 +1507,22 @@ function navTab(v,old,g){if(!NAVR&&CURV===v&&old&&old!==g&&Date.now()-SHOWT>400)
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hu]");if(!b)return;navH("hu");show("hu");scrollTo(0,0);huOpen(b.dataset.hu)});
 window.huSwitch=m=>navTab("hu",window.huMode&&huMode(),m);
 const OFFL=["img/bg/cloud1.webp", "img/bg/cloud2.webp", "img/bg/desert1.webp", "img/bg/desert2.webp", "img/bg/earth1.webp", "img/bg/earth2.webp", "img/bg/earth3.webp", "img/bg/flower1.webp", "img/bg/gold1.webp", "img/bg/jannah1.webp", "img/bg/jannah2.webp", "img/bg/kaaba1.webp", "img/bg/kaaba2.webp", "img/bg/light1.webp", "img/bg/light2.webp", "img/bg/light3.webp", "img/bg/madina1.webp", "img/bg/madina2.webp", "img/bg/p_dates.webp", "img/bg/p_dunes.webp", "img/bg/p_garden.webp", "img/bg/p_lake.webp", "img/bg/p_lantern.webp", "img/bg/p_masjid.webp", "img/bg/p_rays.webp", "img/bg/p_rehal.webp", "img/bg/p_rug.webp", "img/bg/p_tasbih.webp", "img/bg/sea1.webp", "img/bg/sea2.webp", "img/bg/sky1.webp", "img/bg/sky2.webp", "img/bg/sky3.webp", "img/dome.png", "img/dome.webp", "img/ex/birddog.jpg", "img/ex/bridge.jpg", "img/ex/deadbug.jpg", "img/ex/plank.jpg", "img/ex/squat.jpg", "img/ex/walk.jpg", "img/ex/wallpush.jpg", "img/ex/wind.jpg", "img/hero.jpg", "img/madina.jpg", "img/mishkat-logo.webp", "img/mk/badi.webp", "img/mk/beri.webp", "img/mk/dryfruit.webp", "img/mk/ghee.webp", "img/mk/shilajit-honey.webp", "img/mk/shilajit.webp", "img/pt/p1.webp", "img/pt/p2.webp", "img/pt/p3.webp", "img/pt/p4.webp", "img/pt/p5.webp", "img/pt/p6.webp", "img/pt/p7.webp", "img/pt/p8.webp", "img/pt/p9.webp", "img/hizb/h1.webp", "img/hizb/h2.webp", "img/hizb/h3.webp", "img/hizb/h4.webp", "img/splash.jpg", "img/t/cal.webp", "img/t/drd.webp", "img/t/dua.webp", "img/t/hadith.webp", "img/t/hizb.webp", "img/t/ib2.webp", "img/t/ibadat.webp", "img/t/kh.webp", "img/t/qb.webp", "img/t/quran.webp", "img/t/record.webp", "img/t/rep.webp", "img/t/ts.webp", "data/dh.json", "data/di-audio.json", "data/hd.json", "data/hu-data.js", "data/hu.js", "quran.json", "index.html", "./"];
-async function offRun(){const b=$("offB"),P=$("offP"),S2=$("offS");b.disabled=true;const all=OFFL.slice();for(let n=1;n<=114;n++)all.push("tf/"+n+".json","kz/"+n+".json","tj/"+n+".json");all.push(...["img/ex/birddog.jpg", "img/ex/bridge.jpg", "img/ex/deadbug.jpg", "img/ex/plank.jpg", "img/ex/squat.jpg", "img/ex/walk.jpg", "img/ex/wallpush.jpg", "img/ex/wind.jpg", "img/mk/badi.webp", "img/mk/beri.webp", "img/mk/dryfruit.webp", "img/mk/ghee.webp", "img/mk/shilajit-honey.webp", "img/mk/shilajit.webp", "img/hizb/h1.webp", "img/hizb/h2.webp", "img/hizb/h3.webp", "img/hizb/h4.webp", "img/pt/p1.webp", "img/pt/p2.webp", "img/pt/p3.webp", "img/pt/p4.webp", "img/pt/p5.webp", "img/pt/p6.webp", "img/pt/p7.webp", "img/pt/p8.webp", "img/pt/p9.webp", "img/t/cal.webp", "img/t/drd.webp", "img/t/dua.webp", "img/t/hadith.webp", "img/t/hizb.webp", "img/t/ib2.webp", "img/t/ibadat.webp", "img/t/kh.webp", "img/t/qb.webp", "img/t/quran.webp", "img/t/record.webp", "img/t/rep.webp", "img/t/ts.webp", "fonts/AlQalamQuranMajeed.ttf", "fonts/Almarai-ExtraBold.ttf", "fonts/AmiriQuran.ttf", "fonts/JameelNooriNastaleeq.woff2", "fonts/NotoNastaliqUrdu-Variable.ttf", "fonts/UthmanTahaNaskh.ttf", "data/dh.json", "data/di-audio.json", "data/hd.json", "data/hu-book.json", "data/hu-data.js", "data/hu.js", "data/qp.json", "data/qr.json", "icons/dome-192.png", "icons/dome-512.png", "icons/night-192.png", "icons/night-512.png", "icons/splash-512.png", "icons/splash-768.png", "audio/azan-fajr.webm", "audio/azan.webm", "img/hero.jpg", "img/madina.jpg", "img/splash.jpg", "img/dome.png", "img/dome.webp", "img/mishkat-logo.webp", "manifest.webmanifest", "quran.json", "reminders.ics", "index.html"]);all.push("data/qr.json","data/qp.json","data/hu-book.json","mushaf/15/idx.json","mushaf/16/idx.json");for(let c=0;c<31;c++)all.push("mushaf/15/c"+c+".json");for(let c=0;c<28;c++)all.push("mushaf/16/c"+c+".json");
+async function offRun(){const b=$("offB"),P=$("offP"),S2=$("offS");b.disabled=true;const all=OFFL.slice();for(let n=1;n<=114;n++)all.push("tf/"+n+".json","kz/"+n+".json","tj/"+n+".json");all.push(...["img/ex/birddog.jpg", "img/ex/bridge.jpg", "img/ex/deadbug.jpg", "img/ex/plank.jpg", "img/ex/squat.jpg", "img/ex/walk.jpg", "img/ex/wallpush.jpg", "img/ex/wind.jpg", "img/mk/badi.webp", "img/mk/beri.webp", "img/mk/dryfruit.webp", "img/mk/ghee.webp", "img/mk/shilajit-honey.webp", "img/mk/shilajit.webp", "img/hizb/h1.webp", "img/hizb/h2.webp", "img/hizb/h3.webp", "img/hizb/h4.webp", "img/pt/p1.webp", "img/pt/p2.webp", "img/pt/p3.webp", "img/pt/p4.webp", "img/pt/p5.webp", "img/pt/p6.webp", "img/pt/p7.webp", "img/pt/p8.webp", "img/pt/p9.webp", "img/t/cal.webp", "img/t/drd.webp", "img/t/dua.webp", "img/t/hadith.webp", "img/t/hizb.webp", "img/t/ib2.webp", "img/t/ibadat.webp", "img/t/kh.webp", "img/t/qb.webp", "img/t/quran.webp", "img/t/record.webp", "img/t/rep.webp", "img/t/ts.webp", "fonts/AlQalamQuranMajeed.ttf", "fonts/Almarai-ExtraBold.ttf", "fonts/AmiriQuran.ttf", "fonts/JameelNooriNastaleeq.woff2", "fonts/NotoNastaliqUrdu-Variable.ttf", "fonts/UthmanTahaNaskh.ttf", "data/dh.json", "data/di-audio.json", "data/hd.json", "data/hu-book.json", "data/hu-data.js", "data/hu.js", "data/qp.json", "data/qr.json", "icons/dome-192.png", "icons/dome-512.png", "icons/night-192.png", "icons/night-512.png", "icons/splash-512.png", "icons/splash-768.png", "audio/azan-fajr.webm", "audio/azan.webm", "img/hero.jpg", "img/madina.jpg", "img/splash.jpg", "img/dome.png", "img/dome.webp", "img/mishkat-logo.webp", "manifest.webmanifest", "quran.json", "reminders.ics"]);all.push("data/qr.json","data/qp.json","data/hu-book.json","mushaf/15/idx.json","mushaf/16/idx.json");for(let c=0;c<31;c++)all.push("mushaf/15/c"+c+".json");for(let c=0;c<28;c++)all.push("mushaf/16/c"+c+".json");
  const c=await caches.open("sehat-offline");let done=0,bad=0;const q=all.slice();
  async function w(){while(q.length){const u=q.shift();try{const r=await fetch(u,{cache:"no-cache"});if(r.ok)await c.put(u,r);else bad++}catch(e){bad++}done++;P.style.width=Math.round(done/all.length*100)+"%";b.textContent=`محفوظ ہو رہا ہے… ${Math.round(done/all.length*100)}%`}}
  await Promise.all([w(),w(),w(),w(),w(),w()]);
  if(bad){b.disabled=false;b.textContent="دوبارہ کوشش کریں";S2.textContent=`${bad} فائلیں رہ گئیں، انٹرنیٹ چیک کر کے دوبارہ دبائیں`}
  else{S.settings.offOk=APP_VER;persist();b.textContent="✓ سب محفوظ ہو گیا";S2.textContent="اب ایپ بغیر انٹرنیٹ بھی چلے گی۔ تلاوت کی آواز کے لیے ہر سورت «⤓ ایپ میں محفوظ کریں» سے الگ محفوظ کریں"}}
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="offB")offRun()});
+/* v93: save the whole Quran recitation of the chosen qari, resumable (already saved surahs are skipped) */
+async function qaRun(){const b=$("qaB"),P=$("qaP"),S2=$("qaS");if(b.disabled)return;b.disabled=true;const q=QARI.find(x=>x[0]===S.settings.qari&&x[2](1))||QARI[0],c=await caches.open(AUC);let done=0,bad=0;const L=[];for(let n=1;n<=114;n++){const u=q[2](n);if(u)L.push(u)}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  const qq=L.slice();async function w(){while(qq.length){const u=qq.shift();try{if(!(await c.match(u))){let r;try{r=await fetch(u,{mode:"cors"});if(!r.ok)throw 0}catch(e){r=await fetch(u,{mode:"no-cors"});if(r.type!=="opaque"&&!r.ok)throw 0}await c.put(u,r)}}catch(e){bad++}done++;P.style.width=Math.round(done/L.length*100)+"%";b.textContent=`محفوظ ہو رہا ہے… ${num(done)}/${num(L.length)}`}}
+  await Promise.all([w(),w(),w()]);b.disabled=false;
+  if(bad){b.textContent="⤓ باقی سورتیں محفوظ کریں";S2.textContent=`${num(bad)} سورتیں رہ گئیں، انٹرنیٹ چیک کر کے دوبارہ دبائیں (محفوظ شدہ دوبارہ نہیں اتریں گی)`}
+  else{S.settings.qaOk=q[0];persist();b.textContent="✓ پورا قرآن پاک محفوظ ہے ("+q[1]+")";S2.textContent="اب تلاوت بغیر انٹرنیٹ بھی چلے گی"}}
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="qaB")qaRun()});
+setTimeout(()=>{try{if(S.settings.qaOk){const q=QARI.find(x=>x[0]===S.settings.qaOk);$("qaB").textContent="✓ پورا قرآن پاک محفوظ ہے"+(q?" ("+q[1]+")":"");$("qaP").style.width="100%"}}catch(e){}},600);
 /* v90: the whole app saves itself for offline use once per version, quietly, when there is internet (skipped on data-saver / 2G) */
 setTimeout(()=>{try{const cn=navigator.connection||{};if(navigator.onLine&&S.settings.offOk!==APP_VER&&!cn.saveData&&!/2g/.test(cn.effectiveType||"")&&!$("offB").disabled)offRun()}catch(e){}},15000);
 setTimeout(()=>{try{if(S.settings.offOk){$("offB").textContent="✓ محفوظ ہے (دوبارہ تازہ کریں)";$("offP").style.width="100%"}}catch(e){}},500);
@@ -1854,7 +1872,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>a.play());M.setActionHandler("pause",()=>a.pause());M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=92;
+const APP_VER=93;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2010,12 +2028,14 @@ $("tfShPs").onclick=()=>{if(TFA)psOpen(TFA[0],TFA[1])};
 /* in-app update: the APK opens the live site, so a new version only needs a tap, never a new APK */
 async function upCheck(man){try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();
   if(man&&!(j.v>APP_VER)){$("upTx").textContent="آپ کے پاس تازہ ترین ورژن ہے ✓ (ورژن "+APP_VER+")";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true};return}
-  if(j.v>APP_VER&&(man||sessionStorage.getItem("upNo")!==String(j.v))){$("upTx").textContent="نیا اپڈیٹ آ گیا ہے"+(j.note?": "+j.note:"");$("upGo").hidden=false;$("upNo").textContent="بعد میں";$("upBar").hidden=false;
-    $("upGo").onclick=upDo;$("upNo").onclick=()=>{sessionStorage.setItem("upNo",String(j.v));$("upBar").hidden=true}}}catch(e){if(man){$("upTx").textContent="انٹرنیٹ نہیں ملا، دوبارہ کوشش کریں";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}}}
+  if(j.v>APP_VER&&(man||(sessionStorage.getItem("upNo")!==String(j.v)&&sessionStorage.getItem("upTry")!==String(j.v)))){$("upTx").textContent="نیا اپڈیٹ آ گیا ہے"+(j.note?": "+j.note:"");$("upGo").hidden=false;$("upNo").textContent="بعد میں";$("upBar").hidden=false;
+    $("upGo").onclick=()=>{try{sessionStorage.setItem("upTry",String(j.v))}catch(e){}upDo()};$("upNo").onclick=()=>{sessionStorage.setItem("upNo",String(j.v));$("upBar").hidden=true}}}catch(e){if(man){$("upTx").textContent="انٹرنیٹ نہیں ملا، دوبارہ کوشش کریں";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}}}
 async function upDo(){$("upGo").textContent="اپڈیٹ ہو رہا ہے…";$("upGo").disabled=true;
   try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
-  try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=="sehat-audio"&&k!=="sehat-offline").map(k=>caches.delete(k)))}catch(e){}
-  location.reload()}
+  try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=="sehat-audio"&&k!=="sehat-offline").map(k=>caches.delete(k)));const o=await caches.open("sehat-offline");for(const r of await o.keys())if(/\/(index\.html)?$/.test(new URL(r.url).pathname))await o.delete(r)}catch(e){}
+  /* v93: fetch the new page past every cache, so one tap is enough and the bar does not come back */
+  try{await fetch("./",{cache:"reload"});await fetch("index.html",{cache:"reload"});await fetch("sw.js",{cache:"reload"})}catch(e){}
+  location.replace(location.pathname+"?u="+Date.now()+location.hash)}
 function upNews(){try{const seen=+localStorage.getItem("sehat-ver")||0;localStorage.setItem("sehat-ver",String(APP_VER));if(seen>=APP_VER||(!seen&&!localStorage.getItem(KEY)))return;
   $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: نماز کے اوقات اب آپ کی لوکیشن کے حساب سے، «قرآن پاک کی تلاوت» کا بٹن، آج کی آیت پر اینیمیشن، حج و عمرہ کی مکمل کتاب";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
 let upLast=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-upLast>15*60e3){upLast=Date.now();upCheck()}});
@@ -2433,7 +2453,7 @@ function renderHome(){
   $("hmSal").textContent=EN_ON?"Assalamu alaikum":"السلام علیکم";$("hmHi").textContent=S.settings.name||"";
   try{const d=new Date(),g=d.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"}),h=hijTxt(d);$("hmDate").textContent=g+" · "+h}catch(e){}
   setTimeout(tipNext,0);
-  const G=["quran","drd","hadith","hizb","ibadat","dua"],hf=k=>HOME.find(x=>x[0]===k);
+  const G=["quran","drd","hadith","hizb","cal","dua"],hf=k=>HOME.find(x=>x[0]===k);
   $("hmGrid").innerHTML=G.map(k=>hRow(hf(k),0)).join("");
   homeLive();hmNotes();hmAyah();
 }
@@ -2445,8 +2465,8 @@ function homeLive(){
   let nx=P5.find(p=>pt[p[0]]>mins),tm=nx?pt[nx[0]]:pt.fajr+1440;if(!nx)nx=P5[0];
   const left=tm-mins,lh=Math.floor(left/60),lm=left%60;
   {const cw=mins>=pt.fajr&&mins<pt.sunrise?["فجر",pt.sunrise,"طلوعِ آفتاب"]:mins>=pt.zuhr&&mins<pt.asr?["ظہر",pt.asr,"عصر"]:mins>=pt.asr&&mins<pt.maghrib?["عصر",pt.maghrib,"مغرب"]:mins>=pt.maghrib&&mins<pt.isha?["مغرب",pt.isha,"عشاء"]:(mins>=pt.isha||mins<pt.fajr)?["عشاء",pt.fajr,"فجر"]:null;
-  $("hmPr").innerHTML=cw?`ابھی <b>${cw[0]} کا وقت</b> ہے<small>${fmtT(cw[1])} تک (پھر ${cw[2]})</small>`:`ابھی <b>اشراق و چاشت</b> کا وقت<small>ظہر ${fmtT(pt.zuhr)} پر</small>`}
-  prCard();$("hmTimes").innerHTML=P5.map(p=>`<span class="${p===nx?"on":""}"><i>${p[1]}</i>${fmtT(pt[p[0]])}</span>`).join("");
+  $("hmPr").innerHTML=cw?`<b>${cw[0]} کا وقت</b> ہے<small>${fmtT(cw[1])} تک (پھر ${cw[2]})</small>`:`<b>اشراق و چاشت</b> کا وقت ہے<small>ظہر ${fmtT(pt.zuhr)} پر</small>`}
+  prCard();$("hmTimes").innerHTML=P5.map(p=>`<span class="${p===nx?"on":""}" data-pp="${p[0]}"><i>${p[1]}</i>${fmtT(pt[p[0]])}</span>`).join("");
   // rings
   const nN=IB.ibN.filter(t=>ib[t[0]]).length,qa=[].concat(IB.ibT,IB.ibW),nQ=qa.filter(t=>ib[t[0]]).length,sc=score(d);
   const R=[[nN/IB.ibN.length,"#e6c46e","عبادت",nN+"/"+IB.ibN.length],[nQ/qa.length,"#3ccf8e","قرآن و وظائف",nQ+"/"+qa.length]];
@@ -2475,16 +2495,23 @@ function prCard(){const el=$("prC");if(!el||$("vHome").hidden)return;const now=n
  const frac=Math.min(1,Math.max(0,(mins-prev[2])/(tNx-prev[2]))),C=2*Math.PI*56;
  if(!el.dataset.ok){el.dataset.ok=1;el.innerHTML=`<div class="prTop"><div class="prRing"><svg viewBox="0 0 132 132"><defs><linearGradient id="prG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ccf8e"/><stop offset="1" stop-color="#e6c46e"/></linearGradient></defs><circle class="bg" cx="66" cy="66" r="56" fill="none" stroke-width="10"/><circle class="fg" id="prFg" cx="66" cy="66" r="56" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}"/></svg><div class="prMid"><small id="prL1"></small><b id="prL2"></b><span class="prCd" id="prCd"></span><small>باقی</small></div></div><div class="prInfo"><h3>🕌 نماز کے اوقات</h3><div class="prNow" id="prNow"></div><div class="prBar"><i id="prBar"></i></div><div class="prLoc" id="prLoc"></div></div></div><div class="prList" id="prList"></div>`}
  $("prFg").style.strokeDashoffset=(C*(1-frac)).toFixed(1);$("prL1").textContent="اگلی نماز";$("prL2").textContent=nx[1];$("prCd").textContent=`${hh}:${z(mm)}:${z(ss)}`;$("prBar").style.width=(frac*100).toFixed(1)+"%";
- const cn=P5.find(p=>p[0]===cur);$("prNow").innerHTML=(cn?`ابھی <b>${cn[1]}</b> کا وقت ہے${ib[cur]?" ✓ ادا ہو گئی":""}<br>`:`ابھی کسی نماز کا وقت نہیں (مکروہ / درمیانی وقت)<br>`)+`<b>${nx[1]}</b> ${fmtT(tNx%1440)} پر، ${hh?num(hh)+" گھنٹے ":""}${num(mm)} منٹ بعد`;
+ const cn=P5.find(p=>p[0]===cur);$("prNow").innerHTML=(cn?`<b>${cn[1]}</b> کا وقت ہے${ib[cur]?" ✓ ادا ہو گئی":""}<br>`:`کسی نماز کا وقت نہیں (مکروہ / درمیانی وقت)<br>`)+`<b>${nx[1]}</b> ${fmtT(tNx%1440)} پر، ${hh?num(hh)+" گھنٹے ":""}${num(mm)} منٹ بعد`;
  try{const L=myLoc();$("prLoc").textContent="📍 "+(L.name||L.city||"آپ کا مقام")+(S.settings.loc&&S.settings.loc.lat?" (لوکیشن سے) ↻":" · لوکیشن لگائیں ↻")}catch(e){$("prLoc").textContent=""}
  const key=cur+nx[0]+P5.map(p=>ib[p[0]]?1:0).join("")+Math.floor(mins);if($("prList").dataset.k!==key){$("prList").dataset.k=key;
-  $("prList").innerHTML=P.map(p=>{const t=pt[p[0]],c=[p[0]===nx[0]?"nx":"",p[0]===cur?"cur":"",t<mins&&p[0]!==cur&&ni>=0?"past":"",ib[p[0]]?"ok":""].join(" ");return `<div class="${c}"><svg viewBox="0 0 24 24">${PIC[p[0]]}</svg>${p[1]}<b>${fmtT(t)}</b></div>`}).join("")}}
+  $("prList").innerHTML=P.map(p=>{const t=pt[p[0]],c=[p[0]===nx[0]?"nx":"",p[0]===cur?"cur":"",t<mins&&p[0]!==cur&&ni>=0?"past":"",ib[p[0]]?"ok":""].join(" ");return `<div class="${c}" data-pp="${p[0]}"><svg viewBox="0 0 24 24">${PIC[p[0]]}</svg>${p[1]}<b>${fmtT(t)}</b></div>`}).join("")}}
 setInterval(()=>{try{prCard();rmTick()}catch(e){}},1000);
 function btWrap(b){if(b.childNodes.length===1&&b.firstChild.className==="btT")return;if(!b.textContent.trim())return;const sp=document.createElement("span");sp.className="btT";while(b.firstChild)sp.appendChild(b.firstChild);b.appendChild(sp)}
 document.querySelectorAll(".btn").forEach(btWrap);
 new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(t.nodeType===1&&t.classList.contains("btn")){btWrap(t);continue}for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.classList.contains("btn"))btWrap(n);else if(n.firstElementChild)n.querySelectorAll(".btn").forEach(btWrap)}}}).observe(document.body,{childList:true,subtree:true});
 $("tlwGo").onclick=()=>{const k=S.settings.lastKey,ls=S.settings.lastS;openRead(k||(ls&&ls.n?"s:"+ls.n:"q"))};
-$("hmPr").onclick=()=>$("prC").scrollIntoView({behavior:"smooth",block:"center"});
+/* v93: tap a prayer (or the "… کا وقت ہے" line) to see when it starts and ends */
+const PPN={fajr:"فجر",sunrise:"طلوعِ آفتاب",zuhr:"ظہر",asr:"عصر",maghrib:"مغرب",isha:"عشاء"};
+function prPop(id){const now=new Date(),pt=prayTimes(now),E=endTimes(pt);E.isha=pt.fajr;if(!PPN[id]||id==="sunrise")return;
+  const st=pt[id],en=E[id],m=now.getHours()*60+now.getMinutes(),on=id==="isha"?(m>=st||m<pt.fajr):(m>=st&&m<en);
+  openPop({id:"pp_"+id+"_"+Date.now(),kind:"🕌 نماز کا وقت",tone:"g",big:PPN[id]+(on?" کا وقت ہے":" کا وقت"),why:"شروع: "+fmtT(st)+" · ختم: "+fmtT(en)+(on?"":(m<st?" · ابھی شروع نہیں ہوا":" · وقت گزر گیا")),acts:[["ٹھیک ہے",null]]})}
+function curPr(){const now=new Date(),m=now.getHours()*60+now.getMinutes(),pt=prayTimes(now),E=endTimes(pt);for(const id of ["fajr","zuhr","asr","maghrib"])if(m>=pt[id]&&m<E[id])return id;if(m>=pt.isha||m<pt.fajr)return "isha";return ""}
+$("hmPr").onclick=()=>{const c=curPr();if(c)prPop(c);else $("prC").scrollIntoView({behavior:"smooth",block:"center"})};
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-pp]");if(t)prPop(t.dataset.pp)});
 setInterval(()=>{try{homeLive()}catch(e){}},30000);
 function ptUI(){const c=S.settings.loc&&S.settings.loc.lat?"gps":(S.settings.city||"karachi");$("ptCity").innerHTML=Object.entries(CITIES).map(([k,v])=>`<option value="${k}"${k===c?" selected":""}>${v[0]}</option>`).join("")+(c==="gps"?`<option value="gps" selected>میرا مقام</option>`:"");const p=prayTimes(new Date());$("ptNow").textContent="آج: فجر "+fmtT(p.fajr)+" · ظہر "+fmtT(p.zuhr)+" · عصر "+fmtT(p.asr)+" · مغرب "+fmtT(p.maghrib)+" · عشاء "+fmtT(p.isha)}
 $("ptCity").onchange=e=>{if(e.target.value==="gps")return;S.settings.city=e.target.value;delete S.settings.loc;persist();ptUI();homeLive()};
