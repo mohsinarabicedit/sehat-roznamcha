@@ -2000,7 +2000,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=105;
+const APP_VER=106;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
