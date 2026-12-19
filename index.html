@@ -2084,11 +2084,10 @@ const dayIx=()=>{const d=new Date();return Math.floor((d-new Date(d.getFullYear(
 /* hadith posts: Madina banner as a header strip above the post */
 async function psMadina(c){const W=c.width,HB=300,o=document.createElement("canvas");o.width=W;o.height=c.height+HB;const x=o.getContext("2d");
   x.drawImage(c,0,HB);
-  try{const im=await psLoad("img/bg/madina1.webp"),s=Math.max(W/im.width,HB/im.height),w=im.width*s,h=im.height*s;x.save();x.beginPath();x.rect(0,0,W,HB);x.clip();x.drawImage(im,(W-w)/2,(HB-h)/2,w,h);x.restore()}catch(e){x.fillStyle="#0f3d2b";x.fillRect(0,0,W,HB)}
-  let g=x.createLinearGradient(0,0,0,HB);g.addColorStop(0,"rgba(8,20,14,.15)");g.addColorStop(.55,"rgba(8,20,14,.35)");g.addColorStop(1,"rgba(8,20,14,.78)");x.fillStyle=g;x.fillRect(0,0,W,HB);
-  try{await document.fonts.load('800 80px "Almarai"')}catch(e){}
-  x.direction="rtl";x.textAlign="center";x.textBaseline="middle";x.shadowColor="rgba(0,0,0,.7)";x.shadowBlur=18;x.fillStyle="#f3d98b";x.font='800 78px "Almarai"';x.fillText("مدینہ منورہ",W/2,HB-84);
-  x.shadowBlur=0;x.strokeStyle="rgba(243,217,139,.8)";x.lineWidth=3;x.beginPath();x.moveTo(W/2-150,HB-28);x.lineTo(W/2+150,HB-28);x.stroke();
+  let g=x.createLinearGradient(0,0,0,HB);g.addColorStop(0,"#0b1a2e");g.addColorStop(1,"#10392a");x.fillStyle=g;x.fillRect(0,0,W,HB);
+  const rg=x.createRadialGradient(W/2,HB*.55,10,W/2,HB*.55,HB*.8);rg.addColorStop(0,"rgba(255,226,140,.45)");rg.addColorStop(1,"rgba(255,226,140,0)");x.fillStyle=rg;x.fillRect(0,0,W,HB);
+  try{const im=await psLoad("img/dome.webp"),h=HB-34,w=im.width*h/im.height;x.drawImage(im,(W-w)/2,10,w,h)}catch(e){}
+  x.fillStyle="#d9b45a";x.fillRect(0,HB-6,W,6);
   return o}
 async function psDraw(){const t=PS.st|0;$("psSt").textContent=`🖼 دوسرا انداز (${t+1}/15)`;return t?psDrawAlt(t):psDraw0()}
 async function psDraw0(){const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
