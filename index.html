@@ -1427,10 +1427,11 @@ const WZA={hizb:{v:"-wzbMyzEV00",by:"ڈاکٹر محمد وسام (شاذلی)",
 const MQ=(f,n)=>`https://cdn.mp3quran.net/audio/${f}/${String(n).padStart(3,"0")}.mp3`;
 const QARI=[["alafasy","مشاری العفاسی",n=>MQ("mishary-alafasy/r1",n)],["basit","عبدالباسط عبدالصمد",n=>MQ("abdulbasit-abdulsamad/r3",n)],["husr","محمود خلیل الحصری",n=>MQ("mahmoud-husary/r1",n)],["minsh","محمد صدیق المنشاوی",n=>MQ("muhammad-minshawi/r1",n)],["sds","عبدالرحمن السدیس",n=>MQ("abdulrahman-sudais/r1",n)]];
 const AUC="sehat-audio";
+const auSrc=u=>/^https:\/\/data2\.dawateislami\.net\//.test(u)?"/api/dl?u="+encodeURIComponent(u):u;
 async function auHas(u){try{return !!(await (await caches.open(AUC)).match(u))}catch(e){return false}}
 async function auSave(u,btn,extra){btn.disabled=true;btn.textContent="محفوظ ہو رہا ہے… (بڑی سورت میں کچھ منٹ لگ سکتے ہیں)";try{const c=await caches.open(AUC);let r;
   // Dawat-e-Islami's audio server sends no CORS header: keep it as an opaque copy, which the service worker still plays offline
-  try{r=await fetch(u,{mode:"cors"});if(!r.ok)throw 0}catch(e){r=await fetch(u,{mode:"no-cors"});if(r.type!=="opaque"&&!r.ok)throw 0}
+  try{r=await fetch(auSrc(u),{mode:"cors"});if(!r.ok)throw 0}catch(e){r=await fetch(u,{mode:"no-cors"});if(r.type!=="opaque"&&!r.ok)throw 0}
   await c.put(u,r);for(const x of extra||[]){try{const xr=await fetch(x);if(xr.ok)await c.put(new URL(x,location.href).href,xr)}catch(e){}}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   btn.textContent="✓ ایپ میں محفوظ (بغیر انٹرنیٹ چلے گی)";try{svMark()}catch(e){}}catch(e){btn.disabled=false;btn.textContent="⤓ دوبارہ کوشش کریں (انٹرنیٹ چیک کریں)"}}
@@ -1639,7 +1640,7 @@ async function svMark(){try{const ks=new Set((await (await caches.open(AUC)).key
 async function qaRun(){const b=$("qaB"),P=$("qaP"),S2=$("qaS");if(b.disabled)return;b.disabled=true;const q=QARI.find(x=>x[0]===S.settings.qari&&x[2](1))||QARI[0],c=await caches.open(AUC);let done=0,bad=0;const L=[];for(let n=1;n<=114;n++){const u=q[2](n);if(u)L.push(u)}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   let qW=null;try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(x=>{qW=x}).catch(()=>{})}catch(e){}S2.textContent="شروع ہو رہا ہے… ایپ کھلی رکھیں";P.style.width="2%";
-  const qq=L.slice();async function w(){while(qq.length){const u=qq.shift();try{if(!(await c.match(u))){let r;try{r=await fetch(u,{mode:"cors"});if(!r.ok)throw 0}catch(e){r=await fetch(u,{mode:"no-cors"});if(r.type!=="opaque"&&!r.ok)throw 0}await c.put(u,r)}}catch(e){bad++}done++;P.style.width=Math.round(done/L.length*100)+"%";b.textContent=`محفوظ ہو رہا ہے… ${num(done)}/${num(L.length)}`;S2.textContent=`${num(Math.round(done/L.length*100))}٪ مکمل ہو گیا · ایپ کھلی رکھیں، سکرین بند نہ کریں`}}
+  const qq=L.slice();async function w(){while(qq.length){const u=qq.shift();try{if(!(await c.match(u))){let r;try{r=await fetch(auSrc(u),{mode:"cors"});if(!r.ok)throw 0}catch(e){r=await fetch(u,{mode:"no-cors"});if(r.type!=="opaque"&&!r.ok)throw 0}await c.put(u,r)}}catch(e){bad++}done++;P.style.width=Math.round(done/L.length*100)+"%";b.textContent=`محفوظ ہو رہا ہے… ${num(done)}/${num(L.length)}`;S2.textContent=`${num(Math.round(done/L.length*100))}٪ مکمل ہو گیا · ایپ کھلی رکھیں، سکرین بند نہ کریں`}}
   await Promise.all([w(),w(),w()]);b.disabled=false;try{qW&&qW.release()}catch(e){}try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}
   if(bad){b.textContent="⤓ باقی سورتیں محفوظ کریں";S2.textContent=`${num(bad)} سورتیں رہ گئیں، انٹرنیٹ چیک کر کے دوبارہ دبائیں (محفوظ شدہ دوبارہ نہیں اتریں گی)`}
   else{S.settings.qaOk=q[0];persist();b.textContent="✓ پورا قرآن پاک محفوظ ہے ("+q[1]+")";S2.textContent="اب تلاوت بغیر انٹرنیٹ بھی چلے گی"}}
@@ -2005,7 +2006,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=108;
+const APP_VER=109;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};

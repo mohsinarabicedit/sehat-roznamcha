@@ -35,6 +35,10 @@ export async function onRequest({request,env,waitUntil}){
       if(b.act==="reg"){const salt=rnd(16),hash=await pbk(pass,salt);try{await db.prepare("INSERT INTO users(name,salt,hash,created) VALUES(?,?,?,?)").bind(name,salt,hash,now).run()}catch(e){return J({err:"یہ نام پہلے سے موجود ہے"},409)}row=await db.prepare("SELECT id,name FROM users WHERE name=?").bind(name).first();notify(env,waitUntil,"استخارہ: نیا اکاؤنٹ بنا: "+name)}
       else{const r=await db.prepare("SELECT id,name,salt,hash FROM users WHERE name=?").bind(name).first();if(!r||await pbk(pass,r.salt)!==r.hash)return J({err:"نام یا پاس ورڈ غلط ہے"},401);row=r}
       const tok=rnd(32);await db.prepare("INSERT INTO sessions(th,uid,created) VALUES(?,?,?)").bind(await sha(tok),row.id,now).run();return J({token:tok,name:row.name})}
+    // saving Dawat-e-Islami audio for offline use: that server sends no CORS header, so the copy would be unreadable; pass it through our own origin (only that host is allowed)
+    if(p==="dl"&&get){const t=u.searchParams.get("u")||"";let tu;try{tu=new URL(t)}catch(e){return J({err:"bad"},400)}
+      if(tu.protocol!=="https:"||tu.hostname!=="data2.dawateislami.net"||!/\.mp3$/.test(tu.pathname))return J({err:"نہیں ہو سکتا"},400);
+      const r=await fetch(tu.href);if(!r.ok)return J({err:"نہیں ملا"},404);return new Response(r.body,{headers:{"content-type":"audio/mpeg","cache-control":"no-store"}})}
     const us=await user();if(!us)return J({err:"لاگ اِن کریں"},401);
     if(p==="me"&&get)return J({name:us.name,adm:us.adm?1:0});
     if(p.startsWith("admin/")){
