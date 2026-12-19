@@ -12,7 +12,9 @@ function init(db){return ready||(ready=db.batch([
   db.prepare("CREATE TABLE IF NOT EXISTS sessions(th TEXT PRIMARY KEY,uid INTEGER NOT NULL,created INTEGER NOT NULL)"),
   db.prepare("CREATE TABLE IF NOT EXISTS msgs(id INTEGER PRIMARY KEY AUTOINCREMENT,uid INTEGER NOT NULL,adm INTEGER NOT NULL,kind TEXT NOT NULL,body TEXT,mime TEXT,seen INTEGER NOT NULL DEFAULT 0,created INTEGER NOT NULL)"),
   db.prepare("CREATE INDEX IF NOT EXISTS ix_msgs ON msgs(uid,id)")]).then(()=>db.prepare("ALTER TABLE users ADD COLUMN gid TEXT").run().catch(()=>{})).catch(e=>{ready=null;throw e}))}
-export async function onRequest({request,env}){
+// WhatsApp alert to the owner through CallMeBot. Set WA_PHONE (e.g. +923001234567) and WA_KEY in Cloudflare Pages > Settings > Variables; without them nothing is sent.
+function notify(env,wu,text){try{if(!env.WA_PHONE||!env.WA_KEY)return;const p=fetch("https://api.callmebot.com/whatsapp.php?phone="+encodeURIComponent(env.WA_PHONE)+"&apikey="+encodeURIComponent(env.WA_KEY)+"&text="+encodeURIComponent(text)).catch(()=>{});if(wu)wu(p)}catch(e){}}
+export async function onRequest({request,env,waitUntil}){
   try{
     if(!env.DB)return J({err:"DB binding missing"},500);
     await init(env.DB);const db=env.DB,u=new URL(request.url),p=u.pathname.replace(/^\/api\//,"").replace(/\/$/,""),now=Date.now();
@@ -30,7 +32,7 @@ export async function onRequest({request,env}){
         if(!row){const nm=(String(gt.given_name||gt.name||"user").replace(/\s+/g," ").trim().slice(0,18)||"user")+" "+rnd(2),salt=rnd(16);await db.prepare("INSERT INTO users(name,salt,hash,created,gid) VALUES(?,?,?,?,?)").bind(nm,salt,rnd(32),now,gt.sub).run();row=await db.prepare("SELECT id,name FROM users WHERE gid=?").bind(gt.sub).first()}
         const tok=rnd(32);await db.prepare("INSERT INTO sessions(th,uid,created) VALUES(?,?,?)").bind(await sha(tok),row.id,now).run();return J({token:tok,name:row.name})}
       if(name.length<3||name.length>24)return J({err:"نام 3 سے 24 حروف کا ہو"},400);if(pass.length<6||pass.length>64)return J({err:"پاس ورڈ کم از کم 6 حروف کا ہو"},400);
-      if(b.act==="reg"){const salt=rnd(16),hash=await pbk(pass,salt);try{await db.prepare("INSERT INTO users(name,salt,hash,created) VALUES(?,?,?,?)").bind(name,salt,hash,now).run()}catch(e){return J({err:"یہ نام پہلے سے موجود ہے"},409)}row=await db.prepare("SELECT id,name FROM users WHERE name=?").bind(name).first()}
+      if(b.act==="reg"){const salt=rnd(16),hash=await pbk(pass,salt);try{await db.prepare("INSERT INTO users(name,salt,hash,created) VALUES(?,?,?,?)").bind(name,salt,hash,now).run()}catch(e){return J({err:"یہ نام پہلے سے موجود ہے"},409)}row=await db.prepare("SELECT id,name FROM users WHERE name=?").bind(name).first();notify(env,waitUntil,"استخارہ: نیا اکاؤنٹ بنا: "+name)}
       else{const r=await db.prepare("SELECT id,name,salt,hash FROM users WHERE name=?").bind(name).first();if(!r||await pbk(pass,r.salt)!==r.hash)return J({err:"نام یا پاس ورڈ غلط ہے"},401);row=r}
       const tok=rnd(32);await db.prepare("INSERT INTO sessions(th,uid,created) VALUES(?,?,?)").bind(await sha(tok),row.id,now).run();return J({token:tok,name:row.name})}
     const us=await user();if(!us)return J({err:"لاگ اِن کریں"},401);
@@ -48,6 +50,6 @@ export async function onRequest({request,env}){
     if(p==="msgs"&&get){const r=await db.prepare("SELECT id,adm,kind,CASE WHEN kind='text' THEN body END AS body,created FROM msgs WHERE uid=? ORDER BY id").bind(us.id).all();await db.prepare("UPDATE msgs SET seen=1 WHERE uid=? AND adm=1").bind(us.id).run();return J({msgs:r.results,name:us.name})}
     if(p==="send"&&!get){const m=okMsg(b);if(!m)return J({err:"پیغام خالی ہے"},400);
       const c=await db.prepare("SELECT COUNT(*) AS n FROM msgs WHERE uid=? AND adm=0 AND created>?").bind(us.id,now-36e5).first();if(c.n>=30)return J({err:"کچھ دیر بعد کوشش کریں"},429);
-      await db.prepare("INSERT INTO msgs(uid,adm,kind,body,mime,seen,created) VALUES(?,0,?,?,?,0,?)").bind(us.id,m.kind,m.body,m.mime,now).run();return J({ok:1})}
+      const un=await db.prepare("SELECT COUNT(*) AS n FROM msgs WHERE uid=? AND adm=0 AND seen=0").bind(us.id).first();await db.prepare("INSERT INTO msgs(uid,adm,kind,body,mime,seen,created) VALUES(?,0,?,?,?,0,?)").bind(us.id,m.kind,m.body,m.mime,now).run();if(!un.n)notify(env,waitUntil,"استخارہ: "+us.name+" کا نیا "+(m.kind==="voice"?"صوتی پیغام":"پیغام")+" آیا ہے۔ ایپ میں استخارہ کھول کر دیکھیں۔");return J({ok:1})}
     return J({err:"نہیں ملا"},404);
   }catch(e){return J({err:"سرور میں خرابی"},500)}}

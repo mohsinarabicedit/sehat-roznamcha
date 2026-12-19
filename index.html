@@ -233,7 +233,7 @@ textarea{min-height:70px;resize:vertical}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}
 .sgrid button{font:inherit;font-size:15px;min-height:46px;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer;text-align:start}
 .sgrid button i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--tlbg);color:var(--tl);display:grid;place-items:center;font-size:12px}
-.sgrid button span{font-family:"Arabic Naskh",serif;font-size:19px}
+.sgrid button.sv i{background:var(--gr);color:#06261a}.sgrid button.sv i::after{content:"✓";font-size:10px;margin-inline-start:1px}.sgrid button span{font-family:"Arabic Naskh",serif;font-size:19px}
 #reader{position:fixed;inset:0;z-index:15;background:var(--bg);display:flex;flex-direction:column}
 #reader[hidden]{display:none}
 #rdSpk{display:none!important}#reader *,#reader *::before,#reader *::after{animation:none!important;transition:none!important}#reader .qpB.ld{animation:qpSpin 1s linear infinite!important}
@@ -1433,7 +1433,7 @@ async function auSave(u,btn,extra){btn.disabled=true;btn.textContent="محفوظ
   try{r=await fetch(u,{mode:"cors"});if(!r.ok)throw 0}catch(e){r=await fetch(u,{mode:"no-cors"});if(r.type!=="opaque"&&!r.ok)throw 0}
   await c.put(u,r);for(const x of extra||[]){try{const xr=await fetch(x);if(xr.ok)await c.put(new URL(x,location.href).href,xr)}catch(e){}}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  btn.textContent="✓ ایپ میں محفوظ (بغیر انٹرنیٹ چلے گی)"}catch(e){btn.disabled=false;btn.textContent="⤓ دوبارہ کوشش کریں (انٹرنیٹ چیک کریں)"}}
+  btn.textContent="✓ ایپ میں محفوظ (بغیر انٹرنیٹ چلے گی)";try{svMark()}catch(e){}}catch(e){btn.disabled=false;btn.textContent="⤓ دوبارہ کوشش کریں (انٹرنیٹ چیک کریں)"}}
 const IB_ALL=[].concat(IB.ibN,IB.ibT,IB.ibW);
 const TOTAL=TASKS.length+1, KEY="sehat-v1", SKEY="sehat-shown";
 const $=id=>document.getElementById(id);
@@ -1631,6 +1631,11 @@ async function offRun(){const b=$("offB"),P=$("offP"),S2=$("offS");b.disabled=tr
  if(bad){b.disabled=false;b.textContent="دوبارہ کوشش کریں";S2.textContent=`${bad} فائلیں رہ گئیں، انٹرنیٹ چیک کر کے دوبارہ دبائیں`}
  else{S.settings.offOk=APP_VER;persist();b.textContent="✓ سب محفوظ ہو گیا";S2.textContent="اب ایپ بغیر انٹرنیٹ بھی چلے گی۔ تلاوت کی آواز کے لیے ہر سورت «⤓ ایپ میں محفوظ کریں» سے الگ محفوظ کریں"}}
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="offB")offRun()});
+/* v107: show which surahs are already saved in the app (green tick) and how many */
+async function svMark(){try{const ks=new Set((await (await caches.open(AUC)).keys()).map(r=>r.url)),L=QARI.filter(x=>x[0]===S.settings.qari||x[0]==="di-tr"),has=n=>L.some(q=>{const u=q[2](n);return u&&ks.has(u)});let c=0;
+  document.querySelectorAll("#sg button[data-s]").forEach(b=>{const n=+b.dataset.s;if(has(n)){b.classList.add("sv");c++;b.title="محفوظ ہے"}});
+  const sg=$("sg");if(sg){let f=$("svInfo");if(!f){f=document.createElement("div");f.id="svInfo";f.className="foot";f.style.cssText="text-align:start;margin:4px 0";sg.parentNode.insertBefore(f,sg)}f.textContent=c?`✓ ${num(c)} سورتیں بغیر انٹرنیٹ سننے کے لیے ایپ میں محفوظ ہیں (سبز نشان)`:"ابھی کوئی سورت آف لائن محفوظ نہیں۔ سورت کھول کر «⤓ ایپ میں محفوظ کریں» دبائیں۔"}
+  const qs=$("qaS");if(qs&&!S.settings.qaOk&&!$("qaB").disabled&&c)qs.textContent=`${num(c)} / ${num(114)} سورتیں محفوظ ہیں · باقی محفوظ کرنے کے لیے بٹن دبائیں`}catch(e){}}
 /* v93: save the whole Quran recitation of the chosen qari, resumable (already saved surahs are skipped) */
 async function qaRun(){const b=$("qaB"),P=$("qaP"),S2=$("qaS");if(b.disabled)return;b.disabled=true;const q=QARI.find(x=>x[0]===S.settings.qari&&x[2](1))||QARI[0],c=await caches.open(AUC);let done=0,bad=0;const L=[];for(let n=1;n<=114;n++){const u=q[2](n);if(u)L.push(u)}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -2001,7 +2006,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=107;
+const APP_VER=108;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2308,6 +2313,7 @@ async function openRead(key){
     const fav=S.settings.fav||[];
     const favH=fav.length?`<div class="favH">★ میری پسندیدہ سورتیں</div><div class="sgrid favG">${fav.map(i=>`<button data-s="${i}"><i>${i}</i><span>${esc(q.n[i-1])}</span></button>`).join("")}</div>`:`<div class="foot" style="text-align:start;margin-bottom:6px">کسی سورت کو کھول کر ☆ دبائیں، وہ یہاں سب سے اوپر آ جائے گی۔</div>`;
     body.innerHTML=`<div class="msPick"><b>📖 مصحف کے صفحات کی طرح پڑھیں</b><div class="rdBar"><button class="btn" data-ms="15">15 سطر والا</button><button class="btn" data-ms="16">16 سطر والا</button></div></div>${favH}<div class="quick">${quick.map(x=>`<button class="mini" data-s="${x[0]}">سورہ ${x[1]}</button>`).join("")}</div>${fav.length?`<div class="favH" style="margin-top:12px">تمام سورتیں</div>`:""}<input type="search" id="sq" placeholder="سورت کا نام یا نمبر" style="margin:4px 0"><div class="sgrid" id="sg">${q.n.map((n,i)=>`<button data-s="${i+1}"${fav.includes(i+1)?' class="isFav"':""}><i>${i+1}</i><span>${esc(n)}</span></button>`).join("")}</div><div class="foot" style="margin-top:10px">متن: Tanzil Quran Text (رسم عثمانی)</div>`;
+    svMark();
     body.onclick=e=>{const m=e.target.closest("button[data-ms]");if(m){openRead("j:"+m.dataset.ms);return}const b=e.target.closest("button[data-s]");if(b)openRead("s:"+b.dataset.s)};
     $("sq").oninput=e=>{const v=e.target.value.trim();for(const b of $("sg").children){const i=b.dataset.s;b.hidden=!!v&&!(i===v||b.textContent.includes(v))}};
     return;
