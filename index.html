@@ -236,6 +236,7 @@ textarea{min-height:70px;resize:vertical}
 .sgrid button span{font-family:"Arabic Naskh",serif;font-size:19px}
 #reader{position:fixed;inset:0;z-index:15;background:var(--bg);display:flex;flex-direction:column}
 #reader[hidden]{display:none}
+#rdSpk{display:none!important}#reader *,#reader *::before,#reader *::after{animation:none!important;transition:none!important}#reader .qpB.ld{animation:qpSpin 1s linear infinite!important}
 /* ---- calendar ---- */
 .calHd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .calHd b{flex:1;text-align:center;font-size:17px;line-height:1.5}.calHd b small{display:block;color:var(--mut);font-size:12.5px;font-weight:400}
@@ -1962,7 +1963,7 @@ function ayPosGet(n){const m=qpPosAll("mk-ayp")[n];return m?m.a:0}
 function ayPosSet(n,a){const m=qpPosAll("mk-ayp");if(a>1)m[n]={a,d:Date.now()};else delete m[n];try{localStorage.setItem("mk-ayp",JSON.stringify(m))}catch(e){}}
 function qpWake(){try{if(navigator.wakeLock&&!qpWL&&document.visibilityState==="visible")navigator.wakeLock.request("screen").then(w=>{qpWL=w;w.addEventListener("release",()=>{qpWL=null})}).catch(()=>{})}catch(e){}}
 function qpSleep(){try{qpWL&&qpWL.release()}catch(e){}qpWL=null}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&qpA&&!qpA.paused)qpWake()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&qpA&&!qpA.paused)qpWake();if(document.hidden&&AYP.n&&AYP.au&&AYP.au.paused&&!AYP._u&&AYP.au.getAttribute("src"))AYP.au.play().catch(()=>{})});
 function qpMeta(t,by){try{if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:t,artist:by,album:"مشکوٰۃِ حیات",artwork:[{src:"icons/night-512.png",sizes:"512x512",type:"image/png"}]})}}catch(e){}}
 function qpAySave(a){try{if(!a||!a.closest||!a.closest(".qp")||AYP.n||!QRS||!QD||!QD.a[QRS-1]||!isFinite(a.duration)||!(a.currentTime>0))return;
   const ar=QD.a[QRS-1];if(a.currentTime>=a.duration-15){ayPosSet(QRS,0);return}const w=ar.map(x=>String(x).length+6),tot=w.reduce((x,y)=>x+y,0),goal=a.currentTime/a.duration*tot;let c=0,i=0;for(;i<w.length;i++){c+=w[i];if(c>=goal)break}ayPosSet(QRS,Math.min(ar.length,i+1))}catch(e){}}
@@ -1982,7 +1983,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   box.querySelectorAll(".qpSk").forEach(x=>x.onclick=()=>{a.currentTime=Math.max(0,Math.min((a.duration||0),a.currentTime+Number(x.dataset.sk)))});
   a.addEventListener("playing",()=>{B.classList.remove("ld");qpA=a;qpWake();qpMeta(title,by);qpKeys();try{navigator.mediaSession.playbackState="playing"}catch(e){}ui()});
   a.addEventListener("waiting",()=>B.classList.add("ld"));
-  a.addEventListener("pause",()=>{qpSleep();try{navigator.mediaSession.playbackState="paused"}catch(e){}ui()});
+  a.addEventListener("pause",()=>{qpSleep();try{navigator.mediaSession.playbackState="paused"}catch(e){}ui();if(document.hidden&&!uP&&!a.ended&&a.isConnected)setTimeout(()=>{if(a.paused&&!uP&&!a.ended&&a.isConnected)a.play().catch(()=>{})},300)});
   a.addEventListener("ended",()=>{qpSleep();qpPosSet(a.src,0);ui()});
   // v89: carry on from where the listener stopped (per surah and qari), even after the app was closed
   let pT=0;const pSave=()=>{qpAySave(a);if(a.isConnected&&a.src&&isFinite(a.duration)&&a.currentTime>0)qpPosSet(a.src,a.currentTime<a.duration-15?a.currentTime:0)};
@@ -2001,7 +2002,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=105;
+const APP_VER=106;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2036,7 +2037,7 @@ function ayUI(){const P=$("ayP");if(!P)return;const on=AYP.au&&!AYP.au.paused,to
   document.querySelectorAll(`#qtx [data-a="${AYP.a}"]`).forEach(x=>{if(!x.classList.contains("tfB"))x.classList.add("ayc")})}
 function ayScroll(){const x=document.querySelector(`#qtx .ay[data-a="${AYP.a}"]`),b=$("rdBody");if(!x||!b||Date.now()-(QF.hold||0)<4000)return;
   const r=x.getBoundingClientRect(),br=b.getBoundingClientRect();b.scrollTo({top:b.scrollTop+r.top-br.top-b.clientHeight*.25,behavior:"smooth"})}
-function ayPlay(){AYP._u=false;const au=AYP.au;au.src=AYP.list[AYP.i];au.play().catch(()=>{});ayUI()}
+function ayPlay(){AYP._u=false;const au=AYP.au;au.src=AYP.list[AYP.i];au.play().catch(()=>{});ayUI();try{const nx=AYP.list[AYP.i+1];if(nx){if(!AYP._pf)AYP._pf=new Audio();AYP._pf.preload="auto";AYP._pf.src=nx;AYP._pf.load()}}catch(e){}}
 function ayGo(n,a){
   if(!AYP.au){const au=AYP.au=new Audio();au.preload="auto";
     au.addEventListener("ended",()=>{AYP.i++;if(AYP.i<AYP.list.length)ayPlay();else ayNext()});
@@ -2327,7 +2328,7 @@ async function openRead(key){
     $("diQ").onchange=e=>{S.settings.diq=e.target.value;persist();if(AYP.n)ayGo(n,AYP.a)};
     $("ayPX").onclick=ayStop;$("ayPPrev").onclick=()=>{if(AYP.a>1)ayGo(n,AYP.a-1)};$("ayPNext").onclick=()=>ayNext();
     $("ayPPlay").onclick=()=>{const a=AYP.au;if(!a)return;if(a.paused){if(!a.getAttribute("src"))ayGo(n,AYP.a||1);else a.play().catch(()=>{})}else a.pause()};
-    $("qtx").onclick=e=>{const t=e.target.closest(".tfB");if(t){if(t.classList.contains("psB"))psOpen(n,+t.dataset.a);else tfOpen(n,+t.dataset.a);return}const y=e.target.closest("[data-a]");if(y&&AYP.n)ayGo(n,+y.dataset.a)}}
+    $("qtx").onclick=e=>{const t=e.target.closest(".tfB");if(t){if(t.classList.contains("psB"))psOpen(n,+t.dataset.a);else tfOpen(n,+t.dataset.a);return}}}
     body.onclick=null;qpWire(body.querySelector(".qp"),$("rdTitle").textContent,qName(QA[qi]));qfInit(n,QA[qi][0],body.querySelector(".qp audio"));
     body.querySelector(".qp audio").addEventListener("play",()=>{if(AYP.au&&!AYP.au.paused)AYP.au.pause()});
     {S.settings.lastKey="s:"+n;const ls=S.settings.lastS;if(ls&&ls.n===n&&ls.p)setTimeout(()=>{body.scrollTop=ls.p*(body.scrollHeight-body.clientHeight)},80);S.settings.lastS={n,t:$("rdTitle").textContent,p:ls&&ls.n===n?ls.p||0:0};persist();
