@@ -1634,8 +1634,7 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="offB")offRun()
 /* v107: show which surahs are already saved in the app (green tick) and how many */
 async function svMark(){try{const ks=new Set((await (await caches.open(AUC)).keys()).map(r=>r.url)),L=QARI.filter(x=>x[0]===S.settings.qari||x[0]==="di-tr"),has=n=>L.some(q=>{const u=q[2](n);return u&&ks.has(u)});let c=0;
   document.querySelectorAll("#sg button[data-s]").forEach(b=>{const n=+b.dataset.s;if(has(n)){b.classList.add("sv");c++;b.title="محفوظ ہے"}});
-  const sg=$("sg");if(sg){let f=$("svInfo");if(!f){f=document.createElement("div");f.id="svInfo";f.className="foot";f.style.cssText="text-align:start;margin:4px 0";sg.parentNode.insertBefore(f,sg)}f.textContent=c?`✓ ${num(c)} سورتیں بغیر انٹرنیٹ سننے کے لیے ایپ میں محفوظ ہیں (سبز نشان)`:"ابھی کوئی سورت آف لائن محفوظ نہیں۔ سورت کھول کر «⤓ ایپ میں محفوظ کریں» دبائیں۔"}
-  const qs=$("qaS");if(qs&&!S.settings.qaOk&&!$("qaB").disabled&&c)qs.textContent=`${num(c)} / ${num(114)} سورتیں محفوظ ہیں · باقی محفوظ کرنے کے لیے بٹن دبائیں`}catch(e){}}
+}catch(e){}}
 /* v93: save the whole Quran recitation of the chosen qari, resumable (already saved surahs are skipped) */
 async function qaRun(){const b=$("qaB"),P=$("qaP"),S2=$("qaS");if(b.disabled)return;b.disabled=true;const q=QARI.find(x=>x[0]===S.settings.qari&&x[2](1))||QARI[0],c=await caches.open(AUC);let done=0,bad=0;const L=[];for(let n=1;n<=114;n++){const u=q[2](n);if(u)L.push(u)}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
