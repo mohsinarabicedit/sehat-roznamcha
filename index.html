@@ -947,6 +947,50 @@ html[dir=ltr] #vHome #hmHero .nhKaaba{margin:0 -14px 46px 0}
 .prBox.mkr{background:linear-gradient(160deg,#f4f0ff,#ddd3fb);box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 0 0 2px #7c5cd6}.prBox.mkr .prSt{color:#5b3fb8}
 .msPg{overflow:hidden}.msPg.msL15{--msB:calc(min(100vw,560px)/15.5)}.msPg.msL16{--msB:calc(min(100vw,560px)/16.5)}
 .msPg .msL{font-size:var(--msF,var(--msB));transform-origin:right center}.msPg .msL.msC{justify-content:center;gap:.3em}
+
+/* v111b: slimmer hero countdown, one-line date; surah text on a 15-line mushaf style page */
+#vHome #hmHero #hmDate{white-space:nowrap;font-size:11.5px!important;padding:3px 10px!important;max-width:100%!important;width:auto!important;display:inline-block!important}
+#vHome #hmHero #hmPr{padding:4px 6px 5px!important;margin-top:8px!important;width:auto!important;max-width:200px!important;margin-inline:auto 0}
+.hmCdT{font-size:12.5px;line-height:1.5}.hmCdT b{font-size:14px!important}
+.hmCd span{min-width:36px}.hmCd span>i{font-size:27px;letter-spacing:0}.hmCd span>small{font-size:9.5px!important;margin-top:2px}.hmCd em{font-size:18px;padding-top:2px}
+.hmCdS{font-size:10px!important;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rdBody .qb{background:#fbf6e6;color:#5b3c06;border:6px double #b8913f;border-bottom:0;border-radius:6px 6px 0 0;margin:10px 0 0;padding:8px 6px 4px;font-family:"Arabic Naskh",serif;text-align:center}
+#rdBody .qb+#qtx{border-top:0;border-radius:0 0 6px 6px;margin-top:0}
+#qtx.qt{background:#fbf6e6;color:#1b1407;border:6px double #b8913f;border-radius:6px;box-shadow:inset 0 0 0 2px #e7d6a6,0 6px 18px rgba(0,0,0,.4);padding:12px 12px 14px;text-align:justify;text-align-last:right;line-height:2.15;margin-top:10px;-webkit-user-select:text;user-select:text}
+#qtx .ay{cursor:pointer;border-radius:6px}#qtx .ay:active{background:rgba(184,145,63,.18)}
+#qtx .an{font-family:"Almarai",system-ui;color:#7a4f0c;font-size:.5em;font-weight:800;display:inline-grid;place-items:center;width:1.95em;height:1.95em;border:1.5px solid #b8913f;border-radius:50%;background:radial-gradient(#fff8e2,#f1dfae);vertical-align:middle;line-height:1}
+#qtx .trl{color:#3d3220;border-bottom:1px dashed rgba(184,145,63,.55);text-align:right;text-align-last:auto;cursor:pointer}
+#qtx .trl .tfB{background:#f1e3bd;color:#6b4a10;border-color:#b8913f}
+#qtx .ayc{background:rgba(31,138,82,.14);box-shadow:0 0 0 3px rgba(31,138,82,.14);color:#0d2a17}
+#qtx .qrB{color:#7a4f0c;border-color:#b8913f}
+
+/* v111c: Quran button text white + bold, white glowing headphones */
+.tlwBtn button{color:#fff!important;font-weight:800!important;text-shadow:0 0 8px rgba(255,255,255,.35)!important}
+.tlwBtn i.tlwHp{background:radial-gradient(circle,rgba(60,207,142,.55),rgba(60,207,142,.15) 70%)!important;box-shadow:0 0 12px rgba(255,255,255,.55),0 0 22px rgba(60,207,142,.6)!important;animation:hpGlow 2s ease-in-out infinite}
+.tlwBtn i.tlwHp svg{width:20px;height:20px;filter:drop-shadow(0 0 4px #fff)}
+@keyframes hpGlow{0%,100%{box-shadow:0 0 8px rgba(255,255,255,.4),0 0 16px rgba(60,207,142,.45)}50%{box-shadow:0 0 16px rgba(255,255,255,.9),0 0 30px rgba(60,207,142,.85)}}
+/* v111c: whole Quran section light - cream white, black letters, green buttons with white text */
+#reader{color-scheme:light;--bg:#fbf8ec;--card:#ffffff;--ink:#14110a;--mut:#5d5643;--tl:#1a7a49;--tlbg:#e4f2e9;--am:#8a5a12;--ambg:#f6ecd2;--ln:#ddd2b4;--gr:#1a7a49;--rd:#c2410c;--rdbg:#fde7dc;background:linear-gradient(180deg,#fdfbf2,#f6f1df)!important;color:#14110a}
+#reader .rdTop,#reader header,#reader .rdHd{background:#fdfbf2!important;border-color:#ddd2b4!important}
+#reader .btn,#reader button.mini,#reader .sgrid button,#reader .jzG button,#reader .rdBar button,#reader .msNav button,#reader .tfB,#reader .quick button,#reader select{background:linear-gradient(160deg,#22935a,#17703f)!important;color:#fff!important;border:1px solid #13603a!important;box-shadow:0 2px 6px rgba(23,112,63,.25)!important}
+#reader .btn *,#reader .sgrid button *,#reader .jzG button *,#reader .tfB *{color:#fff!important}
+#reader .sgrid button i,#reader .jzG button i{background:rgba(255,255,255,.2)!important}
+#reader select option{background:#fff;color:#14110a}
+#reader .btn.on{background:linear-gradient(160deg,#c99a3c,#a87a22)!important;border-color:#8a5a12!important}
+#reader input{background:#fff!important;color:#14110a!important;border:1px solid #ccc1a0!important}
+#reader .card,#reader .diBox,#reader .msPick{background:#fffdf6!important;border-color:#ddd2b4!important;color:#14110a}
+#reader .qt,#reader .qt *{color:#0d0b06}
+#reader #qtx .an{color:#7a4f0c!important}
+#reader #qtx .trl{color:#2e281a!important}
+#reader #qtx .ayc,#reader #qtx .ayc *{color:#06260f}
+#reader .foot,#reader .msg,#reader .msInfo,#reader .msFt{color:#5d5643!important}
+#reader .favH,#reader .msPick b,#reader .diBox h4{color:#1a7a49!important}
+#reader .msPg{background:#fffdf6}
+#reader .btn::after,#reader .sgrid button::after,#reader .jzG button::after,#reader button.mini::after{background:linear-gradient(160deg,#22935a,#17703f)!important}
+#reader .btn::before,#reader .sgrid button::before,#reader button.mini::before{opacity:.55}
+#reader .qp{background:radial-gradient(120% 140% at 50% 0%,rgba(201,154,60,.18),#fffdf6 65%)!important;border:1px solid #ddd2b4!important;box-shadow:0 6px 18px rgba(80,60,20,.15)!important;color:#14110a}
+#reader .qp *{color:#3d3220}#reader .qp .qpB,#reader .qp .qpB *{color:#1b1408}
+#reader .qp button:not(.qpB){border-color:#b8913f!important}
 </style>
 </head>
 <body>
@@ -1018,7 +1062,7 @@ html[dir=ltr] #vHome #hmHero .nhKaaba{margin:0 -14px 46px 0}
   <div class="card prC" id="prC"></div>
   <div class="card rmC" id="rmC"></div>
   <div class="card evC" id="evC"></div>
-  <div class="tlwBtn"><button type="button" id="tlwGo"><i>🎧</i><span class="tlwT">قرآن پاک کی تلاوت</span></button></div>
+  <div class="tlwBtn"><button type="button" id="tlwGo"><i class="tlwHp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><rect x="2.5" y="13" width="5" height="8" rx="2" fill="#fff"/><rect x="16.5" y="13" width="5" height="8" rx="2" fill="#fff"/></svg></i><span class="tlwT">قرآن پاک کی تلاوت</span></button></div>
   <div class="card nRings"><svg viewBox="0 0 120 120" class="rg" id="hmRings"></svg><div class="rl" id="hmRL"></div></div>
   <div class="card nNow" id="hmNow"></div>
   <div class="card hmAy" id="hmAy" hidden></div>
@@ -2341,9 +2385,9 @@ async function msParas(L){const body=$("rdBody");$("rdTitle").textContent=L+" س
 function msFit(pg){const Ls=[...pg.querySelectorAll(".msL")].filter(l=>!l.classList.contains("msH")&&!l.classList.contains("msB")&&l.children.length>1);if(!Ls.length)return;
  const F=parseFloat(getComputedStyle(Ls[0]).fontSize),A=Ls[0].clientWidth;
  const W=Ls.map(l=>{let w=0;for(const c of l.children)w+=c.getBoundingClientRect().width;return w+(l.children.length-1)*F*.18});
- const srt=W.slice().sort((x,y)=>x-y),med=srt[Math.floor(srt.length*.6)]||srt[0];
+ const srt=W.slice().sort((x,y)=>x-y),med=srt[Math.min(srt.length-1,Math.floor(srt.length*.85))]||srt[0];
  const k=Math.max(.8,Math.min(1.3,A*.97/med)),F2=F*k;pg.style.setProperty("--msF",F2+"px");
- Ls.forEach((l,i)=>{const w=W[i]*k;if(w>A){const r=A/w,f=Math.max(r,.9),sx=r/f;if(f<1)l.style.fontSize=(F2*f)+"px";if(sx<.999){l.style.width=(A/sx)+"px";l.style.transform=`scaleX(${sx.toFixed(4)})`}}
+ Ls.forEach((l,i)=>{const w=W[i]*k;if(w>A){const sx=A/w;l.style.width=(A/sx)+"px";l.style.transform=`scaleX(${sx.toFixed(4)})`}
   else if(w<A*.72)l.classList.add("msC")})}
 async function msShow(L,pg){const body=$("rdBody");$("rdTitle").textContent=L+" سطر والا قرآن پاک";$("rdAuto").hidden=true;
  let ix,ch,q;try{ix=await msGet(L,"idx");pg=Math.max(1,Math.min(ix.n,pg||1));[ch,q]=await Promise.all([msGet(L,"c"+Math.floor((pg-1)/20)),quran(),qpLoad()])}catch(e){body.innerHTML='<p class="msg">صفحہ لوڈ نہیں ہو سکا۔ انٹرنیٹ چیک کریں، یا ہوم پر «📥 پوری ایپ آف لائن» سے محفوظ کر لیں۔</p>';return}
@@ -2403,7 +2447,7 @@ async function openRead(key){
     $("diQ").onchange=e=>{S.settings.diq=e.target.value;persist();if(AYP.n)ayGo(n,AYP.a)};
     $("ayPX").onclick=ayStop;$("ayPPrev").onclick=()=>{if(AYP.a>1)ayGo(n,AYP.a-1)};$("ayPNext").onclick=()=>ayNext();
     $("ayPPlay").onclick=()=>{const a=AYP.au;if(!a)return;if(a.paused){if(!a.getAttribute("src"))ayGo(n,AYP.a||1);else a.play().catch(()=>{})}else a.pause()};
-    $("qtx").onclick=e=>{const t=e.target.closest(".tfB");if(t){if(t.classList.contains("psB"))psOpen(n,+t.dataset.a);else tfOpen(n,+t.dataset.a);return}}}
+    $("qtx").onclick=e=>{const t=e.target.closest(".tfB");if(t){if(t.classList.contains("psB"))psOpen(n,+t.dataset.a);else tfOpen(n,+t.dataset.a);return}let y=e.target.closest(".ay,.trl");if(!y){try{const r=document.caretRangeFromPoint&&document.caretRangeFromPoint(e.clientX,e.clientY),nd=r&&r.startContainer;y=nd&&(nd.nodeType===1?nd:nd.parentElement).closest(".ay,.trl")}catch(x){}}if(y&&!String(getSelection()||"").trim()){QF.hold=0;ayGo(n,+y.dataset.a)}}}
     body.onclick=null;qpWire(body.querySelector(".qp"),$("rdTitle").textContent,qName(QA[qi]));qfInit(n,QA[qi][0],body.querySelector(".qp audio"));
     body.querySelector(".qp audio").addEventListener("play",()=>{if(AYP.au&&!AYP.au.paused)AYP.au.pause()});
     {S.settings.lastKey="s:"+n;const ls=S.settings.lastS;if(ls&&ls.n===n&&ls.p)setTimeout(()=>{body.scrollTop=ls.p*(body.scrollHeight-body.clientHeight)},80);S.settings.lastS={n,t:$("rdTitle").textContent,p:ls&&ls.n===n?ls.p||0:0};persist();
@@ -2740,7 +2784,7 @@ async function hmAyah(){hmHadith();const el=$("hmAy");try{const k=dayIx()%AYD.le
 $("hmAy").onclick=e=>{const b=e.target.closest("[data-y]");if(!b)return;const n=+$("hmAy").dataset.n,a=+$("hmAy").dataset.a;if(b.dataset.y==="tf")tfOpen(n,a);else if(b.dataset.y==="ps")psOpen(n,a);else ayOpenPlay(n,a)};
 function renderHome(){
   $("hmSal").textContent=EN_ON?"Assalamu alaikum":"السلام علیکم";(()=>{const h=$("hmHi");if(!h||h._d)return;h._d=1;const L=["صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ"];let i=0;h.textContent=L[0];h.classList.add("drFade");h.addEventListener("animationiteration",()=>{i=(i+1)%L.length;h.textContent=L[i]})})();
-  try{const d=new Date(),g=d.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"}),h=hijTxt(d);$("hmDate").textContent=g+" · "+h}catch(e){}
+  try{const d=new Date(),g=d.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"}).replace("،",""),h=(x=>num(x.d)+" "+HMN()[x.m-1])(hijLive(d));$("hmDate").textContent=g+" · "+h}catch(e){}
   setTimeout(tipNext,0);
   const G=["quran","drd","hadith","hizb","cal","dua"],hf=k=>HOME.find(x=>x[0]===k);
   $("hmGrid").innerHTML=G.map(k=>hRow(hf(k),0)).join("");
