@@ -1032,6 +1032,13 @@ html[dir=ltr] #vHome #hmHero .nhKaaba{margin:0 -14px 46px 0}
 #prC .prBox.prW{display:none!important}
 #prC .prLocW{text-align:center;margin-top:10px}
 #prC .prLocB{display:inline-block;padding:5px 14px;border-radius:16px;border:1px solid rgba(230,196,110,.45);background:rgba(10,15,29,.5);color:#f3e6c3;font-size:12.5px;font-weight:700;text-decoration:none!important;cursor:pointer}
+/* v116 speed: no live blur behind solid cards; repaint-heavy loops off; animations sleep when off screen */
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#mnBg{background:rgba(3,6,14,.78)!important}#drdBox{background:rgba(5,8,18,.92)!important}
+#hmSal{animation:none!important}
+#hmPr{animation:none!important}
+.mkOff,.mkOff *,.mkOff *::before,.mkOff *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
@@ -2145,7 +2152,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=115;
+const APP_VER=116;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -3322,6 +3329,11 @@ clipKeys().then(ks=>{ks.forEach(k=>CLIPS.add(k));if(!$("vHist").hidden)renderRem
 renderSetup();renderVoice();
 }
 </script>
-<script src="data/hu-data.js" defer></script><script src="data/hu.js" defer></script>
+<script src="data/hu-data.js" defer></script><script src="data/hu.js" defer></script><script>
+/* v116: pause decorative animations in sections that are off screen or hidden */
+(function(){if(!("IntersectionObserver" in window))return;const io=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle("mkOff",!e.isIntersecting)},{rootMargin:"80px 0px"});
+ const watch=()=>document.querySelectorAll("#hmHero,.card,.tlwBtn,#hmGrid>button,.view>section").forEach(el=>{if(!el.__mkIO){el.__mkIO=1;io.observe(el)}});
+ watch();setTimeout(watch,3000);new MutationObserver(()=>{clearTimeout(watch.t);watch.t=setTimeout(watch,400)}).observe(document.body,{childList:true,subtree:true})})();
+</script>
 </body>
 </html>
