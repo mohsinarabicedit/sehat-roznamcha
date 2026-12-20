@@ -1039,6 +1039,22 @@ html[dir=ltr] #vHome #hmHero .nhKaaba{margin:0 -14px 46px 0}
 #hmPr{animation:none!important}
 .mkOff,.mkOff *,.mkOff *::before,.mkOff *::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}}
+/* v117b: Quran section boxes/buttons in the app's navy with white text (page stays cream) */
+#reader .btn,#reader button.mini,#reader .sgrid button,#reader .jzG button,#reader .rdBar button,#reader .msNav button,#reader .tfB,#reader .quick button,#reader select{background:linear-gradient(160deg,#1d3168,#0e1a3a)!important;border:1px solid #0a1230!important;color:#fff!important;box-shadow:0 2px 6px rgba(14,26,58,.3)!important}
+#reader .btn::after,#reader .sgrid button::after,#reader .jzG button::after,#reader button.mini::after{background:linear-gradient(160deg,#1d3168,#0e1a3a)!important}
+#reader .sgrid button i,#reader .jzG button i{background:rgba(230,196,110,.22)!important;color:#fff!important}
+#reader .sgrid button small,#reader .jzG button small{color:#e6dcc0!important}
+#reader .btn .btT,#reader button .btT{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;filter:none!important;animation:none!important}
+/* v117c: hero Haramain 20% smaller; Quran section boxes 20% smaller; green headings black */
+#vHome #hmHero .nhDome{width:min(37vw,152px)!important}
+#vHome #hmHero .nhKaaba{width:min(40vw,168px)!important;margin-bottom:14px!important}
+#reader .sgrid button{min-height:37px!important;height:auto!important;font-size:13px!important}
+#reader .jzG button{padding-top:5px!important;padding-bottom:5px!important;min-height:0!important}
+#reader .jzG button>*{zoom:.8}
+#reader .msCont,#reader [data-ms]{min-height:36px!important;height:36px!important;font-size:13px!important}
+#reader button.mini{min-height:31px!important;height:31px!important;font-size:11.5px!important}
+#reader #rdTitle,#reader .favH,#reader .msPick b,#reader .diBox h4,#reader .card>b{color:#14110a!important}
+#reader,#reader *{scrollbar-width:none!important}#reader::-webkit-scrollbar,#reader *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
 </style>
 </head>
 <body>
@@ -2152,7 +2168,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=116;
+const APP_VER=117;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2915,9 +2931,9 @@ $("ptCity").onchange=e=>{if(e.target.value==="gps")return;S.settings.city=e.targ
 function locName(la,ln){let b=null,bd=1e9;for(const v of Object.values(CITIES).concat(Object.values(TZC))){const d=Math.hypot(la-v[1],(ln-v[2])*Math.cos(la*Math.PI/180))*111;if(d<bd){bd=d;b=v[0]}}return bd<60?b:bd<250?b+" کے قریب":"آپ کی لوکیشن"}
 function locAuto(force){if(!navigator.geolocation||(!force&&S.settings.locOff))return;if(force)try{$("prLoc").textContent="📍 لوکیشن معلوم ہو رہی ہے…"}catch(e){}
  navigator.geolocation.getCurrentPosition(p=>{const la=+p.coords.latitude.toFixed(3),ln=+p.coords.longitude.toFixed(3);S.settings.loc={lat:la,lng:ln,name:locName(la,ln),t:Date.now(),tz:tzNow()};delete S.settings.locOff;persist();try{ptUI()}catch(e){}try{homeLive();prCard()}catch(e){}},
-  e=>{if(e&&e.code===1&&!force){S.settings.locOff=1;persist()}try{prCard()}catch(x){}},{timeout:20000,maximumAge:3*3600e3,enableHighAccuracy:false})}
-setTimeout(()=>locAuto(false),1500);
-{let lastTz=tzNow();const tzChk=()=>{const z=tzNow();if(z!==lastTz){lastTz=z;try{homeLive();prCard();ptUI()}catch(e){}if(!S.settings.locOff||S.settings.loc)locAuto(false)}};setInterval(tzChk,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){tzChk();const c=S.settings.loc;if(c&&c.t&&Date.now()-c.t>6*3600e3)locAuto(false)}})}
+  e=>{if(e&&e.code===1&&!force){S.settings.locOff=1;S.settings.locOffT=Date.now();persist()}try{prCard()}catch(x){}},{timeout:20000,maximumAge:30*60e3,enableHighAccuracy:false})}
+setTimeout(()=>{if(S.settings.locOff&&(!S.settings.locOffT||Date.now()-S.settings.locOffT>7*864e5)){delete S.settings.locOff}locAuto(false)},1500);
+{let lastTz=tzNow();const tzChk=()=>{const z=tzNow();if(z!==lastTz){lastTz=z;try{homeLive();prCard();ptUI()}catch(e){}if(!S.settings.locOff||S.settings.loc)locAuto(false)}};setInterval(tzChk,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){tzChk();const c=S.settings.loc;if(!c||!c.t||Date.now()-c.t>30*60e3)locAuto(false)}})}
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="prLoc")locAuto(true)});
 $("ptGps").onclick=()=>{$("ptNow").textContent="مقام معلوم ہو رہا ہے…";locAuto(true)};
 /* ---------- prayer times (Karachi method, Hanafi Asr), offline ---------- */
