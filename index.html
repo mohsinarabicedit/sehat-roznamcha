@@ -1055,6 +1055,9 @@ html[dir=ltr] #vHome #hmHero .nhKaaba{margin:0 -14px 46px 0}
 #reader button.mini{min-height:31px!important;height:31px!important;font-size:11.5px!important}
 #reader #rdTitle,#reader .favH,#reader .msPick b,#reader .diBox h4,#reader .card>b{color:#14110a!important}
 #reader,#reader *{scrollbar-width:none!important}#reader::-webkit-scrollbar,#reader *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+/* v118 speed: cheaper shadows while scrolling */
+.card{box-shadow:0 4px 12px rgba(0,0,0,.32)!important}
+#hmGrid>button{box-shadow:0 3px 8px rgba(0,0,0,.3)!important}
 </style>
 </head>
 <body>
@@ -2168,7 +2171,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=117;
+const APP_VER=118;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
