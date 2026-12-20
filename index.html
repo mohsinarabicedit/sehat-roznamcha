@@ -1965,7 +1965,7 @@ async function azPlay(name){azStop();unlock();const b=await clipGet("__adhan");
   setTimeout(()=>speak(name+" کی اذان کا وقت ہو گیا ہے۔ آئیے نماز کی طرف۔"),2600)}
 function endTimes(pt){return {fajr:pt.sunrise,zuhr:pt.asr,asr:pt.maghrib,maghrib:pt.isha}}
 function prCheck(){if(locked||!S.settings.setup)return;const k=todayKey(),now=new Date(),mins=now.getHours()*60+now.getMinutes(),pt=prayTimes(now);shown[k]=shown[k]||{};let ch=false;
-  if(S.settings.adhan!==false)for(const [id,n] of P5N){const t=pt[id];if(mins>=t&&mins<t+10&&!shown[k]["az_"+id]){shown[k]["az_"+id]=1;ch=true;azPlay(n);
+  if(S.settings.adhan!==false)for(const [id,n] of P5N){const t=pt[id];if(mins>=t&&mins<t+10&&!shown[k]["az_"+id]){shown[k]["az_"+id]=1;ch=true;if(mins===t&&!(window.MkNative&&MkNative.azSched))azPlay(n);
     openPop({id:"az_"+id,kind:"اذان · "+fmtT(t),tone:"g",big:n+" کا وقت شروع ہو گیا ہے",why:"حَیَّ عَلَی الصَّلٰوۃ — آئیے نماز کی طرف",acts:[["نماز پڑھ لی ✓",()=>{azStop();editDay(k,d=>{d.ib=d.ib||{};d.ib[id]=true});try{homeLive()}catch(e){}}],["اذان روکیں",azStop]]});notify({id:"az_"+id,big:n+" کا وقت شروع ہو گیا ہے"})}}
   if(S.settings.prEnd!==false){const E=endTimes(pt);E.isha=pt.fajr;for(const [id,n] of P5N){if(!peSet().includes(id))continue;const t=E[id]-10;if(mins>=t&&mins<t+10&&!shown[k]["pe_"+id]){shown[k]["pe_"+id]=1;ch=true;const done=id!=="isha"&&(day(k).ib||{})[id];if(done)continue;
     const msg=n+" کا وقت ختم ہونے والا ہے، صرف 10 منٹ باقی ہیں";tlBeep();speak(msg+"۔ جلدی نماز ادا کر لیں۔");
@@ -1983,11 +1983,14 @@ function firstTap(){try{if(!S.settings.notifAsked&&"Notification" in window&&Not
 document.addEventListener("pointerdown",()=>{firstTap();unlock()},{once:true,capture:true});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)prSched();else{try{prCheck()}catch(e){}}});
 setTimeout(prSched,6000);
-setInterval(()=>{try{prCheck()}catch(e){}},20000);setTimeout(()=>{try{prCheck()}catch(e){}},4000);
+setInterval(()=>{try{prCheck()}catch(e){}},20000);
+/* v118: hand the next 30 days of prayer times to the Android app, which plays the azan itself at the exact minute, even if the app is closed */
+function azNative(){try{if(!(window.MkNative&&MkNative.azSched)||!S.settings.setup)return;const on=S.settings.adhan!==false,L=[];if(on){const d0=new Date();for(let i=0;i<30;i++){const d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i,12),pt=prayTimes(d);for(const [id,n] of P5N){const t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,pt[id]).getTime();if(t>Date.now())L.push([t,n,id==="fajr"?1:0])}}}MkNative.azSched(JSON.stringify(L))}catch(e){}}
+setTimeout(azNative,3000);setInterval(azNative,3600000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(azNative,2500)});setTimeout(()=>{try{prCheck()}catch(e){}},4000);
 async function azUI(){const on=S.settings.adhan!==false,pe=S.settings.prEnd!==false;$("azOn").textContent=on?"✓ آن":"بند";$("azOn").classList.toggle("pri",on);$("peOn").textContent=pe?"✓ آن":"بند";$("peOn").classList.toggle("pri",pe);
   $("peList").innerHTML=P5N.map(([id,n])=>`<button type="button" data-p="${id}" class="${peSet().includes(id)?"on":""}">${n}</button>`).join("");
   const b=await clipGet("__adhan");$("azName").textContent=b?(S.settings.azName||"آپ کی چنی ہوئی فائل"):"ایپ کی اذان (فجر میں فجر والی)";$("azDel").hidden=!b;trTree($("vHist"))}
-$("azOn").onclick=()=>{S.settings.adhan=S.settings.adhan===false;persist();azUI()};
+$("azOn").onclick=()=>{S.settings.adhan=S.settings.adhan===false;persist();azUI();try{azNative()}catch(e){}};
 $("peOn").onclick=()=>{S.settings.prEnd=S.settings.prEnd===false;persist();azUI()};
 $("peList").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const L=new Set(peSet());L.has(b.dataset.p)?L.delete(b.dataset.p):L.add(b.dataset.p);S.settings.peList=[...L];persist();azUI()};
 $("azFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;await clipPut("__adhan",f);S.settings.azName=f.name;persist();azUI();azPlay("ظہر")};
@@ -2171,7 +2174,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=118;
+const APP_VER=119;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2936,7 +2939,7 @@ function locAuto(force){if(!navigator.geolocation||(!force&&S.settings.locOff))r
  navigator.geolocation.getCurrentPosition(p=>{const la=+p.coords.latitude.toFixed(3),ln=+p.coords.longitude.toFixed(3);S.settings.loc={lat:la,lng:ln,name:locName(la,ln),t:Date.now(),tz:tzNow()};delete S.settings.locOff;persist();try{ptUI()}catch(e){}try{homeLive();prCard()}catch(e){}},
   e=>{if(e&&e.code===1&&!force){S.settings.locOff=1;S.settings.locOffT=Date.now();persist()}try{prCard()}catch(x){}},{timeout:20000,maximumAge:30*60e3,enableHighAccuracy:false})}
 setTimeout(()=>{if(S.settings.locOff&&(!S.settings.locOffT||Date.now()-S.settings.locOffT>7*864e5)){delete S.settings.locOff}locAuto(false)},1500);
-{let lastTz=tzNow();const tzChk=()=>{const z=tzNow();if(z!==lastTz){lastTz=z;try{homeLive();prCard();ptUI()}catch(e){}if(!S.settings.locOff||S.settings.loc)locAuto(false)}};setInterval(tzChk,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){tzChk();const c=S.settings.loc;if(!c||!c.t||Date.now()-c.t>30*60e3)locAuto(false)}})}
+{let lastTz=tzNow();const tzChk=()=>{const z=tzNow();if(z!==lastTz){lastTz=z;try{homeLive();prCard();ptUI()}catch(e){}setTimeout(()=>{try{azNative()}catch(e){}},8000);if(!S.settings.locOff||S.settings.loc)locAuto(false)}};setInterval(tzChk,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){tzChk();const c=S.settings.loc;if(!c||!c.t||Date.now()-c.t>30*60e3)locAuto(false)}})}
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="prLoc")locAuto(true)});
 $("ptGps").onclick=()=>{$("ptNow").textContent="مقام معلوم ہو رہا ہے…";locAuto(true)};
 /* ---------- prayer times (Karachi method, Hanafi Asr), offline ---------- */
