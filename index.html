@@ -999,6 +999,18 @@ html[dir=ltr] #vHome #hmHero .nhKaaba{margin:0 -14px 46px 0}
 .msJz select{position:absolute!important;inset:0;width:100%;height:100%;opacity:0!important;cursor:pointer}
 .msNav>.btn{min-width:64px!important;font-size:15px!important}
 #spl{background:#0a0f1d!important;padding:0!important;justify-content:center!important}#spl::after{display:none}#spl img.spFull{width:100%!important;max-width:none!important;height:100%!important;object-fit:cover!important;object-position:center 40%;margin:0!important;filter:none!important;animation:none!important}
+/* v113: hero countdown = time until next prayer begins; smaller; text column aligned; pictures sit level with the box */
+#vHome #hmHero.nh{align-items:end!important}
+#vHome #hmHero .nhTx{display:flex!important;flex-direction:column!important;align-items:stretch!important;align-self:end!important;min-width:0}
+#vHome #hmHero #hmDate{display:block!important;text-align:center!important;margin:6px 0 0!important;white-space:nowrap}
+#vHome #hmHero #hmPr{width:100%!important;margin-top:8px!important;padding:5px 4px 6px!important;box-sizing:border-box}
+#vHome #hmHero .hmCdT{font-size:12.5px;line-height:1.6}#vHome #hmHero .hmCdT b{font-size:14px!important}
+#vHome #hmHero .hmCd span{min-width:40px}#vHome #hmHero .hmCd span>i{font-size:28px}#vHome #hmHero .hmCd em{font-size:19px;padding-top:2px}
+#vHome #hmHero .hmCd span>small{font-size:10px!important;margin-top:2px}#vHome #hmHero .hmCdS{font-size:11px!important;margin-top:2px;color:#e6c46e!important}
+#vHome #hmHero .nhDome{align-self:end!important;margin-bottom:0!important}
+#vHome #hmHero .nhKaaba{align-self:end!important;margin-bottom:52px!important}
+#vHome #hmHero .nhCl{bottom:-6px}
+@media (max-width:360px){#vHome #hmHero .hmCd span>i{font-size:24px}#vHome #hmHero .hmCd span{min-width:34px}}
 </style>
 </head>
 <body>
@@ -2112,7 +2124,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=112;
+const APP_VER=113;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2852,10 +2864,12 @@ function prWin(now){const sec=now.getHours()*3600+now.getMinutes()*60+now.getSec
  const lf=Math.max(0,Math.round(r.end*60-sec));r.h=Math.floor(lf/3600);r.m=Math.floor(lf%3600/60);r.s=lf%60;r.fr=Math.min(1,Math.max(0,(m-r.start)/(r.end-r.start)));
  r.done=!!(r.k&&((day(todayKey()).ib)||{})[r.k]);if(r.done){r.st="ok";r.msg="✓ الحمدللہ، ادا ہو گئی"}
  r.range=r.k?`${fmtT(((r.start%1440)+1440)%1440)} سے ${fmtT(r.end%1440)} تک`:`ظہر ${fmtT(r.end)} پر`;return r}
-function hmCd(){const el=$("hmPr");if(!el||$("vHome").hidden)return;const w=prWin(new Date()),z=n=>String(n).padStart(2,"0");
+function hmNext(now){const m=now.getHours()*60+now.getMinutes()+now.getSeconds()/60,pt=prayTimes(now),L=[["فجر",pt.fajr],["ظہر",pt.zuhr],["عصر",pt.asr],["مغرب",pt.maghrib],["عشاء",pt.isha],["فجر",pt.fajr+1440]];return L.find(x=>x[1]>m)}
+function hmCd(){const el=$("hmPr");if(!el||$("vHome").hidden)return;const now=new Date(),nx=hmNext(now),z=n=>String(n).padStart(2,"0");
  if(!el.dataset.cd){el.dataset.cd=1;el.innerHTML=`<span class="hmCdT" id="hmCdT"></span><span class="hmCd"><span><i id="hmCdH"></i><small>گھنٹے</small></span><em>:</em><span><i id="hmCdM"></i><small>منٹ</small></span><em>:</em><span><i id="hmCdS"></i><small>سیکنڈ</small></span></span><span class="hmCdS" id="hmCdSub"></span>`}
- if($("hmCdT").innerHTML!==w.head)$("hmCdT").innerHTML=w.head;$("hmCdH").textContent=z(w.h);$("hmCdM").textContent=z(w.m);$("hmCdS").textContent=z(w.s);
- const sub=w.range+" · "+w.msg;if($("hmCdSub").textContent!==sub)$("hmCdSub").textContent=sub;el.classList.toggle("late",w.st==="late");el.classList.toggle("mkr",w.st==="mkr")}
+ const sec=now.getHours()*3600+now.getMinutes()*60+now.getSeconds(),lf=Math.max(0,Math.round(nx[1]*60-sec)),head=`<b>${nx[0]}</b> کا وقت شروع ہونے میں`;
+ if($("hmCdT").innerHTML!==head)$("hmCdT").innerHTML=head;$("hmCdH").textContent=z(Math.floor(lf/3600));$("hmCdM").textContent=z(Math.floor(lf%3600/60));$("hmCdS").textContent=z(lf%60);
+ const sub=`${nx[0]} ${fmtT(nx[1]%1440)} پر`;if($("hmCdSub").textContent!==sub)$("hmCdSub").textContent=sub}
 setInterval(()=>{try{hmCd()}catch(e){}try{prCard();rmTick()}catch(e){}},1000);
 function btWrap(b){if(b.childNodes.length===1&&b.firstChild.className==="btT")return;if(!b.textContent.trim())return;const sp=document.createElement("span");sp.className="btT";while(b.firstChild)sp.appendChild(b.firstChild);b.appendChild(sp)}
 document.querySelectorAll(".btn").forEach(btWrap);
