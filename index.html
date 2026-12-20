@@ -906,6 +906,33 @@ body.onHome{background-image:radial-gradient(130% 55% at 50% -12%,#18264f 0%,rgb
 .asU{font-size:18px;color:var(--ink);opacity:.92}
 .asB{display:flex;gap:6px;justify-content:center;margin-top:8px}.asB i{width:6px;height:6px;border-radius:50%;background:#e6c46e;opacity:.4;animation:asDot 2.4s ease-in-out infinite}.asB i:nth-child(2){animation-delay:.4s}.asB i:nth-child(3){animation-delay:.8s}
 @keyframes asDot{50%{opacity:1;transform:scale(1.5)}}
+
+/* v111: light hero like a prayer app header - Makkah in front, Madina behind, big Urdu countdown for the running prayer */
+#vHome #hmHero.nh{background:radial-gradient(90% 70% at 20% 100%,rgba(230,196,110,.28),transparent 60%),radial-gradient(70% 60% at 85% 10%,#fff,transparent 70%),linear-gradient(180deg,#ffffff 0%,#f7f2e6 62%,#efe5cc 100%)!important;border:0!important;box-shadow:0 10px 30px rgba(0,0,0,.35)!important;color:#1d1a14;grid-template-columns:44% 1fr!important;padding:14px 14px 12px!important}
+#vHome #hmHero .spk,#vHome #hmHero .nhGlow,#vHome #hmHero .nhShoot,#vHome #hmHero .nhMoon{display:none!important}
+#vHome #hmHero .nhDome{grid-column:1!important;grid-row:1!important;width:70%!important;max-width:130px!important;justify-self:start!important;align-self:end!important;margin:0!important;margin-inline-start:-14px!important;margin-bottom:92px!important;opacity:.95;filter:drop-shadow(0 6px 14px rgba(20,90,50,.25))!important;animation:archIn 1s ease-out both!important;z-index:0}
+#vHome #hmHero .nhKaaba{grid-column:1;grid-row:1;width:100%;max-width:190px;justify-self:end;align-self:end;margin:0 0 -4px 0;position:relative;z-index:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));animation:archIn .9s .1s ease-out both}
+#vHome #hmHero .nhTx{color:#1d1a14;z-index:2}
+#vHome #hmHero #hmHi.drFade{color:#8a5a12!important;text-shadow:none!important}
+#vHome #hmHero #hmDate{background:rgba(255,255,255,.75)!important;border-color:rgba(160,120,40,.35)!important;color:#3d3220!important}
+#vHome #hmHero #hmPr{background:none!important;border:0!important;padding:0!important;margin-top:10px!important;max-width:none!important;animation:none!important;color:#1d1a14}
+.hmCdT{display:block;font-size:14px;line-height:1.7;color:#3d3220}.hmCdT b{display:inline!important;font-size:16px!important;color:#1f8a52!important;font-weight:700}
+.hmCd{display:flex;direction:ltr;justify-content:center;align-items:flex-start;gap:2px;margin-top:2px}
+.hmCd span{display:flex;flex-direction:column;align-items:center;min-width:52px}
+.hmCd span>i{font:700 40px/1 "Almarai",system-ui;font-style:normal;color:#141210;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.hmCd span>small{display:block!important;font-size:11.5px!important;color:#6b5e45!important;margin-top:4px;direction:rtl}
+.hmCd em{font:700 26px/1.2 "Almarai",system-ui;font-style:normal;color:#9a8a68;padding-top:4px}
+.hmCdS{display:block!important;font-size:11.5px!important;color:#6b5e45!important;margin-top:4px}
+#vHome #hmHero .nhTimes{display:none!important}
+@media (max-width:360px){.hmCd span{min-width:44px}.hmCd span>i{font-size:33px}}
+
+.prBox{flex:none;width:150px;box-sizing:border-box;border-radius:18px;padding:10px 6px 10px;text-align:center;background:linear-gradient(160deg,#fffdf6,#f1e6c8);color:#1d1a14;box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 0 0 1px rgba(201,154,60,.55)}
+.prBox small{display:block;font-size:11.5px;color:#6b5e45;line-height:1.5}.prBox>b{display:block;font-size:22px;color:#1f8a52;line-height:1.4;font-weight:700;order:-1}
+.prBox{display:flex;flex-direction:column}
+.prBx{display:flex;direction:ltr;justify-content:center;align-items:flex-start;margin-top:4px}
+.prBx span{display:flex;flex-direction:column;align-items:center;min-width:36px}.prBx i{font:700 27px/1 "Almarai",system-ui;font-style:normal;color:#141210;font-variant-numeric:tabular-nums}
+.prBx small{font-size:9.5px!important;margin-top:3px;direction:rtl}.prBx em{font:700 18px/1.3 "Almarai",system-ui;font-style:normal;color:#9a8a68}
+.prBxBar{display:block;height:5px;border-radius:5px;background:rgba(0,0,0,.08);margin:8px 6px 0;overflow:hidden}.prBxBar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#3ccf8e,#c99a3c);transition:width 1s linear}
 </style>
 </head>
 <body>
@@ -969,7 +996,7 @@ body.onHome{background-image:radial-gradient(130% 55% at 50% -12%,#18264f 0%,rgb
 <div class="seg" id="hSeg" hidden><button data-v="today">آج کا پلان</button><button data-v="health">صحت</button><button data-v="ex">ورزش</button><button data-v="avoid">پرہیز</button></div>
 <div class="drd" id="drdBar"><span class="dt" id="drdT"></span><button type="button" id="drdGo">پڑھیں</button></div>
 <section id="vHome" hidden>
-  <div class="nh" id="hmHero"><span class="nhGlow" aria-hidden="true"></span><span class="nhRays" aria-hidden="true"></span><span class="nhShoot" aria-hidden="true"></span><span class="spk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="nhMoon" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 4a16 16 0 1 0 10 28A13 13 0 1 1 26 4z" fill="#e6c46e"/></svg><img class="nhDome" src="img/dome.webp" alt="" aria-hidden="true">
+  <div class="nh" id="hmHero"><span class="nhGlow" aria-hidden="true"></span><span class="nhRays" aria-hidden="true"></span><span class="nhShoot" aria-hidden="true"></span><span class="spk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="nhMoon" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 4a16 16 0 1 0 10 28A13 13 0 1 1 26 4z" fill="#e6c46e"/></svg><img class="nhDome" src="img/dome.webp" alt="" aria-hidden="true"><img class="nhKaaba" src="img/kaaba.svg" alt="" aria-hidden="true">
     <div class="nhTx"><small id="hmSal">السلام علیکم</small><b id="hmHi"></b><div class="hDate" id="hmDate"></div>
     <button type="button" class="nhPr" id="hmPr"></button></div>
     <div class="nhTimes" id="hmTimes"></div>
@@ -2704,7 +2731,7 @@ function homeLive(){
   let nx=P5.find(p=>pt[p[0]]>mins),tm=nx?pt[nx[0]]:pt.fajr+1440;if(!nx)nx=P5[0];
   const left=tm-mins,lh=Math.floor(left/60),lm=left%60;
   {const cw=mins>=pt.fajr&&mins<pt.sunrise?["فجر",pt.sunrise,"طلوعِ آفتاب"]:mins>=pt.zuhr&&mins<pt.asr?["ظہر",pt.asr,"عصر"]:mins>=pt.asr&&mins<pt.maghrib?["عصر",pt.maghrib,"مغرب"]:mins>=pt.maghrib&&mins<pt.isha?["مغرب",pt.isha,"عشاء"]:(mins>=pt.isha||mins<pt.fajr)?["عشاء",pt.fajr,"فجر"]:null;
-  $("hmPr").innerHTML=cw?`<b>${cw[0]} کا وقت</b> ہے<small>${fmtT(cw[1])} تک (پھر ${cw[2]})</small>`:`<b>اشراق و چاشت</b> کا وقت ہے<small>ظہر ${fmtT(pt.zuhr)} پر</small>`}
+  void cw;try{hmCd()}catch(e){}}
   prCard();$("hmTimes").innerHTML=P5.map(p=>`<span class="${p===nx?"on":""}" data-pp="${p[0]}"><i>${p[1]}</i>${fmtT(pt[p[0]])}</span>`).join("");
   // rings
   const nN=IB.ibN.filter(t=>ib[t[0]]).length,qa=[].concat(IB.ibT,IB.ibW),nQ=qa.filter(t=>ib[t[0]]).length,sc=score(d);
@@ -2732,13 +2759,25 @@ function prCard(){const el=$("prC");if(!el||$("vHome").hidden)return;const now=n
  const cur=(()=>{if(mins>=pt.fajr&&mins<pt.sunrise)return "fajr";if(mins>=pt.zuhr&&mins<pt.asr)return "zuhr";if(mins>=pt.asr&&mins<pt.maghrib-15)return "asr";if(mins>=pt.maghrib&&mins<pt.isha)return "maghrib";if(mins>=pt.isha||mins<pt.fajr-1)return "isha";return ""})();
  const left=Math.max(0,Math.round(tNx*60-sec)),hh=Math.floor(left/3600),mm=Math.floor(left%3600/60),ss=left%60,z=n=>String(n).padStart(2,"0");
  const frac=Math.min(1,Math.max(0,(mins-prev[2])/(tNx-prev[2]))),C=2*Math.PI*56;
- if(!el.dataset.ok){el.dataset.ok=1;el.innerHTML=`<div class="prTop"><div class="prRing"><svg viewBox="0 0 132 132"><defs><linearGradient id="prG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ccf8e"/><stop offset="1" stop-color="#e6c46e"/></linearGradient></defs><circle class="bg" cx="66" cy="66" r="56" fill="none" stroke-width="10"/><circle class="fg" id="prFg" cx="66" cy="66" r="56" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}"/></svg><div class="prMid"><small id="prL1"></small><b id="prL2"></b><span class="prCd" id="prCd"></span><small>باقی</small></div></div><div class="prInfo"><h3>🕌 نماز کے اوقات</h3><div class="prNow" id="prNow"></div><div class="prBar"><i id="prBar"></i></div><div class="prLoc" id="prLoc"></div></div></div><div class="prList" id="prList"></div>`}
- $("prFg").style.strokeDashoffset=(C*(1-frac)).toFixed(1);$("prL1").textContent="اگلی نماز";$("prL2").textContent=nx[1];$("prCd").textContent=`${hh}:${z(mm)}:${z(ss)}`;$("prBar").style.width=(frac*100).toFixed(1)+"%";
+ if(!el.dataset.ok){el.dataset.ok=1;el.innerHTML=`<div class="prTop"><div class="prBox"><small id="prL1"></small><b id="prL2"></b><div class="prBx" id="prCd"></div><span class="prBxBar"><i id="prFgB"></i></span></div><div class="prInfo"><h3>🕌 نماز کے اوقات</h3><div class="prNow" id="prNow"></div><div class="prBar"><i id="prBar"></i></div><div class="prLoc" id="prLoc"></div></div></div><div class="prList" id="prList"></div>`}
+ {const W=[["fajr",pt.fajr,pt.sunrise],["zuhr",pt.zuhr,pt.asr],["asr",pt.asr,pt.maghrib],["maghrib",pt.maghrib,pt.isha],["isha",pt.isha,pt.fajr+1440],["isha",pt.isha-1440,pt.fajr]].find(w=>mins>=w[1]&&mins<w[2]),nm=k=>(P.find(p=>p[0]===k)||[,""])[1];
+  let L1,L2,end,st;if(W){L1="کا وقت باقی";L2=nm(W[0]);st=W[1];end=W[2]}else{L1="شروع ہونے میں";L2=nx[1];st=pt.sunrise;end=tNx}
+  const lf=Math.max(0,Math.round(end*60-sec)),h2=Math.floor(lf/3600),m2=Math.floor(lf%3600/60),s2=lf%60,fr=Math.min(1,Math.max(0,(mins-st)/(end-st)));
+  $("prL2").textContent=L2;$("prL1").textContent=L1;if(!$("prCd").firstChild)$("prCd").innerHTML='<span><i></i><small>گھنٹے</small></span><em>:</em><span><i></i><small>منٹ</small></span><em>:</em><span><i></i><small>سیکنڈ</small></span>';
+  const I=$("prCd").querySelectorAll("i");I[0].textContent=z(h2);I[1].textContent=z(m2);I[2].textContent=z(s2);$("prFgB").style.width=(fr*100).toFixed(1)+"%"}
+ $("prBar").style.width=(frac*100).toFixed(1)+"%";
  const cn=P5.find(p=>p[0]===cur);$("prNow").innerHTML=(cn?`<b>${cn[1]}</b> کا وقت ہے${ib[cur]?" ✓ ادا ہو گئی":""}<br>`:`کسی نماز کا وقت نہیں (مکروہ / درمیانی وقت)<br>`)+`<b>${nx[1]}</b> ${fmtT(tNx%1440)} پر، ${hh?num(hh)+" گھنٹے ":""}${num(mm)} منٹ بعد`;
  try{const L=myLoc();$("prLoc").textContent="📍 "+(L.name||L.city||"آپ کا مقام")+(S.settings.loc&&S.settings.loc.lat?" (لوکیشن سے) ↻":" · لوکیشن لگائیں ↻")}catch(e){$("prLoc").textContent=""}
  const key=cur+nx[0]+P5.map(p=>ib[p[0]]?1:0).join("")+Math.floor(mins);if($("prList").dataset.k!==key){$("prList").dataset.k=key;
   $("prList").innerHTML=P.map(p=>{const t=pt[p[0]],c=[p[0]===nx[0]?"nx":"",p[0]===cur?"cur":"",t<mins&&p[0]!==cur&&ni>=0?"past":"",ib[p[0]]?"ok":""].join(" ");return `<div class="${c}" data-pp="${p[0]}"><svg viewBox="0 0 24 24">${PIC[p[0]]}</svg>${p[1]}<b>${fmtT(t)}</b></div>`}).join("")}}
-setInterval(()=>{try{prCard();rmTick()}catch(e){}},1000);
+function hmCd(){const el=$("hmPr");if(!el||$("vHome").hidden)return;const now=new Date(),sec=now.getHours()*3600+now.getMinutes()*60+now.getSeconds(),m=sec/60,pt=prayTimes(now);
+ let t,end,nxt;if(m>=pt.fajr&&m<pt.sunrise){t="فجر";end=pt.sunrise;nxt="طلوعِ آفتاب"}else if(m>=pt.zuhr&&m<pt.asr){t="ظہر";end=pt.asr;nxt="عصر"}else if(m>=pt.asr&&m<pt.maghrib){t="عصر";end=pt.maghrib;nxt="مغرب"}else if(m>=pt.maghrib&&m<pt.isha){t="مغرب";end=pt.isha;nxt="عشاء"}else if(m>=pt.isha){t="عشاء";end=pt.fajr+1440;nxt="فجر"}else if(m<pt.fajr){t="عشاء";end=pt.fajr;nxt="فجر"}
+ const z=n=>String(n).padStart(2,"0");let head,sub;
+ if(t){head=`<b>${t}</b> کا وقت باقی`;sub=`${fmtT(end%1440)} تک، پھر ${nxt}`}else{end=pt.zuhr;head=`<b>ظہر</b> شروع ہونے میں`;sub=`ظہر ${fmtT(pt.zuhr)} پر · ابھی اشراق و چاشت`}
+ const left=Math.max(0,Math.round(end*60-sec)),hh=Math.floor(left/3600),mm=Math.floor(left%3600/60),ss=left%60;
+ if(!el.dataset.cd){el.dataset.cd=1;el.innerHTML=`<span class="hmCdT" id="hmCdT"></span><span class="hmCd"><span><i id="hmCdH"></i><small>گھنٹے</small></span><em>:</em><span><i id="hmCdM"></i><small>منٹ</small></span><em>:</em><span><i id="hmCdS"></i><small>سیکنڈ</small></span></span><span class="hmCdS" id="hmCdSub"></span>`}
+ if($("hmCdT").innerHTML!==head)$("hmCdT").innerHTML=head;$("hmCdH").textContent=z(hh);$("hmCdM").textContent=z(mm);$("hmCdS").textContent=z(ss);if($("hmCdSub").textContent!==sub)$("hmCdSub").textContent=sub}
+setInterval(()=>{try{hmCd()}catch(e){}try{prCard();rmTick()}catch(e){}},1000);
 function btWrap(b){if(b.childNodes.length===1&&b.firstChild.className==="btT")return;if(!b.textContent.trim())return;const sp=document.createElement("span");sp.className="btT";while(b.firstChild)sp.appendChild(b.firstChild);b.appendChild(sp)}
 document.querySelectorAll(".btn").forEach(btWrap);
 new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(t.nodeType===1&&t.classList.contains("btn")){btWrap(t);continue}for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.classList.contains("btn"))btWrap(n);else if(n.firstElementChild)n.querySelectorAll(".btn").forEach(btWrap)}}}).observe(document.body,{childList:true,subtree:true});
