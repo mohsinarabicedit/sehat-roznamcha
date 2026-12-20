@@ -998,10 +998,11 @@ html[dir=ltr] #vHome #hmHero .nhKaaba{margin:0 -14px 46px 0}
 .msJzA{font-family:"Arabic Naskh",serif;font-size:26px;line-height:1.45;color:#14110a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .msJz select{position:absolute!important;inset:0;width:100%;height:100%;opacity:0!important;cursor:pointer}
 .msNav>.btn{min-width:64px!important;font-size:15px!important}
+#spl{background:#0a0f1d!important;padding:0!important;justify-content:center!important}#spl::after{display:none}#spl img.spFull{width:100%!important;max-width:none!important;height:100%!important;object-fit:cover!important;object-position:center 40%;margin:0!important;filter:none!important;animation:none!important}
 </style>
 </head>
 <body>
-<div id="spl" aria-hidden="true"><div class="spTx"><div class="spT brand">مشکوٰۃِ حیات</div><div class="spS">عبادت کا روزنامچہ</div><div class="spQ">سن لو! اللہ کے ذکر ہی سے دلوں کو اطمینان ملتا ہے۔</div></div><img src="img/dome.webp" alt=""><div class="mkBy"><img src="img/mishkat-logo.webp" alt="Mishkat"></div></div>
+<div id="spl" aria-hidden="true"><img class="spFull" src="img/launch.webp" alt=""></div>
 <div id="lock" class="wl">
   <form class="lk" id="lkForm" autocomplete="off">
     <div class="lng" data-notr><button type="button" data-lang="ur" lang="ur">اردو</button><button type="button" data-lang="en" lang="en">English</button></div>
@@ -2111,7 +2112,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=111;
+const APP_VER=112;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
