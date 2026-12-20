@@ -12,8 +12,16 @@ function init(db){return ready||(ready=db.batch([
   db.prepare("CREATE TABLE IF NOT EXISTS sessions(th TEXT PRIMARY KEY,uid INTEGER NOT NULL,created INTEGER NOT NULL)"),
   db.prepare("CREATE TABLE IF NOT EXISTS msgs(id INTEGER PRIMARY KEY AUTOINCREMENT,uid INTEGER NOT NULL,adm INTEGER NOT NULL,kind TEXT NOT NULL,body TEXT,mime TEXT,seen INTEGER NOT NULL DEFAULT 0,created INTEGER NOT NULL)"),
   db.prepare("CREATE INDEX IF NOT EXISTS ix_msgs ON msgs(uid,id)")]).then(()=>db.prepare("ALTER TABLE users ADD COLUMN gid TEXT").run().catch(()=>{})).catch(e=>{ready=null;throw e}))}
-// WhatsApp alert to the owner through CallMeBot. Set WA_PHONE (e.g. +923001234567) and WA_KEY in Cloudflare Pages > Settings > Variables; without them nothing is sent.
-function notify(env,wu,text){try{if(!env.WA_PHONE||!env.WA_KEY)return;const p=fetch("https://api.callmebot.com/whatsapp.php?phone="+encodeURIComponent(env.WA_PHONE)+"&apikey="+encodeURIComponent(env.WA_KEY)+"&text="+encodeURIComponent(text)).catch(()=>{});if(wu)wu(p)}catch(e){}}
+// Instant alert to the owner when someone writes for istikhara. Any channel whose variables are set in
+// Cloudflare Pages > Settings > Variables and Secrets is used (several can be on together):
+//  WhatsApp via CallMeBot (free):   WA_PHONE (+923001234567), WA_KEY
+//  WhatsApp via TextMeBot (paid):   WA_PHONE, TMB_KEY
+//  Telegram bot (free, instant):    TG_TOKEN, TG_CHAT
+function notify(env,wu,text){try{const e=encodeURIComponent,P=[];
+ if(env.WA_PHONE&&env.WA_KEY)P.push(fetch("https://api.callmebot.com/whatsapp.php?phone="+e(env.WA_PHONE)+"&apikey="+e(env.WA_KEY)+"&text="+e(text)));
+ if(env.WA_PHONE&&env.TMB_KEY)P.push(fetch("https://api.textmebot.com/send.php?recipient="+e(env.WA_PHONE)+"&apikey="+e(env.TMB_KEY)+"&text="+e(text)));
+ if(env.TG_TOKEN&&env.TG_CHAT)P.push(fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chat_id:env.TG_CHAT,text})}));
+ const p=Promise.allSettled(P);if(wu)wu(p)}catch(e){}}
 export async function onRequest({request,env,waitUntil}){
   try{
     if(!env.DB)return J({err:"DB binding missing"},500);

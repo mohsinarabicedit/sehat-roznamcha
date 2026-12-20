@@ -991,6 +991,13 @@ html[dir=ltr] #vHome #hmHero .nhKaaba{margin:0 -14px 46px 0}
 #reader .qp{background:radial-gradient(120% 140% at 50% 0%,rgba(201,154,60,.18),#fffdf6 65%)!important;border:1px solid #ddd2b4!important;box-shadow:0 6px 18px rgba(80,60,20,.15)!important;color:#14110a}
 #reader .qp *{color:#3d3220}#reader .qp .qpB,#reader .qp .qpB *{color:#1b1408}
 #reader .qp button:not(.qpB){border-color:#b8913f!important}
+
+.msNav{align-items:stretch!important;gap:8px!important}
+.msJz{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 8px 6px;border-radius:16px;background:linear-gradient(160deg,#fffdf6,#f3e7c4);border:2px solid #b8913f;box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 4px rgba(184,145,63,.45),0 4px 12px rgba(80,60,20,.18);cursor:pointer}
+.msJzT{font-family:"Noori","Noto Nastaliq Urdu",serif;font-size:15px;line-height:1.7;color:#1a7a49;font-weight:700}.msJzT i{font-style:normal;font-size:11px;color:#8a5a12}
+.msJzA{font-family:"Arabic Naskh",serif;font-size:26px;line-height:1.45;color:#14110a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.msJz select{position:absolute!important;inset:0;width:100%;height:100%;opacity:0!important;cursor:pointer}
+.msNav>.btn{min-width:64px!important;font-size:15px!important}
 </style>
 </head>
 <body>
@@ -2397,7 +2404,7 @@ async function msShow(L,pg){const body=$("rdBody");$("rdTitle").textContent=L+" 
  const qa=r=>QBm.has(r)?` data-q="${QRL[QBm.get(r)]}"`:"";
  const line=r=>{if(r==="b")return `<div class="msL msB"><span>${bis}</span></div>`;if(r&&r.h)return `<div class="msL msH"${qa(r)}><span>سُوۡرَةُ ${esc(q.n[r.h-1])}</span></div>`;if(!r||!r.length)return `<div class="msL"></div>`;
    return `<div class="msL"${qa(r)}>${r.map(w=>w[0]==="|"?`<span class="msE">${esc(w.slice(1))}</span>`:`<span>${esc(w)}</span>`).join("")}</div>`};
- body.innerHTML=`<div class="msNav"><button class="btn" id="msNx">→ اگلا</button><select id="msSur" aria-label="پارہ">${PARO.map((n,i)=>`<option value="${i+1}"${i+1===msJz(ix,pg)?" selected":""}>${n} پارہ · ${PARN[i]}</option>`).join("")}</select><button class="btn" id="msPv">پچھلا ←</button></div>
+ body.innerHTML=`<div class="msNav"><button class="btn" id="msNx">→ اگلا</button><label class="msJz"><span class="msJzT">${PARO[msJz(ix,pg)-1]} پارہ <i>▾</i></span><span class="msJzA" lang="ar">${PARN[msJz(ix,pg)-1]}</span><select id="msSur" aria-label="پارہ">${PARO.map((n,i)=>`<option value="${i+1}"${i+1===msJz(ix,pg)?" selected":""}>${n} پارہ · ${PARN[i]}</option>`).join("")}</select></label><button class="btn" id="msPv">پچھلا ←</button></div>
  <div class="msPg msL${L}${rows.filter(r=>Array.isArray(r)&&!r.length).length>4?" msSp":""}" id="msPg">${(rows.filter(r=>Array.isArray(r)&&!r.length).length>4?rows.filter(r=>!(Array.isArray(r)&&!r.length)):rows).map(line).join("")}</div><div class="msFt">${PARO[msJz(ix,pg)-1]} پارہ · صفحہ ${pg} / ${ix.n} · سورۃ ${esc(q.n[sn-1])}<input type="number" id="msGo" min="1" max="${ix.n}" placeholder="صفحہ نمبر" inputmode="numeric"></div>`;
  const go=p=>{msShow(L,p);body.scrollTop=0};
  $("msNx").onclick=()=>go(pg+1);$("msPv").onclick=()=>go(pg-1);$("msSur").onchange=e=>go(ix.j[+e.target.value-1]);$("msGo").onchange=e=>go(+e.target.value);
