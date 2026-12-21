@@ -566,7 +566,8 @@ html[dir=rtl] .qpB:not(.on) svg{margin:0 0 0 4px}
 .askMic.on{background:#e0484d;border-color:#e0484d;color:#fff;animation:askPulse 1s infinite}
 @keyframes askPulse{0%{box-shadow:0 0 0 0 rgba(224,72,77,.6)}100%{box-shadow:0 0 0 14px rgba(224,72,77,0)}}
 #azBar{position:fixed;top:calc(env(safe-area-inset-top) + 8px);inset-inline:10px;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 14px;border-radius:14px;background:#1d2740;border:1px solid var(--am);box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:15px}
-#azBar[hidden]{display:none}#azX{border:0;border-radius:10px;background:#e0484d;color:#fff;font:inherit;padding:6px 14px;cursor:pointer}
+#azBar[hidden]{display:none}#azBar .azV{border:0;border-radius:10px;background:#2c3a5c;color:#fff;font:inherit;padding:6px 10px;cursor:pointer;min-width:44px}#azBar .azB{display:flex;gap:6px;align-items:center}
+.azVolRow{display:flex;align-items:center;gap:8px;margin-top:8px}.azVolRow span{font-size:14px}.azVolRow input{flex:1;min-width:0}.azVolRow b{min-width:42px;text-align:center}.azVolRow .btn{padding:4px 10px}#azX{border:0;border-radius:10px;background:#e0484d;color:#fff;font:inherit;padding:6px 14px;cursor:pointer}
 /* ===== v61: Kanz ul Iman translation, ayah+translation player, Sirat ul Jinan tafseer, in-app update ===== */
 .qt.withTr .ay{display:block;margin-top:14px}
 .trl{display:block;direction:rtl;text-align:right;font-family:"Noori","Noto Nastaliq Urdu",serif;font-size:calc(var(--qs,27px)*.62);line-height:2.15;color:var(--mut);padding:2px 6px 10px;border-bottom:1px solid var(--ln)}
@@ -946,7 +947,7 @@ html[dir=ltr] #vHome #hmHero .nhKaaba{margin:0 -14px 46px 0}
 .prBox.late{background:linear-gradient(160deg,#fff4ec,#ffd9c4);box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 0 0 2px #e0603c;animation:lateP 1.6s ease-in-out infinite}.prBox.late .prSt,.prBox.late>b{color:#c2410c}
 .prBox.mkr{background:linear-gradient(160deg,#f4f0ff,#ddd3fb);box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 0 0 2px #7c5cd6}.prBox.mkr .prSt{color:#5b3fb8}
 .msPg{overflow:hidden}.msPg.msL15{--msB:calc(min(100vw,560px)/15.5)}.msPg.msL16{--msB:calc(min(100vw,560px)/16.5)}
-.msPg .msL{font-size:var(--msF,var(--msB));transform-origin:right center}.msPg .msL.msC{justify-content:center;gap:.3em}
+.msPg .msL{font-size:var(--msF,var(--msB));transform-origin:right center}.msPg .msL.msC{justify-content:center;gap:.3em}.msPg .msL:not(.msC):not(.msH):not(.msB){justify-content:space-between}
 
 /* v111b: slimmer hero countdown, one-line date; surah text on a 15-line mushaf style page */
 #vHome #hmHero #hmDate{white-space:nowrap;font-size:11.5px!important;padding:3px 10px!important;max-width:100%!important;width:auto!important;display:inline-block!important}
@@ -1058,6 +1059,18 @@ html[dir=ltr] #vHome #hmHero .nhKaaba{margin:0 -14px 46px 0}
 /* v118 speed: cheaper shadows while scrolling */
 .card{box-shadow:0 4px 12px rgba(0,0,0,.32)!important}
 #hmGrid>button{box-shadow:0 3px 8px rgba(0,0,0,.3)!important}
+/* v120: playing ayah in a clear blue that shows on the cream page; Quran tile on home stands out */
+#qtx .ay.cur{background:#fff!important;color:#000;box-shadow:0 0 0 5px #fff,0 0 18px 6px rgba(255,255,255,.95),0 2px 10px 6px rgba(27,20,7,.12)!important;border-radius:6px;position:relative;z-index:1}
+#qfLine{background:#111!important;height:3.5px!important;box-shadow:0 0 0 1.5px #fff,0 1px 4px rgba(0,0,0,.45)!important}#qfDot{background:#111!important;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.5)!important}
+/* v120: Quran text darker and slightly thicker on the cream/white page, for weak eyes */
+#qtx.qt,#qtx .ay,.msPg .msL{color:#000!important;-webkit-text-stroke:.45px currentColor;paint-order:stroke fill}
+.hmGrid button[data-h="quran"]{border:2px solid #e6c46e!important;box-shadow:0 0 0 3px rgba(230,196,110,.28),0 10px 24px rgba(230,196,110,.38)!important;transform:translateY(-3px);position:relative;z-index:1}
+.hmGrid button[data-h="quran"] .ht b{color:#ffd96a!important;font-weight:800!important;font-size:1.12em!important;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.hmGrid button[data-h="quran"]{border-width:3px!important;outline:1px solid rgba(255,217,106,.55);outline-offset:2px}.hmGrid button[data-h="quran"] .hp img{filter:brightness(1.35) saturate(1.15)!important}
+.hmGrid button[data-h="quran"] .ht{background:linear-gradient(0deg,rgba(90,60,6,.92),rgba(90,60,6,.55) 70%,transparent)!important}
+.hmGrid button[data-h="quran"] .ht{background:linear-gradient(180deg,#f6d77f,#d4a23c)!important}.hmGrid button[data-h="quran"] .ht b{color:#2a1a00!important;text-shadow:0 1px 0 rgba(255,255,255,.35)!important}
+.hmGrid button[data-h="quran"]::after{content:"";position:absolute;inset:-5px;border-radius:inherit;box-shadow:0 0 18px 4px rgba(255,210,90,.75);opacity:.35;pointer-events:none;animation:qGlow 2.4s ease-in-out infinite;will-change:opacity}
+@keyframes qGlow{50%{opacity:1}}@media (prefers-reduced-motion:reduce){.hmGrid button[data-h="quran"]::after{animation:none;opacity:.7}}
 </style>
 </head>
 <body>
@@ -1401,6 +1414,7 @@ html[dir=ltr] #vHome #hmHero .nhKaaba{margin:0 -14px 46px 0}
     <div class="foot" style="text-align:start;margin-top:4px">کن نمازوں کے ختم ہونے پر بتایا جائے:</div>
     <div class="prChips" id="peList"></div>
     <div class="foot" style="text-align:start;margin-top:10px">اذان کی آواز: <b id="azName"></b></div>
+    <div class="azVolRow"><span>اذان کتنی تیز ہو</span><button type="button" class="btn" id="azVm" aria-label="آواز کم">🔉</button><input type="range" id="azVol" min="10" max="100" step="10" aria-label="اذان کی آواز"><button type="button" class="btn" id="azVp" aria-label="آواز زیادہ">🔊</button><b id="azVt"></b></div>
     <div class="rdBar" style="margin-top:6px"><label class="btn" style="cursor:pointer">اذان کی فائل چنیں<input type="file" id="azFile" accept="audio/*" hidden></label><button class="btn" id="azTest">▶ سنیں</button><button class="btn" id="azStop">■ روکیں</button><button class="btn" id="azDel" hidden>فائل ہٹائیں</button></div>
     <div class="rdBar"><button class="btn pri" id="azIcs" style="width:100%">⤓ اگلے 3 مہینوں کے نماز الارم (کیلنڈر فائل)</button></div>
     <div class="foot" style="text-align:start">اذان تب بجتی ہے جب ایپ کھلی ہو یا پیچھے چل رہی ہو۔ ایپ مکمل بند ہو تب بھی موبائل بجے، اس کے لیے اوپر والی کیلنڈر فائل ایک بار کھول کر موبائل کے کیلنڈر میں ڈال دیں (آپ کے شہر کے اوقات کے ساتھ)، اور 3 مہینے بعد دوبارہ ڈالیں۔</div>
@@ -1954,13 +1968,17 @@ $("hmDate").onclick=()=>{navH("cal");show("cal")};
 const P5N=[["fajr","فجر"],["zuhr","ظہر"],["asr","عصر"],["maghrib","مغرب"],["isha","عشاء"]];
 const peSet=()=>S.settings.peList||["fajr","zuhr","asr","maghrib"];
 let azAudio=null;
+/* v120: azan loudness, set in the app; also sent to the Android app, which plays the azan itself when the app is closed */
+const azV=()=>{const v=+S.settings.azVol;return v>=10&&v<=100?v:70};
+function azVolSet(v){v=Math.max(10,Math.min(100,Math.round(v/10)*10));S.settings.azVol=v;persist();if(azAudio)azAudio.volume=v/100;try{if(window.MkNative&&MkNative.azVol)MkNative.azVol(v)}catch(e){}
+  const r=$("azVol");if(r){r.value=v;$("azVt").textContent=v+"%"}const t=$("azBv");if(t)t.textContent=v+"%"}
 function azStop(){try{if(azAudio){azAudio.pause();azAudio=null}}catch(e){}stopVoice();const b=$("azBar");if(b)b.hidden=true}
-function azShow(a){let b=$("azBar");if(!b){b=document.createElement("div");b.id="azBar";b.innerHTML='<span>🕌 اذان چل رہی ہے</span><button type="button" id="azX">■ اذان بند کریں</button>';document.body.appendChild(b);$("azX").onclick=azStop}b.hidden=false;
+function azShow(a){let b=$("azBar");if(!b){b=document.createElement("div");b.id="azBar";b.innerHTML='<span>🕌 اذان</span><span class="azB"><button type="button" class="azV" id="azBm" aria-label="آواز کم">🔉 کم</button><b id="azBv"></b><button type="button" class="azV" id="azBp" aria-label="آواز زیادہ">🔊</button></span><button type="button" id="azX">■ بند</button>';document.body.appendChild(b);$("azX").onclick=azStop;$("azBm").onclick=()=>azVolSet(azV()-20);$("azBp").onclick=()=>azVolSet(azV()+10)}b.hidden=false;$("azBv").textContent=azV()+"%";
  a.addEventListener("ended",()=>{b.hidden=true});
  try{if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:"اذان",artist:"مشکوٰۃِ حیات"});navigator.mediaSession.setActionHandler("pause",azStop);navigator.mediaSession.setActionHandler("stop",azStop)}}catch(e){}}
 async function azPlay(name){azStop();unlock();const b=await clipGet("__adhan");
-  if(b){azAudio=new Audio(URL.createObjectURL(b));azAudio.play().then(()=>azShow(azAudio)).catch(()=>chime());return}
-  azAudio=new Audio(name==="فجر"?"audio/azan-fajr.webm":"audio/azan.webm");try{await azAudio.play();azShow(azAudio);return}catch(e){azAudio=null}
+  if(b){azAudio=new Audio(URL.createObjectURL(b));azAudio.volume=azV()/100;azAudio.play().then(()=>azShow(azAudio)).catch(()=>chime());return}
+  azAudio=new Audio(name==="فجر"?"audio/azan-fajr.webm":"audio/azan.webm");azAudio.volume=azV()/100;try{await azAudio.play();azShow(azAudio);return}catch(e){azAudio=null}
   try{const t=actx.currentTime;[[0,587],[.5,784],[1,880],[1.6,784],[2.1,587]].forEach(([d,f])=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.22,t+d+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d+.9);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.95)})}catch(e){}
   setTimeout(()=>speak(name+" کی اذان کا وقت ہو گیا ہے۔ آئیے نماز کی طرف۔"),2600)}
 function endTimes(pt){return {fajr:pt.sunrise,zuhr:pt.asr,asr:pt.maghrib,maghrib:pt.isha}}
@@ -1985,16 +2003,16 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)prSched();e
 setTimeout(prSched,6000);
 setInterval(()=>{try{prCheck()}catch(e){}},20000);
 /* v118: hand the next 30 days of prayer times to the Android app, which plays the azan itself at the exact minute, even if the app is closed */
-function azNative(){try{if(!(window.MkNative&&MkNative.azSched)||!S.settings.setup)return;const on=S.settings.adhan!==false,L=[];if(on){const d0=new Date();for(let i=0;i<30;i++){const d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i,12),pt=prayTimes(d);for(const [id,n] of P5N){const t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,pt[id]).getTime();if(t>Date.now())L.push([t,n,id==="fajr"?1:0])}}}MkNative.azSched(JSON.stringify(L))}catch(e){}}
+function azNative(){try{if(!(window.MkNative&&MkNative.azSched)||!S.settings.setup)return;const on=S.settings.adhan!==false,L=[];if(on){const d0=new Date();for(let i=0;i<30;i++){const d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i,12),pt=prayTimes(d);for(const [id,n] of P5N){const t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,pt[id]).getTime();if(t>Date.now())L.push([t,n,id==="fajr"?1:0])}}}MkNative.azSched(JSON.stringify(L));if(MkNative.azVol)MkNative.azVol(azV())}catch(e){}}
 setTimeout(azNative,3000);setInterval(azNative,3600000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(azNative,2500)});setTimeout(()=>{try{prCheck()}catch(e){}},4000);
 async function azUI(){const on=S.settings.adhan!==false,pe=S.settings.prEnd!==false;$("azOn").textContent=on?"✓ آن":"بند";$("azOn").classList.toggle("pri",on);$("peOn").textContent=pe?"✓ آن":"بند";$("peOn").classList.toggle("pri",pe);
   $("peList").innerHTML=P5N.map(([id,n])=>`<button type="button" data-p="${id}" class="${peSet().includes(id)?"on":""}">${n}</button>`).join("");
-  const b=await clipGet("__adhan");$("azName").textContent=b?(S.settings.azName||"آپ کی چنی ہوئی فائل"):"ایپ کی اذان (فجر میں فجر والی)";$("azDel").hidden=!b;trTree($("vHist"))}
+  const b=await clipGet("__adhan");$("azName").textContent=b?(S.settings.azName||"آپ کی چنی ہوئی فائل"):"ایپ کی اذان (فجر میں فجر والی)";$("azDel").hidden=!b;$("azVol").value=azV();$("azVt").textContent=azV()+"%";trTree($("vHist"))}
 $("azOn").onclick=()=>{S.settings.adhan=S.settings.adhan===false;persist();azUI();try{azNative()}catch(e){}};
 $("peOn").onclick=()=>{S.settings.prEnd=S.settings.prEnd===false;persist();azUI()};
 $("peList").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const L=new Set(peSet());L.has(b.dataset.p)?L.delete(b.dataset.p):L.add(b.dataset.p);S.settings.peList=[...L];persist();azUI()};
 $("azFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;await clipPut("__adhan",f);S.settings.azName=f.name;persist();azUI();azPlay("ظہر")};
-$("azTest").onclick=()=>azPlay("ظہر");$("azStop").onclick=azStop;
+$("azTest").onclick=()=>azPlay("ظہر");$("azVol").oninput=e=>azVolSet(+e.target.value);$("azVm").onclick=()=>azVolSet(azV()-10);$("azVp").onclick=()=>azVolSet(azV()+10);$("azStop").onclick=azStop;
 $("azDel").onclick=async()=>{try{await clipDel("__adhan")}catch(e){}delete S.settings.azName;persist();azUI()};
 $("azIcs").onclick=()=>{const L=[],pad=n=>String(n).padStart(2,"0"),stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
   const dt=(d,m)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m);return x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+"T"+pad(x.getHours())+pad(x.getMinutes())+"00"};
@@ -2174,7 +2192,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=119;
+const APP_VER=120;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2456,7 +2474,7 @@ function msFit(pg){const Ls=[...pg.querySelectorAll(".msL")].filter(l=>!l.classL
  const F=parseFloat(getComputedStyle(Ls[0]).fontSize),A=Ls[0].clientWidth;
  const W=Ls.map(l=>{let w=0;for(const c of l.children)w+=c.getBoundingClientRect().width;return w+(l.children.length-1)*F*.18});
  const srt=W.slice().sort((x,y)=>x-y),med=srt[Math.min(srt.length-1,Math.floor(srt.length*.85))]||srt[0];
- const k=Math.max(.8,Math.min(1.3,A*.97/med)),F2=F*k;pg.style.setProperty("--msF",F2+"px");
+ const mx=srt[srt.length-1],K=pg.classList.contains("msL15")?.725:.75,k=Math.min(K,A/(.88*mx)),F2=F*k;pg.style.setProperty("--msF",F2+"px");
  Ls.forEach((l,i)=>{const w=W[i]*k;if(w>A){const sx=A/w;l.style.width=(A/sx)+"px";l.style.transform=`scaleX(${sx.toFixed(4)})`}
   else if(w<A*.72)l.classList.add("msC")})}
 async function msShow(L,pg){const body=$("rdBody");$("rdTitle").textContent=L+" سطر والا قرآن پاک";$("rdAuto").hidden=true;
