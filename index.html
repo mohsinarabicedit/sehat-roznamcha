@@ -2,6 +2,16 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>/* v121: the app moved from sunnat-e-suls.pages.dev to mishkat-e-hayat.pages.dev; the user's saved data comes along once */
+(function(){var NEW="https://mishkat-e-hayat.pages.dev/";try{
+if(location.hostname==="sunnat-e-suls.pages.dev"){var q=/[?&]mig=1/.test(location.search);
+ if((window.MkNative&&!q)||!navigator.onLine)return;
+ var d={},n=0;if(q||!localStorage.getItem("mk-moved")){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k!=="mk-moved"){d[k]=localStorage.getItem(k);n++}}localStorage.setItem("mk-moved","1")}
+ document.documentElement.style.visibility="hidden";location.replace(NEW+(n?"#mig="+encodeURIComponent(JSON.stringify(d)):""));
+}else if(location.hash.indexOf("#mig=")===0){var o=JSON.parse(decodeURIComponent(location.hash.slice(5)));
+ if(!localStorage.getItem("sehat-v1"))for(var k2 in o)localStorage.setItem(k2,o[k2]);
+ history.replaceState(null,"",location.pathname+location.search)}
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مشکوٰۃِ حیات · Mishkat-e-Hayat</title>
 <meta name="theme-color" content="#0a0f1d">
@@ -2196,7 +2206,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=120;
+const APP_VER=121;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2266,7 +2276,7 @@ const PBG=[[/آسمان|ستار|کہکشاں|برج|سورج اور چاند/,[
  [/بارش|بادل|ہوائیں|ہوا |بجلی|کڑک/,["cloud2","cloud1"]],[/جنت|باغ|پھل|درخت|سبزہ|کھیت/,["jannah1","jannah2","flower1"]],[/نور|روشنی|ہدایت|اندھیر/,["light1","light2","light3"]],
  [/زمین|پہاڑ/,["earth1","earth2","earth3"]],[/صبر|مصیبت|آزما|تنگی|سختی|خوف|غم/,["desert2","desert1","light2"]],[/رسول|نبی|درود/,["madina1","madina2"]],
  [/کعبہ|حرم|حج|قبلہ|مسجد|نماز|سجد/,["kaaba1","kaaba2"]],[/رحمت|بخش|توبہ|معاف|مغفرت/,["light2","gold1","light3"]]];
-const PDEF=["gold1","light3","light2","earth3","jannah1","sky3"],APP_URL="https://sunnat-e-suls.pages.dev/";
+const PDEF=["gold1","light3","light2","earth3","jannah1","sky3"],APP_URL="https://mishkat-e-hayat.pages.dev/";
 const PS={kind:"ay",n:0,a:0,hd:null,nsh:"",bgs:[],i:0,blob:null,txt:""};
 function psBgs(t){const L=[];for(const [r,b] of PBG2)if(r.test(t))L.push(...b);const k=dayIx()%PD2.length;return [...new Set([...L,...PD2.slice(k),...PD2.slice(0,k)])]}
 function psLoad(src){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src})}
