@@ -218,7 +218,7 @@ textarea{min-height:70px;resize:vertical}
 .lk input:focus{outline:none;border-color:#d4af5a;background:rgba(255,255,255,.12)}
 .lk button{font:inherit;font-size:14px;width:100%;min-height:40px;margin-top:6px;border:0;border-radius:10px;background:#d4af5a;color:#3a2405;font-weight:600;cursor:pointer}
 .lk .le{color:#ffc4b5;font-size:12px;min-height:22px}
-@font-face{font-family:"Arabic Naskh";src:url(fonts/AlQalamQuranMajeed.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Arabic Naskh";src:url(fonts/AlQalamQuranMajeed.ttf) format("truetype");font-display:swap}@font-face{font-family:"Aslam";src:url(fonts/Aslam.ttf) format("truetype");font-display:swap}
 .tasks .wzrow{display:flex;gap:8px;padding:6px 0}
 .tasks .wzrow button{border:1px solid var(--ln)!important;border-radius:14px;min-height:64px;padding:8px 12px}
 .tasks .wzrow .wzOpen{flex:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;background:var(--ambg);border-color:var(--am)!important}
@@ -969,6 +969,10 @@ html[dir=ltr] #vHome #hmHero .nhKaaba{margin:0 -14px 46px 0}
 .tlwBtn button{color:#fff!important;font-weight:800!important;text-shadow:0 0 8px rgba(255,255,255,.35)!important}
 .tlwBtn i.tlwHp{background:radial-gradient(circle,rgba(60,207,142,.55),rgba(60,207,142,.15) 70%)!important;box-shadow:0 0 12px rgba(255,255,255,.55),0 0 22px rgba(60,207,142,.6)!important;animation:hpGlow 2s ease-in-out infinite}
 .tlwBtn i.tlwHp svg{width:20px;height:20px;filter:drop-shadow(0 0 4px #fff)}
+/* v120: home Quran recitation button raised, label plain white in Aslam */
+#tlwGo .tlwT{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff;animation:none!important;filter:none!important;font-family:"Aslam","Noori",serif!important;font-weight:400!important;font-size:21px;line-height:1.5;letter-spacing:0;text-shadow:0 1px 0 rgba(0,0,0,.55),0 0 10px rgba(255,255,255,.25)!important}
+#tlwGo{transform:translateY(-2px);box-shadow:0 5px 0 #070c18,0 10px 22px rgba(0,0,0,.5),0 0 18px rgba(255,255,255,.2)!important}#tlwGo:active{transform:translateY(2px);box-shadow:0 1px 0 #070c18,0 4px 10px rgba(0,0,0,.45)!important}
+#tlwGo::after{background:linear-gradient(180deg,#2d4677,#17264a 55%,#101a33)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.35)}
 @keyframes hpGlow{0%,100%{box-shadow:0 0 8px rgba(255,255,255,.4),0 0 16px rgba(60,207,142,.45)}50%{box-shadow:0 0 16px rgba(255,255,255,.9),0 0 30px rgba(60,207,142,.85)}}
 /* v111c: whole Quran section light - cream white, black letters, green buttons with white text */
 #reader{color-scheme:light;--bg:#fbf8ec;--card:#ffffff;--ink:#14110a;--mut:#5d5643;--tl:#1a7a49;--tlbg:#e4f2e9;--am:#8a5a12;--ambg:#f6ecd2;--ln:#ddd2b4;--gr:#1a7a49;--rd:#c2410c;--rdbg:#fde7dc;background:linear-gradient(180deg,#fdfbf2,#f6f1df)!important;color:#14110a}
