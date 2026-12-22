@@ -20,7 +20,7 @@ async function rate(){if(R||rTried&&Date.now()-rTried<6e4)return;rTried=Date.now
 /* a price is filled in by itself only when it is fresh and the sources agree; his own number always wins */
 const fresh=m=>R&&R[m]&&R[m].price&&!R[m].old&&R[m].check!=="differ"?R[m].price:0;
 const price=m=>+Z()[m==="gold"?"gp":"sp"]||fresh(m);
-const SRC={"Business Recorder":"بزنس ریکارڈر","The Nation":"دی نیشن"};
+const SRC={"Business Recorder":"بزنس ریکارڈر","The Nation":"دی نیشن","Dunya News":"دنیا نیوز"};
 function rLine(m,n){const own=+Z()[m==="gold"?"gp":"sp"],r=R&&R[m];if(own)return`<p class="zkS">${n}: <b>آپ کی لکھی ہوئی قیمت</b>${fresh(m)?` <button type="button" class="zkL" data-rs="${m}">آج کی خبر والی قیمت لگائیں (${RS(fresh(m))})</button>`:""}</p>`;
   if(!R)return"";if(!r||!r.sources||!r.sources.length)return`<p class="zkW">${n} کی قیمت ابھی نہیں ملی، خود لکھیں۔</p>`;
   const src=r.sources.map(s=>`${esc(SRC[s.src]||s.src)} (${RS(s.price)})`).join("، ");
