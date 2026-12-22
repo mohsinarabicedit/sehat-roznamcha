@@ -1,0 +1,52 @@
+/* روزے کے مسائل: page, book reader and the small sheet that shows one masla (also used by the zakat calculator). Text only from the two books, always inside the app. */
+(function(){
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),U=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+let BS=null,FR=null,ix=null,wait=null,tm=0,CON=[];
+const get=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+function load(){if(BS&&FR)return Promise.resolve();if(!wait)wait=Promise.all([get("data/rz-bs.json"),get("data/rz-fr.json")]).then(([b,f])=>{BS=b.c;FR=f.f;ix=RZC.index(RZC.docs(BS,FR))}).catch(e=>{wait=null;throw e});return wait}
+const css=`#vRz .rzIn{width:100%;min-height:56px;font-size:18px;border-radius:30px;padding:4px 20px;border:1.5px solid rgba(230,196,110,.55);background:rgba(0,0,0,.25)}#vRz .rzIn:focus{outline:2px solid var(--tl);outline-offset:1px}
+.rzBk{display:block;margin:12px auto 0;background:none;border:0;color:var(--mut);font:inherit;font-size:13.5px;min-height:44px;padding:0 14px;cursor:pointer;text-decoration:underline;text-underline-offset:6px}
+.rzC{border:1px solid rgba(230,196,110,.25);border-radius:16px;background:rgba(255,255,255,.045);padding:12px 14px;margin:12px 0}.rzR{font-size:13px;color:var(--tl);line-height:2;border-bottom:1px solid rgba(230,196,110,.18);padding-bottom:4px;margin-bottom:6px}.rzR small{display:block;color:var(--mut);font-size:12px}
+.rzT{font-size:17px;line-height:2.3;color:var(--ink);margin:6px 0;overflow-wrap:anywhere}#vRz mark{background:rgba(230,196,110,.22);color:inherit;border-radius:4px;padding:0 2px}.rzT.ar{font-family:"Arabic Naskh",serif;font-size:19px;line-height:2.1;color:var(--tl)}.rzT.tr{font-size:15.5px;color:#cfc8b5}.rzT.tr::before{content:"ترجمہ (ناشر): ";color:var(--mut);font-size:12.5px}
+.rzT sup,.rzQ sup{color:var(--mut);font-size:.62em;line-height:0;margin:0 1px}.rzQ{font-size:15.5px;line-height:2.2;color:#cfc8b5;margin:4px 0}.rzL{font-size:13px;color:var(--mut);margin:8px 0 0}.rzB{background:none;border:1px solid rgba(230,196,110,.35);border-radius:20px;color:var(--tl);font:inherit;font-size:13px;min-height:40px;padding:0 14px;margin:6px 0 0;cursor:pointer}
+.rzCut{max-height:15em;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.rzN{border:1px dashed rgba(239,138,114,.6);border-radius:14px;padding:10px 14px;margin:12px 0;font-size:15px;line-height:2.1}
+.rzTo{display:block;width:100%;text-align:start;font:inherit;font-size:15.5px;line-height:1.9;background:none;border:0;border-bottom:1px solid var(--ln);color:var(--ink);padding:9px 4px;min-height:46px;cursor:pointer}.rzTo small{color:var(--mut);font-size:12px;margin-inline-start:6px}.rzM{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);scroll-margin-top:70px}.rzM.on{background:rgba(230,196,110,.09);border-radius:12px;padding:8px 10px}.rzM b{color:var(--tl);font-weight:600;font-size:14px}.rzP{text-align:center;color:var(--mut);font-size:12px;margin:10px 0 2px}
+.rzGo{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;margin:12px 0;border-radius:32px;border:1.5px solid rgba(230,196,110,.7);background:linear-gradient(120deg,#1b3a30,#16213f 60%,#2b2438);color:#fff3cf;font:inherit;font-size:21px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}.rzGo svg{width:28px;height:28px;flex:none}
+#rzSh{position:fixed;inset:0;z-index:46;background:rgba(5,8,16,.85);display:flex;align-items:flex-end;justify-content:center}#rzSh[hidden]{display:none}#rzSh .sh{width:min(620px,100%);height:94vh;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--ln);border-radius:20px 20px 0 0}#rzSh .shTop{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln)}#rzSh .shTop b{flex:1;color:var(--tl);font-size:16px;line-height:1.9}#rzSh .shTop button{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--ink);font-size:17px;cursor:pointer}#rzShB{overflow:auto;flex:1;padding:6px 16px 40px}`;
+const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+/* raised numbers of the book */
+const sup=h=>h.replace(/\s*⟨([^⟩]+)⟩\s*/g," <sup>$1</sup> "),mk=t=>sup(RZC.marks(t,CON).map(([m,w])=>m?`<mark>${esc(w)}</mark>`:esc(w)).join(""));
+const frRef=f=>`فتاویٰ رضویہ · جلد ۱۰ · مسئلہ ${U(f.n)} · صفحہ ${U(f.p)}${f.e>f.p?" تا "+U(f.e):""}`;
+const para=(x,m)=>`<p class="rzT${x[0]===1?" ar":x[0]===2?" tr":""}"${x[0]===1?' lang="ar" dir="rtl"':""}>${m&&x[0]!==1?mk(x[1]):sup(esc(x[1]))}</p>`;
+function card(d){
+  if(!d.fr)return`<article class="rzC"><div class="rzR">بہارِ شریعت · جلد ۱ · حصہ ۵ · صفحہ ${U(d.pg)} · مسئلہ ${U(d.n)}<small>${esc(d.c)}</small></div><p class="rzT">${mk(d.t)}</p><button type="button" class="rzB" data-bk="${d.ci}.${d.i}">کتاب میں آگے پیچھے پڑھیں</button></article>`;
+  const f=FR[d.i],L=f.a.reduce((a,x)=>a+x[1].length,0),cut=L>900;
+  return`<article class="rzC"><div class="rzR">${frRef(f)}<small>${esc(f.s)}</small></div><p class="rzL">سوال</p>${f.q.map(x=>`<p class="rzQ">${mk(x[1])}</p>`).join("")}<p class="rzL">جواب</p><div class="${cut?"rzCut":""}">${f.a.map(x=>para(x,1)).join("")}</div>${cut?`<button type="button" class="rzB" data-full>پورا جواب پڑھیں</button>`:""}</article>`}
+const FOOT=`<p class="foot">یہ دونوں کتابوں کی اصل عبارت ہے، اپنی طرف سے کچھ نہیں لکھا گیا۔ اپنی صورتِ حال کا یقینی حکم کسی سنی مفتی صاحب سے پوچھ لیں۔</p>`;
+function run(more){const q=$("rzIn").value.trim(),o=$("rzOut");if(q.length<2){o.innerHTML="";return}
+  load().then(()=>{if($("rzIn").value.trim()!==q)return;const md=RZC.modern(q),r=RZC.search(ix,md?md.near.join(" "):q,24);CON=md?r.concepts:RZC.concepts(q);
+    const H=r.hits,n=more?H.length:md?4:6;let h="";
+    if(md)h+=`<div class="rzN">«${esc(md.word)}» کا نام ان دونوں کتابوں کے روزے کے بیان میں نہیں ملا، اس لیے اس کا حکم یہاں نہیں لکھا جا سکتا۔ یہ مسئلہ مفتی صاحب سے پوچھیں۔${H.length?"<br>نیچے صرف ملتے جلتے پرانے مسائل ہیں، انھیں اس کا جواب نہ سمجھیں۔":""}</div>`;
+    else if(!H.length)h+=`<div class="rzN">اس سوال سے ملتا مسئلہ نہیں ملا۔ دوسرے لفظوں میں لکھ کر دیکھیں، مثلاً «الٹی»، «سفر»، «کفارہ»۔</div>`;
+    else if(r.miss.length)h+=`<div class="rzN">ان کتابوں میں یہ لفظ نہیں ملا: ${r.miss.map(x=>"«"+esc(q.split(/\s+/).find(w=>RZC.key(w)===x)||x)+"»").join("، ")}۔ باقی لفظوں سے یہ مسائل ملے:</div>`;
+    o.innerHTML=h+H.slice(0,n).map(x=>card(x.d)).join("")+(H.length>n?`<button type="button" class="btn" id="rzMore" style="width:100%">مزید مسائل دکھائیں (${U(H.length-n)})</button>`:"")+(H.length?FOOT:"")}).catch(()=>{o.innerHTML=`<div class="rzN">کتاب کا متن نہیں کھل سکا۔ انٹرنیٹ چیک کر کے دوبارہ لکھیں۔</div>`})}
+/* ---- reader ---- */
+function sheet(t,h){$("rzShT").textContent=t;$("rzShB").innerHTML=h;$("rzShB").scrollTop=0;$("rzSh").hidden=false}
+let from="";                                                     // "toc" when the chapter was opened from the list, so ✕ / back returns to it
+function close(){if($("rzSh").hidden)return false;if(from==="toc"&&$("rzSh").dataset.v==="ch"){toc();return true}$("rzSh").hidden=true;from="";return true}
+function toc(){load().then(()=>{from="toc";$("rzSh").dataset.v="toc";let s="";
+  const h=`<p class="rzP">بہارِ شریعت · جلد ۱ · حصہ ۵</p>`+BS.map((c,i)=>c.s==="r"?`<button type="button" class="rzTo" data-ch="${i}">${esc(c.t)}<small>صفحہ ${U(c.p[0][0])}</small></button>`:"").join("")+`<p class="rzP" style="margin-top:18px">فتاویٰ رضویہ · جلد ۱۰ · روزے کا بیان</p>`+FR.map((f,i)=>{const a=f.s!==s?(s=f.s,`<p class="rzP">${esc(f.s)}</p>`):"",q=f.q.map(x=>x[1]).join(" ").replace(/^.*?(?:اس مسئلہ (?:میں|مین)|اس بارہ میں|ان مسئلوں میں)\s*(?:کہ|:)?\s*/,"");return a+`<button type="button" class="rzTo" data-fr="${i}">${esc(q.replace(/⟨[^⟩]*⟩/g,"").slice(0,90))}${q.length>90?"…":""}<small>مسئلہ ${U(f.n)}</small></button>`}).join("");
+  sheet("کتاب پڑھیں",h)}).catch(()=>sheet("کتاب پڑھیں",`<div class="rzN">کتاب کا متن نہیں کھل سکا، انٹرنیٹ چیک کریں۔</div>`))}
+function chapter(ci,at){const c=BS[ci];let pg=0;$("rzSh").dataset.v="ch";
+  sheet(c.t,c.p.map((p,i)=>(p[0]!==pg?(pg=p[0],`<p class="rzP">بہارِ شریعت، جلد ۱، حصہ ۵، صفحہ ${U(pg)}</p>`):"")+`<div class="rzM${i===at?" on":""}" id="rzm${i}">${p[1]?`<b>مسئلہ ${U(p[1])}</b> `:""}<p class="rzT">${esc(p[2])}</p></div>`).join("")+`<div style="display:flex;gap:8px;justify-content:space-between">${ci>0?`<button type="button" class="rzB" data-ch="${ci-1}">پچھلا باب</button>`:"<i></i>"}${ci<BS.length-1?`<button type="button" class="rzB" data-ch="${ci+1}">اگلا باب</button>`:""}</div>`);
+  if(at>=0){const e=$("rzm"+at);if(e)$("rzShB").scrollTop=Math.max(0,e.offsetTop-$("rzShB").offsetTop-30)}}
+function fatwa(i){const f=FR[i];$("rzSh").dataset.v="ch";sheet(frRef(f),`<p class="rzP">${esc(f.s)}</p><p class="rzL">${esc(f.m)}</p>${f.q.map(x=>`<p class="rzQ">${sup(esc(x[1]))}</p>`).join("")}<p class="rzL">جواب</p>${f.a.map(x=>para(x)).join("")}`)}
+/* open one masla by printed page + number (zakat calculator uses it) */
+function openAt(pg,n){load().then(()=>{for(let c=0;c<BS.length;c++){const i=BS[c].p.findIndex(p=>p[0]===pg&&(!n||p[1]===n));if(i>=0){from="";chapter(c,i);return}}}).catch(()=>sheet("کتاب",`<div class="rzN">کتاب کا متن نہیں کھل سکا، انٹرنیٹ چیک کریں۔</div>`))}
+const sh=document.createElement("div");sh.id="rzSh";sh.hidden=true;sh.innerHTML=`<div class="sh" role="dialog" aria-modal="true" aria-labelledby="rzShT"><div class="shTop"><b id="rzShT"></b><button type="button" id="rzShX" aria-label="بند کریں">✕</button></div><div id="rzShB"></div></div>`;document.body.appendChild(sh);
+$("rzShX").onclick=close;sh.onclick=e=>{if(e.target===sh){from="";$("rzSh").hidden=true;return}const c=e.target.closest("[data-ch]"),f=e.target.closest("[data-fr]");if(c)chapter(+c.dataset.ch);else if(f)fatwa(+f.dataset.fr)};
+$("rzIn").oninput=()=>{clearTimeout(tm);tm=setTimeout(run,260)};$("rzIn").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();run();$("rzIn").blur()}};
+$("rzBk").onclick=toc;
+$("rzOut").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="rzMore"){run(1);return}if(b.dataset.bk){const[c,i]=b.dataset.bk.split(".");from="";chapter(+c,+i);return}if("full"in b.dataset){b.previousElementSibling.classList.remove("rzCut");b.remove()}};
+window.rzInit=()=>{load().catch(()=>{})};window.rzBack=close;window.rzOpenAt=openAt;
+})();

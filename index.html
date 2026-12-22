@@ -1163,11 +1163,13 @@ body.rdOn .wrap,body.rdOn .top,body.rdOn .tabs{visibility:hidden!important}body.
   <button data-m="hadith" class="mnI"><i data-ic="hadith"></i>احادیث مبارکہ</button>
   <button data-m="cal" class="mnI"><i data-ic="cal"></i>کیلنڈر <small>اسلامی اور انگریزی تاریخ</small></button>
   <button data-m="ts" class="mnI"><i data-ic="ts"></i>تسبیح <small>سبحان اللہ، استغفار، کلمہ</small></button>
+  <button data-m="rz" class="mnI"><i data-ic="hadith"></i>روزے کے مسائل <small>اپنا مسئلہ لکھیں</small></button>
+  <button data-m="zk" class="mnI"><i data-ic="kh"></i>زکوٰۃ کیلکولیٹر <small>سونا، چاندی، رقم، عشر، جانور</small></button>
   <button data-m="abj" class="mnI"><i data-ic="hizb"></i>نام کے اعداد <small>علمِ ابجد</small></button>
   <button data-m="ist" class="mnI"><i data-ic="qb"></i>استخارہ <small>اپنا معاملہ بھیجیں</small></button>
   <button data-m="kh" class="mnI"><i data-ic="kh"></i>ختمِ قرآن کا منصوبہ <small>روز کتنے صفحے</small></button>
   <button data-m="qb" class="mnI"><i data-ic="qb"></i>قبلہ رخ <small>کمپاس سے سمت</small></button>
-  <button data-m="ib2" class="mnI"><i data-ic="ib2"></i>مزید عبادات <small>صبح و شام، قضا نمازیں، روزے، زکوٰۃ</small></button>
+  <button data-m="ib2" class="mnI"><i data-ic="ib2"></i>مزید عبادات <small>صبح و شام، قضا نمازیں، روزے</small></button>
   <button data-m="rep" class="mnI"><i data-ic="rep"></i>رپورٹ اور لگاتار دن <small>نماز، قرآن، وظائف، درود</small></button>
   <div class="mnG">میرا</div>
   <button data-m="record" class="mnI"><i data-ic="record"></i>نماز کے اوقات اور سیٹنگ</button>
@@ -1204,12 +1206,14 @@ body.rdOn .wrap,body.rdOn .top,body.rdOn .tabs{visibility:hidden!important}body.
   <div id="hmCont"></div>
   <div id="hmNotes"></div>
   <div class="tip nTip" id="hmTip" aria-live="polite"><span id="hmTipT"></span><small id="hmTipS"></small></div>
+  <button type="button" class="rzGo" id="rzGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 15.5A7.5 7.5 0 1 1 15 3z" fill="#e6c46e"/><path d="M18.5 5l.9 2 2.1.3-1.5 1.5.3 2.2-1.8-1-1.9 1 .4-2.2L15.5 7.3l2.1-.3z" fill="#fff3cf"/></svg>روزے کے مسائل</button>
   <div class="hmSec">اہم عبادات</div>
   <div class="hmGrid g3" id="hmGrid"></div>
   <button type="button" class="hmAll" id="hmAll">☰ باقی سب چیزیں: تسبیح، قبلہ، کیلنڈر، ختمِ قرآن، رپورٹ…</button>
   <div class="card huHm" id="huHm"><svg viewBox="0 0 60 60" class="huK" aria-hidden="true"><rect x="12" y="14" width="36" height="36" fill="#0b0b0b"/><rect x="12" y="20" width="36" height="5" fill="#c9a24f"/><rect x="26" y="32" width="9" height="18" fill="#c9a24f"/></svg><div class="huHmT"><b>حج و عمرہ کا آسان طریقہ</b><small>شروع سے آخر تک، ویڈیو کی طرح مرحلہ وار</small></div><div class="huHmB"><button type="button" class="btn" data-hu="u">🕋 عمرہ</button><button type="button" class="btn" data-hu="h">⛰️ حج</button></div></div>
   <div id="hmGrid2" hidden></div><div id="hmMore" hidden></div>
   <div class="card hmX" id="hmX"><h2 class="tsH">مزید سہولیات</h2><div class="hmXg">
+    <button type="button" data-m="zk"><b>🪙</b>زکوٰۃ کیلکولیٹر<small>سونا، چاندی، رقم، عشر</small></button>
     <button type="button" data-m="abj"><b>🔢</b>نام کے اعداد<small>علمِ ابجد</small></button>
     <button type="button" data-m="ist"><b>🕋</b>استخارہ<small>اپنا معاملہ بھیجیں</small></button>
     <button type="button" data-m="ts"><b>📿</b>تسبیح<small>گنتی کے ساتھ</small></button>
@@ -1369,6 +1373,17 @@ body.rdOn .wrap,body.rdOn .top,body.rdOn .tabs{visibility:hidden!important}body.
   <div class="foot" id="tsToday"></div></div>
 </section>
 
+<section id="vRz" hidden>
+  <div class="card"><h2 class="tsH">روزے کے مسائل</h2>
+  <input class="rzIn" id="rzIn" type="search" dir="rtl" autocomplete="off" enterkeyhint="search" aria-label="اپنا مسئلہ لکھیں" placeholder="اپنا مسئلہ لکھیں">
+  <button type="button" class="rzBk" id="rzBk">کتاب پڑھیں</button></div>
+  <div id="rzOut" aria-live="polite"></div>
+</section>
+<section id="vZk" hidden>
+  <div class="card"><h2 class="tsH">زکوٰۃ کیلکولیٹر</h2>
+  <div class="seg" id="zkSeg" role="group" aria-label="زکوٰۃ کی قسم"><button type="button" data-t="m" aria-pressed="true">سونا، چاندی، مال</button><button type="button" data-t="u" aria-pressed="false">عشر</button><button type="button" data-t="a" aria-pressed="false">جانور</button></div>
+  <div id="zkBox"></div></div>
+</section>
 <section id="vAbj" hidden>
   <div class="card"><h2 class="tsH">علمِ ابجد</h2>
   <div class="seg" id="abSeg" role="group" aria-label="ابجد کی صورتیں"><button type="button" data-m="n" aria-pressed="true">✍️ نام کے اعداد</button><button type="button" data-m="t" aria-pressed="false">📋 پورا جدول</button><button type="button" data-m="l" aria-pressed="false">🔍 ایک حرف</button></div>
@@ -1441,7 +1456,7 @@ body.rdOn .wrap,body.rdOn .top,body.rdOn .tabs{visibility:hidden!important}body.
 </section>
 <section id="vIb2" hidden>
   <div class="card"><h2 class="tsH">مزید عبادات</h2>
-  <div class="seg" id="ib2Seg"><button type="button" data-t="az" aria-pressed="true">صبح و شام</button><button type="button" data-t="qz" aria-pressed="false">قضا نمازیں</button><button type="button" data-t="fs" aria-pressed="false">روزے</button><button type="button" data-t="zk" aria-pressed="false">زکوٰۃ</button></div>
+  <div class="seg" id="ib2Seg"><button type="button" data-t="az" aria-pressed="true">صبح و شام</button><button type="button" data-t="qz" aria-pressed="false">قضا نمازیں</button><button type="button" data-t="fs" aria-pressed="false">روزے</button></div>
   <div id="ib2Box"></div></div>
 </section>
 
@@ -2266,7 +2281,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=124;
+const APP_VER=125;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2522,7 +2537,7 @@ async function upDo(){$("upGo").textContent="اپڈیٹ ہو رہا ہے…";$("
   try{await fetch("./",{cache:"reload"});await fetch("sw.js",{cache:"reload"})}catch(e){}
   location.replace(location.pathname+"?u="+Date.now()+location.hash)}
 function upNews(){try{const seen=+localStorage.getItem("sehat-ver")||0;localStorage.setItem("sehat-ver",String(APP_VER));if(seen>=APP_VER||(!seen&&!localStorage.getItem(KEY)))return;
-  $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: 13، 15، 16 اور 17 سطر والا قرآن پاک چھپے ہوئے مصحف کے انداز میں، رنگین تجوید، اذان کی جانچ، درود پاک اور سورتوں کی یاد دہانی";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
+  $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: روزے کے مسائل، زکوٰۃ کیلکولیٹر، رمضان کی آیتیں اور احادیث";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
 let upLast=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-upLast>15*60e3){upLast=Date.now();upCheck()}});
 setTimeout(()=>{upNews();upLast=Date.now();upCheck()},2500);
 {const b=$("updMn");if(b){$("updVer").textContent="آپ کا ورژن: "+APP_VER;b.onclick=()=>{mnClose();upCheck(true)}}}
@@ -2924,6 +2939,8 @@ $("hmAll").onclick=()=>{$("mnBtn").click()};
 const AYD=[[2,152],[2,153],[2,201],[3,8],[3,139],[13,28],[14,7],[17,82],[20,25],[25,63],[29,69],[33,41],[40,60],[64,11],[67,2],[73,8],[93,5],[94,5],[2,45],[11,115],[3,134],[4,28],[9,51],[15,99],[16,128],[18,46],[21,35],[23,1],[33,56],[35,5],[47,7],[51,56],[55,13],[55,26],[61,2],[87,14],[99,7],[99,8],[102,1],[7,56],[17,36],[42,19],[49,10],[50,18],[2,155],[2,156],[3,31],[3,92],[3,104],[6,162],[7,199],[14,34],[17,80],[31,18],[31,19],[71,10],[76,8],[89,28]];
 let DH=null;async function dhGet(){if(DH)return DH;try{DH=await (await fetch("data/dh.json")).json()}catch(e){DH=HD2}return DH}
 const EVS=[[7,27,"شبِ معراج","27 رجب کی رات","نوافل، تلاوت اور درود پاک کی کثرت کریں، 27 رجب کا روزہ رکھیں۔",1],[8,15,"شبِ برات","15 شعبان کی رات","توبہ و استغفار کریں، قبرستان حاضری دیں، 15 شعبان کا روزہ رکھیں۔",1],[9,27,"شبِ قدر (27ویں شب)","27 رمضان کی رات","ساری رات عبادت، تلاوت اور دعا کریں۔",1],[10,1,"عید الفطر","یکم شوال","نمازِ عید سے پہلے صدقۂ فطر ادا کریں۔"],[12,9,"یومِ عرفہ","9 ذوالحجہ","عرفہ کا روزہ رکھیں، تکبیراتِ تشریق شروع کریں۔"],[12,10,"عید الاضحیٰ","10 ذوالحجہ","نمازِ عید کے بعد قربانی کریں۔"],[1,1,"اسلامی نیا سال","یکم محرم الحرام","نئے سال کی دعا پڑھیں، نیک ارادے کریں۔"],[1,10,"یومِ عاشورا","10 محرم الحرام","9 اور 10 محرم کا روزہ رکھیں، گھر والوں پر کشادگی کریں۔"],[3,12,"عید میلاد النبی ﷺ","12 ربیع الاول","درود و سلام کی کثرت کریں، محفلِ میلاد میں شرکت کریں۔"],[4,11,"گیارہویں شریف","11 ربیع الآخر","غوثِ پاک رحمۃ اللہ علیہ کے ایصالِ ثواب کے لیے نیاز کریں۔"]];
+let RD=null;async function rdGet(){if(!RD)try{const r=await fetch("data/rd.json");if(r.ok)RD=await r.json()}catch(e){}return RD||{h:{},a:{}}}
+const rdDay=()=>{const t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()+RMT);const h=hij(t);return (h.m===9||(h.m===8&&h.d>=20))?h.m+"-"+h.d:""};
 const RMT=+(new URLSearchParams(location.search).get("rmt")||0);
 function evCard(){const el=$("evC");if(!el)return;const t0=new Date();t0.setHours(12,0,0,0);t0.setDate(t0.getDate()+RMT);const F=[];
  for(let i=0;i<400&&F.length<EVS.length;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const h=hij(d);const e=EVS.find(x=>x[0]===h.m&&x[1]===h.d);if(e&&!F.some(f=>f.e===e))F.push({e,i,d,y:h.y})}
@@ -2937,6 +2954,7 @@ function rmTick(){const el=$("rmC");if(!el||!el.dataset.rm||!$("rmCd"))return;co
  $("rmSe").classList.toggle("on",lb!=="افطار میں");$("rmIf").classList.toggle("on",lb==="افطار میں");const l=Math.max(0,tgt-sec),z=n=>String(n).padStart(2,"0");
  $("rmCd").innerHTML=`${lb} <b>${Math.floor(l/3600)}:${z(Math.floor(l%3600/60))}:${z(l%60)}</b> باقی`}
 function rmCard(){const el=$("rmC");if(!el)return;const t0=new Date();t0.setHours(12,0,0,0);t0.setDate(t0.getDate()+RMT);evCard();const h0=hij(t0);let nd=null,end=null;
+ {const g=$("rzGo"),sec=$("hmGrid").previousElementSibling;if(h0.m===9){if(el.nextElementSibling!==g)el.after(g)}else if(sec.previousElementSibling!==g)sec.before(g)}
  if(h0.m===9){for(let i=1;i<32;i++){const d=new Date(t0);d.setDate(d.getDate()+i);if(hij(d).m===10){end=i;break}}}
  else for(let i=1;i<400;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const h=hij(d);if(h.m===9&&h.d===1){nd=d;break}}
  const crs='<svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 15.5A7.5 7.5 0 1 1 15 3z" fill="#e6c46e"/></svg>',lan='<svg class="rmL" viewBox="0 0 40 70"><path d="M20 0v10" stroke="#c9a24f" stroke-width="2"/><path d="M12 14h16l-2 6H14z" fill="#c9a24f"/><path d="M13 20h14l3 22-10 8-10-8z" fill="#e6c46e" opacity=".9"/><path d="M16 24h8l2 16-6 5-6-5z" fill="#fff3c4"/><circle cx="20" cy="34" r="4" fill="#ffd36b"/><path d="M14 50h12l-6 6z" fill="#c9a24f"/></svg>';
@@ -2945,8 +2963,8 @@ function rmCard(){const el=$("rmC");if(!el)return;const t0=new Date();t0.setHour
  delete el.dataset.rm;
  if(!nd){el.hidden=true;return}const left=Math.round((nd-t0)/864e5),hy=hij(nd).y,gd=nd.toLocaleDateString("ur-PK",{day:"numeric",month:"long",year:"numeric"});
  el.innerHTML=`${lan}<div class="rmH">${crs} رمضان المبارک کی آمد</div><div class="rmBox"><div class="rmD">${digs(left)}</div><div class="rmU">دن باقی</div></div><div class="rmS">ان شاء اللہ <b>1 رمضان ${hy} ھ</b> · تقریباً ${gd}</div><div class="rmBar"><i style="width:${Math.max(3,Math.round((1-left/354)*100))}%"></i></div>`}
-async function hmHadith(){rmCard();const L=await dhGet(),d0=new Date(),dn=Math.floor((d0-new Date(2026,0,1))/864e5),h=L[((dn%L.length)+L.length)%L.length],el=$("hmHd");el.innerHTML=`<span class="hdSpk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="hdCo hdC1" aria-hidden="true"></i><i class="hdCo hdC2" aria-hidden="true"></i><div class="hmAyH hdHd"><span class="hdT">فرمانِ آخری نبی ﷺ</span><small class="hdTag">✦ آج کی حدیث</small></div><div class="hdOrn" aria-hidden="true"><i></i><b>✦</b><i></i></div><p class="tr"><span class="hdQ">❝</span>${esc(h[0])}<span class="hdQ">❞</span></p><div class="hdOrn" aria-hidden="true"><i></i><b>❀</b><i></i></div><p class="hdRef">${esc(h[1])}</p><button type="button" class="btn psHm" id="hmHdPs">📤 خوبصورت پوسٹ بنا کر شیئر کریں</button>`;$("hmHdPs").onclick=()=>psHd(h)}
-async function hmAyah(){hmHadith();const el=$("hmAy");try{const k=dayIx()%AYD.length,[n,a]=AYD[k];
+async function hmHadith(){rmCard();const L=await dhGet(),d0=new Date(),dn=Math.floor((d0-new Date(2026,0,1))/864e5),rk=rdDay(),h=(rk&&(await rdGet()).h[rk])||L[(((dn+RMT)%L.length)+L.length)%L.length],el=$("hmHd"),rm=!!rk;el.innerHTML=`<span class="hdSpk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="hdCo hdC1" aria-hidden="true"></i><i class="hdCo hdC2" aria-hidden="true"></i><div class="hmAyH hdHd"><span class="hdT">فرمانِ آخری نبی ﷺ</span><small class="hdTag">✦ ${rm?"رمضان کی حدیث":"آج کی حدیث"}</small></div><div class="hdOrn" aria-hidden="true"><i></i><b>✦</b><i></i></div><p class="tr"><span class="hdQ">❝</span>${esc(h[0])}<span class="hdQ">❞</span></p><div class="hdOrn" aria-hidden="true"><i></i><b>❀</b><i></i></div><p class="hdRef">${esc(h[1])}</p>${h[2]?`<p class="hdRef" style="font-size:11.5px;opacity:.8;margin-top:-4px">${esc(h[2])}</p>`:""}<button type="button" class="btn psHm" id="hmHdPs">📤 خوبصورت پوسٹ بنا کر شیئر کریں</button>`;$("hmHdPs").onclick=()=>psHd(h)}
+async function hmAyah(){hmHadith();const el=$("hmAy");try{const k=(dayIx()+RMT)%AYD.length,rk=rdDay(),[n,a]=(rk&&(await rdGet()).a[rk])||AYD[k];
   const q=await quran(),kz=await kzGet(n),t=kz&&kz[trV()][a-1];if(!t){el.hidden=true;return}
   el.dataset.n=n;el.dataset.a=a;el.innerHTML=`<span class="hdSpk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="hdCo hdC1" aria-hidden="true"></i><i class="hdCo hdC2" aria-hidden="true"></i><div class="hmAyH hdHd"><span class="hdT">فرمانِ باری تعالیٰ</span><small class="hdTag">✦ آج کی آیت</small></div><div class="hdOrn" aria-hidden="true"><i></i><b>✦</b><i></i></div><p class="ar ayGl" lang="ar" dir="rtl">${esc(q.a[n-1][a-1])}</p><div class="hdOrn" aria-hidden="true"><i></i><b>❀</b><i></i></div><p class="tr">${esc(t)}</p><p class="hdRef ayRf">${esc(q.n[n-1])} · آیت ${a}</p><div class="hmAyB"><button type="button" class="btn" data-y="pl">🎧 آیت اور ترجمہ سنیں</button><button type="button" class="btn" data-y="tf">📖 تفسیر</button></div><button type="button" class="btn psHm" data-y="ps">📤 خوبصورت پوسٹ بنا کر شیئر کریں</button>`;el.hidden=false}catch(e){el.hidden=true}}
 $("hmAy").onclick=e=>{const b=e.target.closest("[data-y]");if(!b)return;const n=+$("hmAy").dataset.n,a=+$("hmAy").dataset.a;if(b.dataset.y==="tf")tfOpen(n,a);else if(b.dataset.y==="ps")psOpen(n,a);else ayOpenPlay(n,a)};
@@ -3140,6 +3158,7 @@ $("isRec").onclick=async()=>{const b=$("isRec");
     mr.onstop=async()=>{clearInterval(tm);st.getTracks().forEach(x=>x.stop());isMr=null;b.textContent="🎙 آواز ریکارڈ کریں";const bl=new Blob(ch,{type:mr.mimeType||"audio/webm"});
       const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(bl)});await isSend({audio:String(d).split(",")[1],mime:(bl.type||"audio/webm").split(";")[0]})};
     mr.start()}catch(e){isMr=null;$("isMsg").textContent="مائیکروفون کی اجازت دیں"}};
+$("rzGo").onclick=()=>{navH("rz");show("rz");scrollTo(0,0)};
 $("hmX").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;navH(b.dataset.m);show(b.dataset.m);window.scrollTo(0,0)};
 const ASMA=[["الرَّحْمَنُ","بے حد مہربان"],["الرَّحِيمُ","نہایت رحم والا"],["المَلِكُ","حقیقی بادشاہ"],["القُدُّوسُ","نہایت پاک"],["السَّلامُ","سلامتی دینے والا"],["المُؤْمِنُ","امن دینے والا"],["المُهَيْمِنُ","نگہبان"],["العَزِيزُ","سب پر غالب"],["الجَبَّارُ","ٹوٹے دل جوڑنے والا"],["المُتَكَبِّرُ","بڑائی والا"],["الخَالِقُ","پیدا کرنے والا"],["البَارِئُ","وجود بخشنے والا"],["المُصَوِّرُ","صورت بنانے والا"],["الغَفَّارُ","بہت بخشنے والا"],["القَهَّارُ","سب کو زیر کرنے والا"],["الوَهَّابُ","بے حساب عطا کرنے والا"],["الرَّزَّاقُ","رزق دینے والا"],["الفَتَّاحُ","دروازے کھولنے والا"],["العَلِيمُ","سب کچھ جاننے والا"],["القَابِضُ","تنگی دینے والا"],["البَاسِطُ","کشادگی دینے والا"],["الخَافِضُ","پست کرنے والا"],["الرَّافِعُ","بلند کرنے والا"],["المُعِزُّ","عزت دینے والا"],["المُذِلُّ","ذلت دینے والا"],["السَّمِيعُ","سب کچھ سننے والا"],["البَصِيرُ","سب کچھ دیکھنے والا"],["الحَكَمُ","فیصلہ کرنے والا"],["العَدْلُ","سراپا انصاف"],["اللَّطِيفُ","نہایت باریک بیں اور مہربان"],["الخَبِيرُ","ہر بات کی خبر رکھنے والا"],["الحَلِيمُ","بردبار"],["العَظِيمُ","عظمت والا"],["الغَفُورُ","بخشنے والا"],["الشَّكُورُ","قدر دان"],["العَلِيُّ","بلند مرتبہ"],["الكَبِيرُ","سب سے بڑا"],["الحَفِيظُ","حفاظت کرنے والا"],["المُقِيتُ","روزی پہنچانے والا"],["الحَسِيبُ","حساب لینے والا"],["الجَلِيلُ","جلال والا"],["الكَرِيمُ","کرم کرنے والا"],["الرَّقِيبُ","نگران"],["المُجِيبُ","دعا قبول کرنے والا"],["الوَاسِعُ","وسعت والا"],["الحَكِيمُ","حکمت والا"],["الوَدُودُ","محبت کرنے والا"],["المَجِيدُ","بزرگی والا"],["البَاعِثُ","دوبارہ زندہ کرنے والا"],["الشَّهِيدُ","ہر چیز کا گواہ"],["الحَقُّ","برحق"],["الوَكِيلُ","کارساز"],["القَوِيُّ","بڑی قوت والا"],["المَتِينُ","نہایت مضبوط"],["الوَلِيُّ","مددگار دوست"],["الحَمِيدُ","تعریف کے لائق"],["المُحْصِي","ہر چیز کا شمار رکھنے والا"],["المُبْدِئُ","پہلی بار پیدا کرنے والا"],["المُعِيدُ","دوبارہ پیدا کرنے والا"],["المُحْيِي","زندگی دینے والا"],["المُمِيتُ","موت دینے والا"],["الحَيُّ","ہمیشہ زندہ"],["القَيُّومُ","سب کو قائم رکھنے والا"],["الوَاجِدُ","سب کچھ پانے والا"],["المَاجِدُ","بزرگی والا"],["الوَاحِدُ","اکیلا"],["الأَحَدُ","یکتا"],["الصَّمَدُ","بے نیاز"],["القَادِرُ","قدرت والا"],["المُقْتَدِرُ","کامل اقتدار والا"],["المُقَدِّمُ","آگے کرنے والا"],["المُؤَخِّرُ","پیچھے کرنے والا"],["الأَوَّلُ","سب سے پہلا"],["الآخِرُ","سب کے بعد باقی"],["الظَّاهِرُ","سب پر ظاہر"],["البَاطِنُ","نگاہوں سے پوشیدہ"],["الوَالِي","کائنات کا کارساز"],["المُتَعَالِي","بہت بلند"],["البَرُّ","احسان کرنے والا"],["التَّوَّابُ","توبہ قبول کرنے والا"],["المُنْتَقِمُ","بدلہ لینے والا"],["العَفُوُّ","معاف کرنے والا"],["الرَّؤُوفُ","بے حد شفیق"],["مَالِكُ المُلْكِ","بادشاہی کا مالک"],["ذُو الجَلالِ وَالإِكْرَامِ","جلال اور عزت والا"],["المُقْسِطُ","انصاف قائم کرنے والا"],["الجَامِعُ","سب کو جمع کرنے والا"],["الغَنِيُّ","بے پروا، سب سے بے نیاز"],["المُغْنِي","غنی کرنے والا"],["المَانِعُ","روکنے والا"],["الضَّارُّ","نقصان پہنچانے پر قادر"],["النَّافِعُ","نفع دینے والا"],["النُّورُ","نور"],["الهَادِي","ہدایت دینے والا"],["البَدِيعُ","بے مثال پیدا کرنے والا"],["البَاقِي","ہمیشہ باقی"],["الوَارِثُ","سب کا وارث"],["الرَّشِيدُ","سیدھی راہ دکھانے والا"],["الصَّبُورُ","نہایت صبر والا"]];
 $("hSeg").onclick=e=>{const b=e.target.closest("button[data-v]");if(b){navH(b.dataset.v);show(b.dataset.v)}};
@@ -3241,13 +3260,7 @@ async function ib2Render(){const box=$("ib2Box"),T=todayKey(),d=day(T);
     <p class="msg" style="margin-top:10px">پچھلے 30 دنوں میں روزے: <b>${num(c30)}</b></p>
     <div class="fsDots">${ks.map(k=>`<i class="${day(k).fast?"on":""}" title="${k}"></i>`).join("")}</div>
     ${up.length?`<h4 class="repT">آنے والے نفل روزے</h4>${up.map(([x,f])=>`<div class="prRow"><span>${x.toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"short"})}</span><b style="flex:1;text-align:start">${f.join("، ")}</b></div>`).join("")}`:""}`;
-    $("fsT").onclick=()=>{const dd=day(T);dd.fast=!dd.fast;S.days[T]=dd;save(T);ib2Render()};return}
-  if(IB2T==="zk"){const Z=S.settings.zk||{},F=[["cash","نقد رقم اور بینک"],["gold","سونے کی قیمت (آج کے حساب سے)"],["silver","چاندی کی قیمت"],["goods","تجارتی مال"],["lent","دوسروں سے ملنے والا قرض"],["debt","آپ کے ذمے قرض (منفی ہوگا)"]];
-    const v=k=>Math.max(0,+Z[k]||0),net=v("cash")+v("gold")+v("silver")+v("goods")+v("lent")-v("debt"),nis=v("tola")*52.5,due=nis&&net>=nis?net*0.025:0;
-    box.innerHTML=`<p class="foot" style="text-align:start">رقم روپے میں لکھیں۔ نصاب چاندی کے حساب سے: ساڑھے باون تولہ چاندی۔</p><div class="qzR"><b>ایک تولہ چاندی کی آج کی قیمت</b><input type="number" inputmode="decimal" data-z="tola" value="${Z.tola||""}"></div>${F.map(f=>`<div class="qzR"><b>${f[1]}</b><input type="number" inputmode="decimal" data-z="${f[0]}" value="${Z[f[0]]||""}"></div>`).join("")}
-    <div class="zkRes">${!nis?"پہلے ایک تولہ چاندی کی قیمت لکھیں":`نصاب: <b>${num(Math.round(nis))}</b> · آپ کا مال: <b>${num(Math.round(net))}</b><br>${due?`زکوٰۃ (اڑھائی فیصد): <b class="big">${num(Math.round(due))} روپے</b>`:"آپ کا مال نصاب سے کم ہے، اس حساب سے زکوٰۃ فرض نہیں۔"}`}</div>
-    <p class="foot">یہ صرف حساب کا اندازہ ہے: سال گزرنا، ضرورتِ اصلیہ وغیرہ شرطیں بھی ہیں۔ اپنے مسئلے کے لیے <a href="https://www.daruliftaahlesunnat.net" target="_blank" rel="noopener">دارالافتاء اہلسنت</a> سے پوچھ لیں۔</p>`;
-    box.onchange=e=>{const i=e.target.closest("input[data-z]");if(!i)return;S.settings.zk=Object.assign(S.settings.zk||{},{[i.dataset.z]:i.value});persist();ib2Render()}}}
+    $("fsT").onclick=()=>{const dd=day(T);dd.fast=!dd.fast;S.days[T]=dd;save(T);ib2Render()};return}}
 
 /* ===== home notes: backup + nafl fasts ===== */
 function fastsOn(d){if(S.settings.fastOff)return [];const h=hij(d),w=d.getDay(),o=[];if(h.m===9)return o;
@@ -3290,7 +3303,7 @@ setTimeout(()=>setFetch(),3000);
 /* ---------- admin login + editor ---------- */
 function show(v){
   if(["today","health","ex","avoid","mk"].includes(v))v="home";
-  v=["home","dua","hadith","ibadat","ex","avoid","health","record","cal","ts","kh","qb","rep","ib2","hu","abj","ist"].includes(v)?v:"home";if(!NAVR&&CURV&&v!==CURV){if(v==="home")NAVS=[];else NAVS.push({v:CURV,t:tabOf(CURV),y:Math.round(window.scrollY)})}CURV=v;navSave();SHOWT=Date.now();$("vIb2").hidden=v!=="ib2";$("vHu").hidden=v!=="hu";if(v!=="hu"&&window.huStop)huStop();if(v==="ib2")ib2Render();$("vTs").hidden=v!=="ts";$("vKh").hidden=v!=="kh";$("vAbj").hidden=v!=="abj";$("vIst").hidden=v!=="ist";if(v==="ist")isInit();$("vQb").hidden=v!=="qb";$("vRep").hidden=v!=="rep";if(v==="ts")tsRender();if(v==="kh")khRender();if(v==="qb")qbInit();if(v==="rep")repRender();$("vCal").hidden=v!=="cal";mkAdPut(v);if(v==="cal")calRender();if(v==="record"){azUI();dqUI()}
+  v=["home","dua","hadith","ibadat","ex","avoid","health","record","cal","ts","kh","qb","rep","ib2","hu","abj","ist","rz","zk"].includes(v)?v:"home";if(!NAVR&&CURV&&v!==CURV){if(v==="home")NAVS=[];else NAVS.push({v:CURV,t:tabOf(CURV),y:Math.round(window.scrollY)})}CURV=v;navSave();SHOWT=Date.now();$("vIb2").hidden=v!=="ib2";$("vHu").hidden=v!=="hu";if(v!=="hu"&&window.huStop)huStop();if(v==="ib2")ib2Render();$("vTs").hidden=v!=="ts";$("vKh").hidden=v!=="kh";$("vAbj").hidden=v!=="abj";$("vRz").hidden=v!=="rz";$("vZk").hidden=v!=="zk";if(v==="rz"&&window.rzInit)rzInit();if(v==="zk"&&window.zkInit)zkInit();$("vIst").hidden=v!=="ist";if(v==="ist")isInit();$("vQb").hidden=v!=="qb";$("vRep").hidden=v!=="rep";if(v==="ts")tsRender();if(v==="kh")khRender();if(v==="qb")qbInit();if(v==="rep")repRender();$("vCal").hidden=v!=="cal";mkAdPut(v);if(v==="cal")calRender();if(v==="record"){azUI();dqUI()}
   $("vHome").hidden=v!=="home";if(v==="home"){const h=$("vHome");h.classList.remove("anim");void h.offsetWidth;h.classList.add("anim")}$("vHadith").hidden=v!=="hadith";$("vDua").hidden=v!=="dua";if(v==="dua"){$("duaList").innerHTML=DUA.map(d=>`<div class="duaI"><p class="qt" lang="ar" dir="rtl">${esc(d[0])}</p><p>${esc(d[1])}</p><small>${esc(d[2])}</small></div>`).join("")}if(v==="hadith"){hdInit();$("hdList").innerHTML=HADITH.map((h,i)=>`<div class="hdI"><b style="color:var(--am);font-weight:600">${i+1}.</b> ${esc(h[0])}<small>${esc(h[1])}</small>${(()=>{const np=numParse(h[1]);return np?`<button type="button" class="hdVf" data-hv="${np[0]}:${np[1]}">نمبر سے تصدیق کریں</button>`:""})()}</div>`).join("")}document.querySelector(".wrap").classList.toggle("wide",v==="home");$("tHome").setAttribute("aria-pressed",String(v==="home"));if(v==="home")renderHome();
   $("vToday").hidden=v!=="today";$("vIbadat").hidden=v!=="ibadat";$("vEx").hidden=v!=="ex";$("tEx").setAttribute("aria-pressed",String(v==="ex"));$("tIbadat").setAttribute("aria-pressed",String(v==="ibadat"));$("vAvoid").hidden=v!=="avoid";$("tAvoid").setAttribute("aria-pressed",String(v==="avoid"));$("vHealth").hidden=v!=="health";$("vHist").hidden=v!=="record";
   const HV=["today","health","ex","avoid"].includes(v);$("tToday").setAttribute("aria-pressed",String(HV));$("tIbadat").setAttribute("aria-pressed",String(["ibadat","dua","hadith"].includes(v)));$("tHome").setAttribute("aria-pressed",String(v==="home"));$("tHist").setAttribute("aria-pressed",String(v==="record"));
@@ -3317,6 +3330,7 @@ function bkArm(){try{const k=bkK();if(k<BK_MAX)history.pushState({g:k+1},"",loca
 addEventListener("pointerup",bkArm,true);addEventListener("keydown",e=>{if(e.key!=="Escape"&&e.key!=="BrowserBack")bkArm()},true);
 function bkToast(t){let e=$("bkT");if(!e){e=document.createElement("div");e.id="bkT";document.body.append(e)}e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2000)}
 function bkStep(){
+  if($("rzSh")&&!$("rzSh").hidden){rzBack();return true}
   const ov=[["psSh",psClose],["tfSh",tfClose],["sheet",closePop],["drdBox",()=>{$("drdBox").hidden=true}]].find(o=>$(o[0])&&!$(o[0]).hidden);
   if(ov){ov[1]();return true}
   if(document.body.classList.contains("mnOn")){mnClose();return true}
@@ -3450,7 +3464,7 @@ clipKeys().then(ks=>{ks.forEach(k=>CLIPS.add(k));if(!$("vHist").hidden)renderRem
 renderSetup();renderVoice();
 }
 </script>
-<script src="data/hu-data.js" defer></script><script src="data/hu.js" defer></script><script>
+<script src="data/rz-core.js" defer></script><script src="data/rz.js" defer></script><script src="data/zk-calc.js" defer></script><script src="data/zk.js" defer></script><script>addEventListener("DOMContentLoaded",()=>{if(location.hash==="#rz")rzInit();if(location.hash==="#zk")zkInit()})</script><script src="data/hu-data.js" defer></script><script src="data/hu.js" defer></script><script>
 /* v116: pause decorative animations in sections that are off screen or hidden */
 (function(){if(!("IntersectionObserver" in window))return;const io=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle("mkOff",!e.isIntersecting)},{rootMargin:"80px 0px"});
  const watch=()=>document.querySelectorAll("#hmHero,.card,.tlwBtn,#hmGrid>button,.view>section").forEach(el=>{if(!el.__mkIO){el.__mkIO=1;io.observe(el)}});
