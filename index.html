@@ -2339,7 +2339,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=130;
+const APP_VER=131;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
@@ -2584,9 +2584,18 @@ $("psGo").onclick=async()=>{if(!PS.blob)return;const f=psFile();
 $("tfShPs").onclick=()=>{if(TFA)psOpen(TFA[0],TFA[1])};
 
 /* in-app update: the APK opens the live site, so a new version only needs a tap, never a new APK */
+/* v131: a new version comes by itself. The worker saves it whole in the background; the app changes over at its next opening, or while it is
+   closed / left on the home page with nothing playing, open or downloading. 
+   In a browser only at the next opening: a page that reloads by itself there may not sound the azan until it is touched. The bar is only for the menu's own «check for update». */
+const MED=new Set();{const pl=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){for(const a of MED)if(a.paused)MED.delete(a);MED.add(this);return pl.apply(this,arguments)}}
+let upNew=0,upHid=0;
+function upFree(){try{if([...MED].some(a=>!a.paused)||showing||$("vHome").hidden||!$("reader").hidden||!$("tlw").hidden||!$("sheet").hidden||$("offB").disabled||($("qaB")&&$("qaB").disabled))return false;const e=document.elementFromPoint(innerWidth/2,innerHeight/2);return !e||!!e.closest("#vHome")||e===document.body||e===document.documentElement}catch(e){return false}}
+async function upSwap(){try{if(!window.MkNative||!(upNew>APP_VER)||sessionStorage.getItem("upTry")===String(upNew)||!upFree())return;const k="sehat-v"+upNew;if(!(await caches.has(k))||!(await (await caches.open(k)).match("./")))return;if(!document.hidden&&Date.now()-upHid>3000||!upFree())return;sessionStorage.setItem("upTry",String(upNew));location.reload()}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){upHid=Date.now();setTimeout(()=>{if(document.hidden)upSwap()},60000)}else if(upHid&&Date.now()-upHid>6e5){upHid=Date.now();upSwap()}});
 async function upCheck(man){try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();
   if(man&&!(j.v>APP_VER)){$("upTx").textContent="آپ کے پاس تازہ ترین ورژن ہے ✓ (ورژن "+APP_VER+")";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true};return}
-  if(j.v>APP_VER&&(man||(sessionStorage.getItem("upNo")!==String(j.v)&&sessionStorage.getItem("upTry")!==String(j.v)))){$("upTx").textContent="نیا اپڈیٹ آ گیا ہے"+(j.note?": "+j.note:"");$("upGo").hidden=false;$("upNo").textContent="بعد میں";$("upBar").hidden=false;
+  if(j.v>APP_VER&&!man){upNew=j.v;const g=await navigator.serviceWorker.getRegistration();if(g)await g.update();return}
+  if(j.v>APP_VER){$("upTx").textContent="نیا اپڈیٹ آ گیا ہے"+(j.note?": "+j.note:"");$("upGo").hidden=false;$("upNo").textContent="بعد میں";$("upBar").hidden=false;
     $("upGo").onclick=()=>{try{sessionStorage.setItem("upTry",String(j.v))}catch(e){}upDo()};$("upNo").onclick=()=>{sessionStorage.setItem("upNo",String(j.v));$("upBar").hidden=true}}}catch(e){if(man){$("upTx").textContent="انٹرنیٹ نہیں ملا، دوبارہ کوشش کریں";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}}}
 async function upDo(){$("upGo").textContent="اپڈیٹ ہو رہا ہے…";$("upGo").disabled=true;
   try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
@@ -2594,8 +2603,7 @@ async function upDo(){$("upGo").textContent="اپڈیٹ ہو رہا ہے…";$("
   /* v93: fetch the new page past every cache, so one tap is enough and the bar does not come back */
   try{await fetch("./",{cache:"reload"});await fetch("sw.js",{cache:"reload"})}catch(e){}
   location.replace(location.pathname+"?u="+Date.now()+location.hash)}
-function upNews(){try{const seen=+localStorage.getItem("sehat-ver")||0;localStorage.setItem("sehat-ver",String(APP_VER));if(seen>=APP_VER||(!seen&&!localStorage.getItem(KEY)))return;
-  $("upTx").textContent="اپڈیٹ ہو گیا ✓ نیا: روزے کے مسائل، زکوٰۃ کیلکولیٹر، رمضان کی آیتیں اور احادیث";$("upGo").hidden=true;$("upNo").textContent="ٹھیک ہے";$("upBar").hidden=false;$("upNo").onclick=()=>{$("upBar").hidden=true}}catch(e){}}
+function upNews(){try{localStorage.setItem("sehat-ver",String(APP_VER))}catch(e){}}
 let upLast=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-upLast>15*60e3){upLast=Date.now();upCheck()}});
 setTimeout(()=>{upNews();upLast=Date.now();upCheck()},2500);
 {const b=$("updMn");if(b){$("updVer").textContent="آپ کا ورژن: "+APP_VER;b.onclick=()=>{mnClose();upCheck(true)}}}
