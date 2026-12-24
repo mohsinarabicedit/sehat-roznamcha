@@ -1898,25 +1898,43 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 window.huSwitch=m=>navTab("hu",window.huMode&&huMode(),m);
 const OFFL=["img/bg/cloud1.webp", "img/bg/cloud2.webp", "img/bg/desert1.webp", "img/bg/desert2.webp", "img/bg/earth1.webp", "img/bg/earth2.webp", "img/bg/earth3.webp", "img/bg/flower1.webp", "img/bg/gold1.webp", "img/bg/jannah1.webp", "img/bg/jannah2.webp", "img/bg/kaaba1.webp", "img/bg/kaaba2.webp", "img/bg/light1.webp", "img/bg/light2.webp", "img/bg/light3.webp", "img/bg/madina1.webp", "img/bg/madina2.webp", "img/bg/p_dates.webp", "img/bg/p_dunes.webp", "img/bg/p_garden.webp", "img/bg/p_lake.webp", "img/bg/p_lantern.webp", "img/bg/p_masjid.webp", "img/bg/p_rays.webp", "img/bg/p_rehal.webp", "img/bg/p_rug.webp", "img/bg/p_tasbih.webp", "img/bg/sea1.webp", "img/bg/sea2.webp", "img/bg/sky1.webp", "img/bg/sky2.webp", "img/bg/sky3.webp", "img/dome.png", "img/dome.webp", "img/ex/birddog.jpg", "img/ex/bridge.jpg", "img/ex/deadbug.jpg", "img/ex/plank.jpg", "img/ex/squat.jpg", "img/ex/walk.jpg", "img/ex/wallpush.jpg", "img/ex/wind.jpg", "img/hero.jpg", "img/madina.jpg", "img/mishkat-logo.webp", "img/mk/badi.webp", "img/mk/beri.webp", "img/mk/dryfruit.webp", "img/mk/ghee.webp", "img/mk/shilajit-honey.webp", "img/mk/shilajit.webp", "img/pt/p1.webp", "img/pt/p2.webp", "img/pt/p3.webp", "img/pt/p4.webp", "img/pt/p5.webp", "img/pt/p6.webp", "img/pt/p7.webp", "img/pt/p8.webp", "img/pt/p9.webp", "img/hizb/h1.webp", "img/hizb/h2.webp", "img/hizb/h3.webp", "img/hizb/h4.webp", "img/splash.jpg", "img/t/cal.webp", "img/t/drd.webp", "img/t/dua.webp", "img/t/hadith.webp", "img/t/hizb.webp", "img/t/ib2.webp", "img/t/ibadat.webp", "img/t/kh.webp", "img/t/qb.webp", "img/t/quran.webp", "img/t/record.webp", "img/t/rep.webp", "img/t/ts.webp", "data/dh.json", "data/di-audio.json", "data/hd.json", "data/hu-data.js", "data/hu.js", "quran.json", "index.html", "./"];
 async function offRun(){const b=$("offB"),P=$("offP"),S2=$("offS");b.disabled=true;const all=OFFL.slice();for(let n=1;n<=114;n++)all.push("tf/"+n+".json","kz/"+n+".json","tj/"+n+".json");all.push(...["img/ex/birddog.jpg", "img/ex/bridge.jpg", "img/ex/deadbug.jpg", "img/ex/plank.jpg", "img/ex/squat.jpg", "img/ex/walk.jpg", "img/ex/wallpush.jpg", "img/ex/wind.jpg", "img/mk/badi.webp", "img/mk/beri.webp", "img/mk/dryfruit.webp", "img/mk/ghee.webp", "img/mk/shilajit-honey.webp", "img/mk/shilajit.webp", "img/hizb/h1.webp", "img/hizb/h2.webp", "img/hizb/h3.webp", "img/hizb/h4.webp", "img/pt/p1.webp", "img/pt/p2.webp", "img/pt/p3.webp", "img/pt/p4.webp", "img/pt/p5.webp", "img/pt/p6.webp", "img/pt/p7.webp", "img/pt/p8.webp", "img/pt/p9.webp", "img/t/cal.webp", "img/t/drd.webp", "img/t/dua.webp", "img/t/hadith.webp", "img/t/hizb.webp", "img/t/ib2.webp", "img/t/ibadat.webp", "img/t/kh.webp", "img/t/qb.webp", "img/t/quran.webp", "img/t/record.webp", "img/t/rep.webp", "img/t/ts.webp", "fonts/AlQalamQuranMajeed.ttf", "fonts/Almarai-ExtraBold.ttf", "fonts/AmiriQuran.ttf", "fonts/JameelNooriNastaleeq.woff2", "fonts/NotoNastaliqUrdu-Variable.ttf", "fonts/UthmanTahaNaskh.ttf", "data/dh.json", "data/di-audio.json", "data/hd.json", "data/hu-book.json", "data/hu-data.js", "data/hu.js", "data/qp.json", "data/qr.json", "icons/dome-192.png", "icons/dome-512.png", "icons/night-192.png", "icons/night-512.png", "icons/splash-512.png", "icons/splash-768.png", "audio/azan-fajr.webm", "audio/azan.webm", "img/hero.jpg", "img/madina.jpg", "img/splash.jpg", "img/dome.png", "img/dome.webp", "img/mishkat-logo.webp", "manifest.webmanifest", "quran.json", "reminders.ics"]);all.push("data/qr.json","data/qp.json","data/hu-book.json","mushaf/15/idx.json","mushaf/16/idx.json","mushaf/13/idx.json","mushaf/17/idx.json");for(let c=0;c<31;c++)all.push("mushaf/15/c"+c+".json");for(let c=0;c<26;c++)all.push("mushaf/17/c"+c+".json");for(let c=0;c<41;c++)all.push("mushaf/13/c"+c+".json");for(let c=0;c<28;c++)all.push("mushaf/16/c"+c+".json");
- const full=!!arguments[0];if(!all.includes("data/di-audio.json"))all.push("data/di-audio.json");if(!all.includes("data/dh.json"))all.push("data/dh.json");
- const c=await caches.open("sehat-offline");let done=0,bad=0,aTot=0;const q=all.slice(),aud=[],need=[];
- if(full){try{await diCat()}catch(e){}const q1=QARI.find(x=>x[0]===S.settings.qari&&x[0].indexOf("di-")!==0&&x[2](1))||QARI[0],q2=QARI.find(x=>x[0]==="di-tr");
-  for(let n=1;n<=114;n++){const u1=q1[2](n);if(u1)aud.push(u1);const u2=q2&&q2[2](n);if(u2)aud.push(u2)}
-  const ac=await caches.open(AUC);for(const u of aud){const m=await ac.match(u);if(!(m&&m.type!=="opaque"))need.push(u)}aTot=need.length;
-  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
- const tot=all.length+aTot;let qW=null;if(full){try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(x=>{qW=x}).catch(()=>{})}catch(e){}}
- const pr=()=>{const p=Math.round(done/tot*100);P.style.width=p+"%";b.textContent=`محفوظ ہو رہا ہے… ${num(p)}٪`;if(full)S2.textContent=`${num(p)}٪ مکمل · ایپ کھلی رکھیں، اسکرین بند نہ کریں`};
- async function w(){while(q.length){const u=q.shift();try{const r=await fetch(u,{cache:"no-cache"});if(r.ok)await c.put(u,r);else bad++}catch(e){bad++}done++;pr()}}
+ /* v130: app files and recitation are finished separately; every file gets 3 tries; saved files are never fetched twice; a new version no longer forgets the saved recitation */
+ const full=!!arguments[0],c=await caches.open("sehat-offline"),uniq=[...new Set(all)],q=uniq.slice();let done=0,bad=0,noRoom=false,qW=null;
+ if(full){S.settings.offAud=1;persist();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(x=>{qW=x}).catch(()=>{})}catch(e){}try{window.MkNative&&MkNative.srPrep&&MkNative.srPrep("ar-SA")}catch(e){}}
+ const isRoom=e=>!!e&&(e.name==="QuotaExceededError"||/quota/i.test(e.message||"")),wait=t=>new Promise(r=>setTimeout(r,t));
+ const show=(p,t)=>{P.style.width=p+"%";b.textContent=`محفوظ ہو رہا ہے… ${num(p)}٪`;if(t)S2.textContent=t};
+ async function w(){while(q.length&&!noRoom){const u=q.shift();let ok=!!(S.settings.offOk===APP_VER&&await c.match(u));for(let k=0;k<3&&!ok&&!noRoom;k++){try{const r=await fetch(u,{cache:"no-cache"});if(r.ok){await c.put(u,r);ok=true}else await wait(700)}catch(e){if(isRoom(e))noRoom=true;else await wait(700*(k+1))}}if(!ok)bad++;done++;show(Math.round(done/uniq.length*(full?10:100)),full?"پہلے ایپ، قرآن پاک، تفسیر اور کتابیں محفوظ ہو رہی ہیں…":"")}}
  await Promise.all([w(),w(),w(),w(),w(),w()]);
- if(full&&need.length){const ac=await caches.open(AUC),qa=need.slice();
-  async function wa(){while(qa.length){const u=qa.shift();try{let r;try{r=await fetch(auSrc(u),{mode:"cors"});if(!r.ok)throw 0}catch(e){r=await fetch(u,{mode:"no-cors"});if(r.type!=="opaque"&&!r.ok)throw 0}await ac.put(u,r)}catch(e){bad++}done++;pr()}}
-  await Promise.all([wa(),wa(),wa()])}
- try{qW&&qW.release()}catch(e){}
- if(bad){b.disabled=false;b.textContent="⤓ دوبارہ دبائیں (باقی فائلیں محفوظ کریں)";S2.textContent=`${num(bad)} فائلیں رہ گئیں، انٹرنیٹ چیک کر کے دوبارہ دبائیں۔ جو محفوظ ہو چکی ہیں وہ دوبارہ نہیں اتریں گی`}
- else if(full){S.settings.offOk=APP_VER;S.settings.offFull=APP_VER;persist();b.disabled=false;b.textContent="✓ مکمل ایپ آف لائن ہے";P.style.width="100%";S2.textContent="✓ مبارک ہو! آپ کی مکمل ایپ آف لائن ہو گئی۔ اب قرآن پاک، ترجمہ، تفسیر، حدیث اور تلاوت کی آواز سب بغیر انٹرنیٹ چلے گی";try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}setTimeout(()=>alert("✓ مکمل ہو گیا!\n\nآپ کی مکمل ایپ، آڈیو سمیت، اب آف لائن ہو گئی ہے۔ بغیر انٹرنیٹ بھی چلے گی۔"),300)}
- else{S.settings.offOk=APP_VER;persist();b.disabled=false;b.textContent=OFFLBL;S2.textContent=S.settings.offFull===APP_VER?"✓ ایپ محفوظ ہے":"ایپ کی فائلیں محفوظ ہو گئیں۔ تلاوت کی آواز سمیت مکمل آف لائن کرنے کے لیے بٹن دبائیں"}}
+ if(!bad&&!noRoom){S.settings.offOk=APP_VER;persist()}
+ let left=0;
+ if(full&&!noRoom){const ac=await caches.open(AUC),L=await offNeed(),tot=L.all.length,qa=L.need.slice();let ok=tot-qa.length,mb=0;left=qa.length;
+  const pa=()=>show(10+Math.round(ok/tot*90),`تلاوت کی آواز: ${num(ok)} از ${num(tot)} فائلیں محفوظ (${num(Math.round(mb))} MB) · ایپ کھلی رکھیں، اسکرین بند نہ کریں`);pa();
+  async function one(u){const ct=new AbortController();let tm;const bump=()=>{clearTimeout(tm);tm=setTimeout(()=>ct.abort(),45000)};bump();
+   try{const r=await fetch(auSrc(u),{mode:"cors",signal:ct.signal});if(!r.ok||!r.body)throw new Error("http "+r.status);const len=+r.headers.get("content-length")||0;let n=0;
+    const body=r.body.pipeThrough(new TransformStream({transform(ch,o){n+=ch.length;mb+=ch.length/1e6;bump();o.enqueue(ch)},flush(o){if(len&&n<len)o.error(new Error("cut"))}}));
+    const h={"Content-Type":r.headers.get("content-type")||"audio/mpeg"};if(len)h["Content-Length"]=String(len);await ac.put(u,new Response(body,{headers:h}))}finally{clearTimeout(tm)}}
+  async function wa(){while(qa.length&&!noRoom){const u=qa.shift();for(let k=0;k<3&&!noRoom;k++){try{await one(u);ok++;left--;pa();break}catch(e){if(isRoom(e))noRoom=true;else await wait(1500*(k+1))}}}}
+  const tk=setInterval(pa,1500);await Promise.all([wa(),wa()]);clearInterval(tk);try{svMark()}catch(e){}}
+ try{qW&&qW.release()}catch(e){}b.disabled=false;
+ if(noRoom){b.textContent="⤓ دوبارہ دبائیں";S2.textContent="فون میں جگہ ختم ہو گئی۔ کچھ جگہ خالی کر کے دوبارہ دبائیں، جو محفوظ ہے وہ دوبارہ نہیں اترے گا"+(full?"۔ کم جگہ میں قاری عبدالباسط کی تلاوت چن لیں":"")}
+ else if(bad){b.textContent="⤓ دوبارہ دبائیں (باقی فائلیں محفوظ کریں)";S2.textContent=`${num(bad)} فائلیں رہ گئیں، انٹرنیٹ چیک کر کے دوبارہ دبائیں۔ جو محفوظ ہو چکی ہیں وہ دوبارہ نہیں اتریں گی`}
+ else{await offShow();if(full&&!left){try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}setTimeout(()=>alert("✓ مکمل ہو گیا!\n\nآپ کی مکمل ایپ، آڈیو سمیت، اب آف لائن ہو گئی ہے۔ بغیر انٹرنیٹ بھی چلے گی۔"),300)}}}
+/* which recitation files belong to «everything offline» and which are still missing */
+async function offNeed(){try{await diCat()}catch(e){}const q1=QARI.find(x=>x[0]===S.settings.qari&&x[0].indexOf("di-")!==0&&x[2](1))||QARI[0],q2=QARI.find(x=>x[0]==="di-tr"),all=[],need=[];
+ for(let n=1;n<=114;n++)for(const u of [q1[2](n),q2&&q2[2](n)])if(u)all.push(u);
+ const ac=await caches.open(AUC),have=new Set((await ac.keys()).map(r=>r.url));for(const u of all){if(have.has(u)){const m=await ac.match(u);if(m&&m.type!=="opaque")continue}need.push(u)}return {all,need,q:q1}}
+async function offShow(){const b=$("offB"),P=$("offP"),S2=$("offS"),app=!!S.settings.offOk;if(b.disabled)return;
+ if(!(S.settings.offAud||S.settings.offFull)){b.textContent=OFFLBL;if(app){P.style.width="10%";S2.textContent="✓ ایپ، قرآن پاک، ترجمہ، تفسیر اور کتابیں محفوظ ہیں، بغیر انٹرنیٹ چلیں گی۔ تلاوت کی آواز بھی چاہیے تو وائی فائی پر بٹن دبائیں"}return}
+ const L=await offNeed(),k=L.all.length-L.need.length;if(b.disabled)return;
+ if(app&&!L.need.length){P.style.width="100%";b.textContent="✓ مکمل ایپ آف لائن ہے";S2.textContent="✓ آپ کی مکمل ایپ، آڈیو سمیت، آف لائن محفوظ ہے۔ بغیر انٹرنیٹ چلے گی"}
+ else{P.style.width=10+Math.round(k/L.all.length*90)+"%";b.textContent="⤓ باقی تلاوت محفوظ کریں";S2.textContent=`${app?"✓ ایپ محفوظ ہے۔ ":""}تلاوت کی ${num(k)} از ${num(L.all.length)} فائلیں محفوظ ہیں۔ بٹن دبائیں، وہیں سے آگے چلے گا`}}
+/* real sizes in MB, measured 2026-12-25 */
+const OFFMB={alafasy:1720,basit:450,husr:2470,minsh:1670,sds:1220},gbT=m=>m>=1000?num(m/1000)+" GB":num(Math.max(1,Math.round(m)))+" MB";
+async function offAsk(){const L=await offNeed(),n=L.all.length/2,tr=u=>/dawateislami/.test(u),a=L.need.filter(u=>!tr(u)).length,t=L.need.filter(tr).length,mb=55+(OFFMB[L.q[0]]||1700)*a/n+690*t/n;let free=0;try{const e=await navigator.storage.estimate();free=(e.quota-e.usage)/1e6}catch(e){}
+ if(free&&free<mb*1.03&&!confirm(`فون میں ایپ کے لیے تقریباً ${gbT(free)} جگہ ہے، جبکہ ${gbT(mb)} چاہیے۔ پوری تلاوت شاید محفوظ نہ ہو۔ جگہ خالی کریں یا قاری عبدالباسط چنیں (کم جگہ لیتے ہیں)۔\n\nپھر بھی شروع کریں؟`))return;
+ if(L.need.length&&!(free&&free<mb*1.03)&&!confirm(`پوری ایپ اور قرآن پاک کی تلاوت (${L.q[1]} + ترجمہ والی آواز) فون میں محفوظ ہوگی۔\nتقریباً ${gbT(mb)} اترے گا، وائی فائی پر کریں اور ایپ کھلی رکھیں۔ بیچ میں رک جائے تو دوبارہ دبانے پر وہیں سے چلے گا۔\n\nشروع کریں؟`))return;offRun(true)}
 const OFFLBL="📥 مکمل ایپ آف لائن کریں (آڈیو سمیت)";
-document.addEventListener("click",e=>{if(e.target&&e.target.id==="offB"&&!e.target.disabled){if(confirm("پوری ایپ اور قرآن پاک کی تلاوت (آپ کے قاری کی + ترجمہ والی آواز) فون میں محفوظ ہوگی۔ یہ بڑا ڈاؤن لوڈ ہے (تقریباً 1 GB یا زیادہ)، وائی فائی پر کریں اور ایپ کھلی رکھیں۔\n\nشروع کریں؟"))offRun(true)}});
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="offB"&&!e.target.disabled)offAsk()});
 /* v107: show which surahs are already saved in the app (green tick) and how many */
 async function svMark(){try{const ks=new Set((await (await caches.open(AUC)).keys()).map(r=>r.url)),L=QARI.filter(x=>x[0]===S.settings.qari||x[0]==="di-tr"),has=n=>L.some(q=>{const u=q[2](n);return u&&ks.has(u)});let c=0;
   document.querySelectorAll("#sg button[data-s]").forEach(b=>{const n=+b.dataset.s;if(has(n)){b.classList.add("sv");c++;b.title="محفوظ ہے"}});
@@ -1933,7 +1951,7 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="qaB")qaRun()})
 setTimeout(()=>{try{if(S.settings.qaOk){const q=QARI.find(x=>x[0]===S.settings.qaOk);$("qaB").textContent="✓ پورا قرآن پاک محفوظ ہے"+(q?" ("+q[1]+")":"");$("qaP").style.width="100%"}}catch(e){}},600);
 /* v90: the whole app saves itself for offline use once per version, quietly, when there is internet (skipped on data-saver / 2G) */
 setTimeout(()=>{try{const cn=navigator.connection||{};if(navigator.onLine&&S.settings.offOk!==APP_VER&&!cn.saveData&&!/2g/.test(cn.effectiveType||"")&&!$("offB").disabled)(window.requestIdleCallback||setTimeout)(()=>offRun(),{timeout:8000})}catch(e){}},45000);
-setTimeout(()=>{try{const b=$("offB");if(S.settings.offFull===APP_VER){b.textContent="✓ مکمل ایپ آف لائن ہے";$("offP").style.width="100%";$("offS").textContent="✓ آپ کی مکمل ایپ، آڈیو سمیت، آف لائن محفوظ ہے۔ نیا اپڈیٹ آئے تو بٹن دوبارہ دبا لیں"}else{b.textContent=OFFLBL;if(S.settings.offOk)$("offP").style.width="40%"}}catch(e){}},500);
+setTimeout(()=>{offShow().catch(()=>{})},1500);
 function ibTab(g){navTab("ibadat",tabOf("ibadat"),g);for(const x of $("ibTabs").children)x.setAttribute("aria-pressed",String(x.dataset.g===g));document.querySelectorAll("[data-sec]").forEach(c=>c.hidden=c.dataset.sec!==g)}
 $("ibTabs").onclick=e=>{const b=e.target.closest("button[data-g]");if(b)ibTab(b.dataset.g)};
 $("ibD").onclick=e=>{const b=e.target.closest("[data-go]");if(b){navH(b.dataset.go);show(b.dataset.go)}};
@@ -2013,7 +2031,7 @@ function tlFeed(text,final,ri){if(!TL)return;const toks=text.split(/\s+/).map(AR
 function tlStart(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||!TL)return;
   const rec=new SR();rec.lang="ar-SA";rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;TL.rec=rec;TL.on=true;TL.used={};TL.sess=(TL.sess||0)+1;const sess=TL.sess;
   rec.onresult=e=>{let disp="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];disp+=r[0].transcript+" ";tlFeed(r[0].transcript,r.isFinal,sess+":"+i)}$("tlHeard").textContent=disp.trim()};
-  rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){tlSt("مائیک کی اجازت نہیں ملی۔ فون کی سیٹنگ میں اس ایپ کو مائیک کی اجازت دیں۔","bad");tlStop()}else if(e.error==="network"){tlSt("آواز پہچاننے کے لیے انٹرنیٹ ضروری ہے","bad");tlStop()}};
+  rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){tlSt("مائیک کی اجازت نہیں ملی۔ فون کی سیٹنگ میں اس ایپ کو مائیک کی اجازت دیں۔","bad");tlStop()}else if(e.error==="language-not-supported"){tlSt("بغیر انٹرنیٹ مائیک کے لیے فون میں عربی آواز کا پیک چاہیے، جو ابھی نہیں ہے۔ ایک بار انٹرنیٹ چلا کر ہوم پر «مکمل ایپ آف لائن کریں» دبائیں۔ تب تک الفاظ پر دبا کر مشق کریں۔","bad");tlStop()}else if(e.error==="network"){tlSt("آواز پہچاننے کے لیے انٹرنیٹ ضروری ہے","bad");tlStop()}};
   rec.onend=()=>{if(TL&&TL.on&&TL.rec===rec){try{tlStart()}catch(x){}}};
   try{rec.start();$("tlMic").classList.add("on");tlSt("سن رہا ہوں… تلاوت کریں","good")}catch(x){}
   try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(w=>TL.wl=w).catch(()=>{})}catch(x){}}
@@ -2321,7 +2339,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=129;
+const APP_VER=130;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
