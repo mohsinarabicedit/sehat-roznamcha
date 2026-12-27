@@ -1,4 +1,4 @@
-const CACHE="sehat-v135";
+const CACHE="sehat-v136";
 const FILES=["./","quran.json","fonts/AlQalamQuranMajeed.ttf","fonts/UthmanTahaNaskh.ttf","fonts/Almarai-ExtraBold.ttf","manifest.webmanifest","icons/night-192.png","icons/night-512.png","fonts/JameelNooriNastaleeq.woff2","reminders.ics","img/dome.webp", "img/launch.webp","img/pt/p1.webp","img/pt/p2.webp","img/pt/p3.webp","img/pt/p4.webp","img/pt/p5.webp","img/pt/p6.webp","img/pt/p7.webp","img/pt/p8.webp","img/pt/p9.webp","img/mishkat-logo.webp","data/hd.json","data/di-audio.json","img/t/quran.webp","img/t/hizb.webp","img/t/ibadat.webp","img/t/drd.webp","img/t/ts.webp","img/t/dua.webp","img/t/hadith.webp","img/t/qb.webp","img/t/cal.webp","img/t/kh.webp","img/t/rep.webp","img/t/record.webp","img/t/ib2.webp","audio/azan.webm","audio/azan-fajr.webm","data/hu-data.js","data/hu.js","data/hu-book.json","data/dh.json","data/rd.json","data/rz-core.js","data/rz.js","data/rz-bs.json","data/rz-fr.json","data/zk-calc.js","data/zk.js","img/hizb/h1.webp","img/hizb/h2.webp","img/hizb/h3.webp","img/hizb/h4.webp"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=="sehat-audio"&&k!=="sehat-offline").map(k=>caches.delete(k)))).then(()=>caches.open("sehat-offline")).then(c=>c.keys().then(rs=>Promise.all(rs.filter(r=>new URL(r.url).pathname.startsWith("/api/")).map(r=>c.delete(r))))).catch(()=>{}).then(()=>self.clients.claim()))});
@@ -32,7 +32,9 @@ async function swr(e,req){
   return net.catch(async()=>clean(await caches.match("./"))||Response.error())}
 // v108: a saved readable copy is played from the phone even while online (with the screen off the network is throttled and streaming stalls);
 // opaque copies (servers without CORS) are used only when there is no internet
-async function auPref(req,href){try{const c=await caches.open("sehat-audio"),m=await c.match(href);if(m&&m.type!=="opaque")return auOff(req,href);if(m&&self.navigator.onLine===false)return auOff(req,href)}catch(e){}return fetch(req)}
+async function auPref(req,href){try{const c=await caches.open("sehat-audio"),m=await c.match(href);if(m&&m.type!=="opaque")return auOff(req,href);if(m&&self.navigator.onLine===false)return auOff(req,href)}catch(e){}
+  if(req.mode==="cors"&&req.destination==="audio"&&new URL(href).hostname==="data2.dawateislami.net")return Response.redirect(new URL("/api/dl?s=1&u="+encodeURIComponent(href),self.location.href).href,302);
+  return fetch(req)}
 // saved audio, offline: a readable copy is cut to the asked range (206), an opaque copy can only be handed over whole
 async function auOff(req,href){const c=await caches.open("sehat-audio");const m=await c.match(href);if(!m)return fetch(req);
   const rg=req.headers.get("range");if(!rg||m.type==="opaque")return m;

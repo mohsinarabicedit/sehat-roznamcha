@@ -46,6 +46,8 @@ export async function onRequest({request,env,waitUntil}){
     // saving Dawat-e-Islami audio for offline use: that server sends no CORS header, so the copy would be unreadable; pass it through our own origin (only that host is allowed)
     if(p==="dl"&&get){const t=u.searchParams.get("u")||"";let tu;try{tu=new URL(t)}catch(e){return J({err:"bad"},400)}
       if(tu.protocol!=="https:"||tu.hostname!=="data2.dawateislami.net"||!/\.mp3$/.test(tu.pathname))return J({err:"نہیں ہو سکتا"},400);
+      // s=1 (v136): the player listens through here so the loudness can be lifted; a part of the file is passed on as a part (x-mk-range)
+      if(u.searchParams.get("s")){const g=request.headers.get("range"),r=await fetch(tu.href,{headers:g?{range:g}:{}});if(!r.ok)return J({err:"نہیں ملا"},404);const h={"content-type":"audio/mpeg","cache-control":"no-store","access-control-allow-origin":"*","accept-ranges":"bytes"};for(const k of ["content-range","content-length"]){const v=r.headers.get(k);if(v)h[k]=v}return new Response(r.body,{status:r.status,headers:h})}
       const r=await fetch(tu.href);if(!r.ok)return J({err:"نہیں ملا"},404);return new Response(r.body,{headers:{"content-type":"audio/mpeg","cache-control":"no-store"}})}
     const us=await user();if(!us)return J({err:"لاگ اِن کریں"},401);
     if(p==="me"&&get)return J({name:us.name,adm:us.adm?1:0});
