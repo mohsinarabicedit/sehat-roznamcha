@@ -2316,11 +2316,11 @@ let qpWL=null,qpA=null;
 /* v136: recitation loudness. The recordings differ by 10 dB, so each has its own lift (measured, to about -12 LUFS); the listener's 10..200% goes on top, a limiter
    stops distortion. A lift above 1 needs a readable source (crossorigin); if that fails the player falls back to the plain sound. iPhone: untouched (it stops with the screen off). */
 const QV={c:null,out:null,L:new Set(),off:/iphone|ipad|ipod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)||!(window.AudioContext||window.webkitAudioContext)};
-const QVB=[[/mishary-alafasy/,1.8],[/abdulbasit/,1.3],[/mahmoud-husary/,1.45],[/minshawi/,1.2],[/sudais/,1],[/\/A04\d+\.mp3/,1.5],[/\/A01\d+\.mp3/,1.4],[/\/U01\d+\.mp3/,1.8],[/\/[AU]0[23]\d+\.mp3/,1],[/tilawat-e-quran/,2.4]];
+const QVB=[[/mishary-alafasy/,1.8],[/abdulbasit/,1.3],[/mahmoud-husary/,1.45],[/minshawi/,1.2],[/sudais/,1.2],[/\/A04\d+\.mp3/,1.5],[/\/A01\d+\.mp3/,1.4],[/\/U01\d+\.mp3/,1.8],[/\/[AU]0[23]\d+\.mp3/,1.1],[/tilawat-e-quran/,2.6]];
 const qvV=()=>{const v=+S.settings.qVol;return v>=10&&v<=200?v:100},qvG=a=>{const b=QVB.find(x=>x[0].test(a.src));return (b?b[1]:1)*qvV()/100};
 function qvUp(a){const g=qvG(a);if(a._qv){a.volume=1;a._qv.gain.value=g}else a.volume=Math.min(1,g)}
 function qvTake(a){if(a._qv||a.crossOrigin!=="anonymous"||a.paused||a.readyState<1||!QV.c||QV.c.state!=="running")return;try{const n=QV.c.createMediaElementSource(a),g=QV.c.createGain();n.connect(g);g.connect(QV.out);a._qv=g}catch(e){}qvUp(a)}
-function qvGo(a){if(QV.off)return;try{if(!QV.c){const c=QV.c=new (window.AudioContext||window.webkitAudioContext)({latencyHint:"playback"}),l=c.createDynamicsCompressor(),o=c.createGain();l.threshold.value=-6;l.knee.value=4;l.ratio.value=12;l.attack.value=.003;l.release.value=.2;o.gain.value=.7;l.connect(o);o.connect(c.destination);QV.out=l;
+function qvGo(a){if(QV.off)return;try{if(!QV.c){const c=QV.c=new (window.AudioContext||window.webkitAudioContext)({latencyHint:"playback"}),l=c.createDynamicsCompressor(),o=c.createGain();l.threshold.value=-6;l.knee.value=4;l.ratio.value=12;l.attack.value=.003;l.release.value=.2;o.gain.value=.88;l.connect(o);o.connect(c.destination);QV.out=l;
     c.onstatechange=()=>{if(c.state!=="running"&&[...QV.L].some(x=>!x.paused))c.resume().catch(()=>{})}}
   if(QV.c.state==="running")qvTake(a);else QV.c.resume().then(()=>qvTake(a)).catch(()=>{})}catch(e){}}
 function qvWire(a){QV.L.add(a);a.addEventListener("play",()=>{qvUp(a);qvGo(a)});a.addEventListener("loadedmetadata",()=>{qvUp(a);if(!a.paused)qvGo(a)});a.addEventListener("error",()=>{if(!a._qv&&a.crossOrigin){a.removeAttribute("crossorigin");qvUp(a)}});qvUp(a)}
@@ -2381,7 +2381,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=136;
+const APP_VER=137;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
