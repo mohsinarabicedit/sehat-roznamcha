@@ -2112,8 +2112,8 @@ const P5N=[["fajr","فجر"],["zuhr","ظہر"],["asr","عصر"],["maghrib","مغ
 const peSet=()=>S.settings.peList||["fajr","zuhr","asr","maghrib"];
 let azAudio=null;
 /* v120: azan loudness, set in the app; also sent to the Android app, which plays the azan itself when the app is closed */
-const azV=()=>{const v=+S.settings.azVol;return v>=10&&v<=100?v:70};
-function azVolSet(v){v=Math.max(10,Math.min(100,Math.round(v/10)*10));S.settings.azVol=v;persist();if(azAudio)azAudio.volume=v/100;try{if(window.MkNative&&MkNative.azVol)MkNative.azVol(v)}catch(e){}
+const azV=()=>{const v=+S.settings.azVol;return v>=10&&v<=100&&(v!==70||S.settings.azV30)?v:30};
+function azVolSet(v){v=Math.max(10,Math.min(100,Math.round(v/10)*10));S.settings.azVol=v;S.settings.azV30=1;persist();if(azAudio)azAudio.volume=v/100;try{if(window.MkNative&&MkNative.azVol)MkNative.azVol(v)}catch(e){}
   const r=$("azVol");if(r){r.value=v;$("azVt").textContent=v+"%"}const t=$("azBv");if(t)t.textContent=v+"%"}
 function azStop(){try{if(azAudio){azAudio.pause();azAudio=null}}catch(e){}stopVoice();const b=$("azBar");if(b)b.hidden=true}
 function azShow(a){let b=$("azBar");if(!b){b=document.createElement("div");b.id="azBar";b.innerHTML='<span>🕌 اذان</span><span class="azB"><button type="button" class="azV" id="azBm" aria-label="آواز کم">🔉 کم</button><b id="azBv"></b><button type="button" class="azV" id="azBp" aria-label="آواز زیادہ">🔊</button></span><button type="button" id="azX">■ بند</button>';document.body.appendChild(b);$("azX").onclick=azStop;$("azBm").onclick=()=>azVolSet(azV()-20);$("azBp").onclick=()=>azVolSet(azV()+10)}b.hidden=false;$("azBv").textContent=azV()+"%";
@@ -2360,7 +2360,7 @@ function qpWire(box,title,by){if(!box)return;const a=box.querySelector("audio"),
   const qpKeys=()=>{try{if("mediaSession" in navigator){const M=navigator.mediaSession;M.setActionHandler("play",()=>{uP=false;a.play()});M.setActionHandler("pause",()=>{uP=true;a.pause()});M.setActionHandler("seekbackward",()=>{a.currentTime=Math.max(0,a.currentTime-10)});M.setActionHandler("seekforward",()=>{a.currentTime=a.currentTime+10});M.setActionHandler("nexttrack",null);M.setActionHandler("previoustrack",null)}}catch(e){}};
   qpKeys();ui()}
 /* ===== v61: Dawat-e-Islami — Kanz ul Iman / Kanz ul Irfan, ayah-then-translation audio, Sirat ul Jinan tafseer ===== */
-const APP_VER=134;
+const APP_VER=135;
 const DIA="https://data2.dawateislami.net/static/images/main-website/quran-arabic-audios/";
 const DIQ=[["04","قاری 1"],["02","قاری 2"],["03","قاری 3"],["01","قاری 4"]];
 const DITR={iman:["کنز الایمان","U01"],irfan:["کنز العرفان","U02"]};
